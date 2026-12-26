@@ -193,7 +193,11 @@ function renderPersonalReading() {
 
   const birthDetails = [
     profile.birthTime ? `Birth time: ${profile.birthTime}` : "",
-    profile.birthPlace ? `Birthplace: ${profile.birthPlace}` : ""
+    profile.birthLocation
+      ? `Birthplace matched: ${makeBirthPlaceLabel(profile.birthLocation)}`
+      : profile.birthPlace
+        ? `Birthplace entered but not matched: ${profile.birthPlace}`
+        : ""
   ].filter(Boolean);
   const sunNote = reading.sunSign
     ? `Your approximate tropical Sun sign is ${reading.sunSign}. ${getElementMatchCopy(reading.sunSign)}`
@@ -214,6 +218,25 @@ function getRisingStatusCopy(rising, profile) {
   if (rising.status === "ready") {
     return "Rising uses the selected city's coordinates and IANA time zone; historical results are approximate.";
   }
+  if (rising.status === "incomplete") {
+    const missing = new Set(rising.missing);
+    if (missing.has("birthDate")) {
+      return "Add your birth date to calculate Approx. Rising.";
+    }
+    if (missing.has("birthTime") && missing.has("birthLocation")) {
+      return profile.birthPlace
+        ? `Add your birth time and choose the matching U.S. city and state for “${profile.birthPlace}” from the local suggestions to calculate Approx. Rising.`
+        : "Add your birth time and enter and choose a matching U.S. city and state from the local suggestions to calculate Approx. Rising.";
+    }
+    if (missing.has("birthTime")) {
+      return "Add your birth time to calculate Approx. Rising.";
+    }
+    if (missing.has("birthLocation")) {
+      return profile.birthPlace
+        ? `“${profile.birthPlace}” is saved as text only. Choose the matching U.S. city and state from the local suggestions; that selection provides the coordinates and time zone needed for Approx. Rising.`
+        : "Enter your birthplace and choose the matching U.S. city and state from the local suggestions to calculate Approx. Rising.";
+    }
+  }
   if (rising.status === "ambiguous") {
     return "This birth time happened twice during a clock change. Choose the correct occurrence in profile settings, or leave Rising blank.";
   }
@@ -222,6 +245,9 @@ function getRisingStatusCopy(rising, profile) {
   }
   if (rising.status === "invalid-time-zone") {
     return "The selected city's time zone is unavailable, so Rising could not be calculated.";
+  }
+  if (rising.status === "invalid-location") {
+    return "The selected birthplace is missing usable coordinates or an IANA time zone. Re-select the matching city and state.";
   }
   if (rising.status === "unavailable") {
     return "Rising could not be resolved for this place and time.";

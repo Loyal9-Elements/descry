@@ -39,6 +39,17 @@ test("invalid local date/time and time zones are reported", () => {
   assert.equal(resolveLocalBirthTime("2000-01-01", "12:00", "Not/AZone").status, "invalid-time-zone");
 });
 
+test("incomplete Rising readings identify which profile details are missing", () => {
+  assert.deepEqual(
+    getRisingReading("1990-01-01", "09:30", null),
+    { status: "incomplete", missing: ["birthLocation"] }
+  );
+  assert.deepEqual(
+    getRisingReading("1990-01-01", "", losAngeles),
+    { status: "incomplete", missing: ["birthTime"] }
+  );
+});
+
 test("Ascendant matches a separately calculated Los Angeles fixture", () => {
   const result = getRisingReading("1990-01-01", "09:30", losAngeles);
 

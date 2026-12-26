@@ -254,7 +254,13 @@ export function calculateRisingSign(utcDate, latitude, longitude) {
 }
 
 export function getRisingReading(birthDate, birthTime, birthLocation, occurrence = "") {
-  if (!birthDate || !birthTime || !birthLocation) return { status: "incomplete" };
+  if (!birthDate || !birthTime || !birthLocation) {
+    const missing = [];
+    if (!birthDate) missing.push("birthDate");
+    if (!birthTime) missing.push("birthTime");
+    if (!birthLocation) missing.push("birthLocation");
+    return { status: "incomplete", missing };
+  }
   if (
     !Number.isFinite(birthLocation.latitude) ||
     birthLocation.latitude < -90 ||
