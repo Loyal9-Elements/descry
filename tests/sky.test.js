@@ -1,0 +1,33 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import * as Astronomy from "../js/vendor/astronomy.js";
+import { getEffectiveWeekday, getMoonReading, getSolarEvents } from "../js/sky.js";
+
+test("moon reading agrees with an exact full-moon event", () => {
+  const fullMoon = Astronomy.SearchMoonPhase(180, new Date("2026-01-01T00:00:00Z"), 40);
+  assert.ok(fullMoon);
+
+  const reading = getMoonReading(fullMoon.date);
+  assert.equal(reading.name, "Full Moon");
+  assert.ok(reading.illumination >= 99);
+  assert.ok(reading.ageDays >= 13 && reading.ageDays <= 16);
+  assert.ok(reading.sign);
+});
+
+test("solar events are returned as ordered instants for a known location", () => {
+  const events = getSolarEvents(34.05, -118.25, new Date("2026-06-21T07:00:00Z"));
+  assert.ok(events.sunrise instanceof Date);
+  assert.ok(events.sunset instanceof Date);
+  assert.ok(events.sunset > events.sunrise);
+});
+
+test("weekday rolls back only before the local sunrise", () => {
+  const sunrise = new Date("2026-12-26T14:00:00Z");
+  assert.equal(getEffectiveWeekday(new Date("2026-12-26T13:00:00Z"), sunrise, "America/Los_Angeles"), "Friday");
+  assert.equal(getEffectiveWeekday(new Date("2026-12-26T14:30:00Z"), sunrise, "America/Los_Angeles"), "Saturday");
+});
+
+test("solar event coordinates are range checked", () => {
+  assert.throws(() => getSolarEvents(91, 0), RangeError);
+  assert.throws(() => getSolarEvents(0, 181), RangeError);
+});

@@ -1,0 +1,15 @@
+Tabler Icons
+
+Icon set: Tabler (prefix: tabler), SVGs downloaded from Iconify on 2026-12-25.
+Iconify source: https://icon-sets.iconify.design/tabler/
+Upstream project: https://github.com/tabler/tabler-icons
+License: MIT. See TABLER-MIT-LICENSE.txt.
+
+Selected SVGs were downloaded without modification:
+- img/zodiac/zodiac-*.svg: zodiac-aries, zodiac-taurus, zodiac-gemini, zodiac-cancer, zodiac-leo, zodiac-virgo, zodiac-libra, zodiac-scorpio, zodiac-sagittarius, zodiac-capricorn, zodiac-aquarius, zodiac-pisces
+- img/animals/tabler-*.svg: dog, cat, horse, fish, paw
+- img/ui/: user, user-plus, user-edit, map-pin, clock, refresh, settings, info-circle, alert-triangle, wifi-off, external-link
+- img/planets/: mercury, venus, mars, jupiter, saturn
+- img/elements/: flame, droplet, wind, mountain
+- img/safety/: leaf, diamond, arrows-exchange, smoking-no, tools-kitchen-2, book
+- img/moods/: cloud, cloud-fog, sun

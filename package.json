@@ -1,0 +1,12 @@
+{
+  "name": "descry",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "data:build": "node scripts/build-data.mjs",
+    "test": "node --test"
+  }
+}

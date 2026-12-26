@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4efe7">
+    <meta name="description" content="A gentle daily sky reading.">
+    <title>Descry — a gentle daily sky reading</title>
+    <link rel="icon" href="img/launcher-icon.png" type="image/png">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="css/styles.css">
+    <script type="module" src="js/app.js"></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="Descry home">
+          <img src="img/launcher-icon.png" alt="" width="48" height="48">
+          <span>
+            <strong>Descry</strong>
+            <small>a gentle daily sky reading</small>
+          </span>
+        </a>
+        <div class="profile-control">
+          <label class="visually-hidden" for="profile-select">Choose a profile</label>
+          <select id="profile-select" aria-label="Choose a profile"></select>
+          <button class="icon-button" id="manage-profiles" type="button" aria-label="Add or rename profiles">
+            <img src="img/ui/profile-edit.svg" alt="">
+          </button>
+        </div>
+      </header>
+
+      <section class="welcome">
+        <p class="eyebrow" id="today-label">TODAY'S READING</p>
+        <h1 id="greeting">A little room to arrive.</h1>
+        <p class="welcome-copy">The sky is a backdrop, not a verdict. Take what feels useful and leave the rest.</p>
+      </section>
+
+      <section class="sky-grid" aria-label="Today's sky">
+        <article class="sky-card weather-card">
+          <div class="card-topline">
+            <span class="eyebrow">RIGHT WHERE YOU ARE</span>
+            <div class="weather-tools">
+              <label class="visually-hidden" for="temperature-unit">Temperature units</label>
+              <select id="temperature-unit" class="unit-select" aria-label="Temperature units">
+                <option value="F">°F</option>
+                <option value="C">°C</option>
+              </select>
+              <button class="icon-button detail-trigger" data-detail="weather" type="button" aria-label="Weather details">
+                <img src="img/ui/info.svg" alt="">
+              </button>
+            </div>
+          </div>
+          <div class="weather-reading">
+            <img class="weather-icon" id="weather-icon" src="img/weather/weather-temperature.svg" alt="">
+            <div>
+              <p class="reading-value" id="temperature">—</p>
+              <p class="reading-caption" id="weather-description">Weather is waiting for you</p>
+            </div>
+          </div>
+          <p class="weather-extra" id="weather-extra">No location is saved. Nothing is shared until you ask.</p>
+          <p class="solar-times" id="solar-times" aria-live="polite">Local sunrise and sunset appear after you choose a location.</p>
+          <button class="text-button" id="weather-action" type="button">
+            <img src="img/ui/location-pin.svg" alt="">
+            <span>Use my location for weather</span>
+          </button>
+          <button class="text-button city-action" id="city-action" type="button">Choose a city instead</button>
+          <p class="microcopy" id="weather-status" aria-live="polite">Tapping sends your approximate location to Open-Meteo for a forecast; the location is saved on this device.</p>
+        </article>
+
+        <article class="sky-card moon-card">
+          <div class="card-topline">
+            <span class="eyebrow">MOON PHASE</span>
+            <button class="icon-button detail-trigger" data-detail="moon" type="button" aria-label="Moon phase details">
+              <img src="img/ui/info.svg" alt="">
+            </button>
+          </div>
+          <div class="moon-reading">
+            <span class="moon-icon-wrap">
+              <img class="moon-icon" id="moon-icon" src="img/moon/moon-new.svg" alt="">
+            </span>
+            <div>
+              <p class="reading-value reading-value--moon" id="moon-phase">New Moon</p>
+              <p class="reading-caption" id="moon-illumination">Approximate phase</p>
+              <p class="reading-caption" id="moon-sign">Moon sign</p>
+            </div>
+          </div>
+          <p class="moon-note">Calculated on this device with Astronomy Engine.</p>
+        </article>
+      </section>
+
+      <section class="catch-up-card" id="catch-up" aria-labelledby="catch-up-title" hidden>
+        <p class="eyebrow">SINCE YOUR LAST CHECK-IN</p>
+        <h2 id="catch-up-title"></h2>
+        <p id="catch-up-copy"></p>
+        <div id="catch-up-actions" class="catch-up-actions"></div>
+      </section>
+
+      <section class="checkin-card" aria-labelledby="checkin-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">A MOMENT FOR YOU</p>
+            <h2 id="checkin-title">How are you arriving?</h2>
+          </div>
+          <img src="img/elements/earth.svg" alt="" class="section-mark">
+        </div>
+        <div class="mood-list" id="mood-list" role="group" aria-label="Choose how you feel"></div>
+        <div class="reflection" id="reflection" aria-live="polite">
+          <p class="reflection-title">No right answer here.</p>
+          <p>Choose a word if one fits. You can change it whenever you like.</p>
+        </div>
+      </section>
+
+      <section class="daily-card" aria-labelledby="daily-title">
+        <div class="daily-heading">
+          <div>
+            <p class="eyebrow" id="day-ruler">A SMALL DAILY ANCHOR</p>
+            <h2 id="daily-title">Today's gentle invitation</h2>
+          </div>
+          <img src="img/weather/sunrise.svg" alt="" class="section-mark" id="ruler-icon">
+        </div>
+        <p class="daily-theme" id="daily-theme"></p>
+        <p class="daily-invitation" id="daily-invitation"></p>
+        <details class="correspondence-details">
+          <summary>Open today's symbolic correspondence</summary>
+          <div class="details-copy" id="correspondence-copy"></div>
+        </details>
+      </section>
+
+      <footer class="footer">
+        <img src="img/ui/offline.svg" alt="">
+        <span>Your check-ins stay on this device. Weather by <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a>. Preview in progress.</span>
+      </footer>
+    </main>
+
+    <dialog id="profile-dialog" class="app-dialog" aria-labelledby="profile-dialog-title">
+      <form id="profile-form">
+        <button class="dialog-close" type="button" data-close-dialog aria-label="Close">×</button>
+        <p class="eyebrow">YOUR PEOPLE</p>
+        <h2 id="profile-dialog-title">Make this space yours</h2>
+        <label for="profile-name">Name for this profile</label>
+        <input id="profile-name" name="name" maxlength="32" autocomplete="off" required>
+        <p class="microcopy">Profiles and mood check-ins are saved only in this browser on this device.</p>
+        <div class="dialog-actions">
+          <button class="secondary-button" id="new-profile" type="button">Add another person</button>
+          <button class="primary-button" type="submit">Save name</button>
+        </div>
+        <button class="delete-button" id="delete-profile" type="button">Delete this profile</button>
+        <div class="delete-confirm" id="profile-delete-confirm" hidden>
+          <p id="profile-delete-copy"></p>
+          <div class="dialog-actions">
+            <button class="secondary-button" id="cancel-profile-delete" type="button">Keep profile</button>
+            <button class="danger-button" id="confirm-profile-delete" type="button">Delete profile and check-in</button>
+          </div>
+        </div>
+        <p class="form-status" id="profile-status" aria-live="polite"></p>
+      </form>
+    </dialog>
+
+    <dialog id="location-dialog" class="app-dialog" aria-labelledby="location-dialog-title">
+      <form id="location-form">
+        <button class="dialog-close" type="button" data-close-dialog aria-label="Close">×</button>
+        <p class="eyebrow">YOUR WEATHER PLACE</p>
+        <h2 id="location-dialog-title">Choose a city</h2>
+        <p class="microcopy">Search sends this place name to Open-Meteo. The selected coordinates stay on this device.</p>
+        <label for="location-query">City or town</label>
+        <input id="location-query" name="location" type="search" maxlength="80" autocomplete="off" required>
+        <div class="dialog-actions">
+          <button class="primary-button" id="search-location" type="submit">Find places</button>
+        </div>
+        <p class="form-status" id="location-status" aria-live="polite"></p>
+        <div class="location-results" id="location-results" role="group" aria-label="Matching places"></div>
+        <button class="delete-button" id="clear-location" type="button">Clear saved weather location</button>
+      </form>
+    </dialog>
+
+    <dialog id="detail-dialog" class="app-dialog" aria-labelledby="detail-title">
+      <button class="dialog-close" type="button" data-close-dialog aria-label="Close">×</button>
+      <p class="eyebrow" id="detail-eyebrow">A LITTLE MORE</p>
+      <h2 id="detail-title">Details</h2>
+      <div class="details-copy" id="detail-copy"></div>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

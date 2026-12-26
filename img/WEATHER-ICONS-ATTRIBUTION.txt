@@ -1,0 +1,7 @@
+Weather Icons SVGs
+
+Source: https://github.com/erikflowers/weather-icons
+The upstream README credits original icon designs to Lukas Bischoff and icon art from v1.1 onward to Erik Flowers.
+
+The copied SVG assets are licensed under the SIL Open Font License, Version 1.1. See OFL.txt.
+The SVGs were copied without editing; only their filenames were changed.

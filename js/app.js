@@ -1,0 +1,838 @@
+import {
+  deleteSnapshot,
+  diffCheckIn,
+  buildCatchUpCopy,
+  getSnapshotKey,
+  loadSnapshot,
+  saveSnapshot
+} from "./checkin.js";
+import { getEffectiveWeekday, getMoonReading, getSolarEvents, formatZonedDate, formatZonedDateTime } from "./sky.js";
+import {
+  buildForecastUrl,
+  buildGeocodingUrl,
+  convertForecastUnits,
+  findNextForecastHour,
+  formatApiTime,
+  formatTemperature,
+  getWeatherBucket,
+  getWeatherCondition
+} from "./weather.js";
+
+const PROFILE_STORAGE_KEY = "descry_profiles_v1";
+const LOCATION_STORAGE_KEY = "descry_shared_location_v1";
+const WEATHER_CACHE_KEY = "descry_weather_cache_v1";
+const PREFERENCES_KEY = "descry_preferences_v1";
+const PROFILE_KEY = "descry_active_profile_v1";
+const WEATHER_STALE_AFTER_MS = 20 * 60 * 1000;
+
+const profileSelect = document.querySelector("#profile-select");
+const profileDialog = document.querySelector("#profile-dialog");
+const profileForm = document.querySelector("#profile-form");
+const profileNameInput = document.querySelector("#profile-name");
+const profileStatus = document.querySelector("#profile-status");
+const detailDialog = document.querySelector("#detail-dialog");
+const locationDialog = document.querySelector("#location-dialog");
+const locationForm = document.querySelector("#location-form");
+const locationQuery = document.querySelector("#location-query");
+const locationStatus = document.querySelector("#location-status");
+const locationResults = document.querySelector("#location-results");
+const toast = document.querySelector("#toast");
+
+let appData;
+let profiles = [];
+let activeProfileId;
+let currentWeather = null;
+let currentWeatherUnit = "F";
+let weatherCache = null;
+let preferences = { temperatureUnit: "F" };
+let savedLocation = null;
+let activeLocation = null;
+let currentSky = null;
+let currentCorrespondence = null;
+let toastTimer;
+
+const weekdayIcons = {
+  Sunday: "img/weather/sunrise.svg",
+  Monday: "img/moon/moon-full.svg",
+  Tuesday: "img/planets/mars.svg",
+  Wednesday: "img/planets/mercury.svg",
+  Thursday: "img/planets/jupiter.svg",
+  Friday: "img/planets/venus.svg",
+  Saturday: "img/planets/saturn.svg"
+};
+
+const moodIcons = {
+  heavy: "img/moods/mood-heavy.svg",
+  restless: "img/elements/fire.svg",
+  foggy: "img/moods/mood-foggy.svg",
+  steady: "img/elements/earth.svg",
+  bright: "img/moods/mood-bright.svg"
+};
+
+function readStoredJson(key, fallback) {
+  const raw = localStorage.getItem(key);
+  if (raw === null) return fallback;
+  try {
+    return JSON.parse(raw);
+  } catch (error) {
+    throw new Error(`Saved app data could not be read (${key}): ${error.message}`);
+  }
+}
+
+function writeStoredJson(key, value) {
+  localStorage.setItem(key, JSON.stringify(value));
+}
+
+function showToast(message) {
+  toast.textContent = message;
+  toast.classList.add("is-visible");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("is-visible"), 4600);
+}
+
+function currentProfile() {
+  return profiles.find((profile) => profile.id === activeProfileId);
+}
+
+function renderProfiles() {
+  profileSelect.replaceChildren();
+  for (const profile of profiles) {
+    const option = document.createElement("option");
+    option.value = profile.id;
+    option.textContent = profile.name;
+    option.selected = profile.id === activeProfileId;
+    profileSelect.append(option);
+  }
+}
+
+function renderGreeting() {
+  const profile = currentProfile();
+  document.querySelector("#greeting").textContent =
+    profile && profile.name ? `A little room to arrive, ${profile.name}.` : "A little room to arrive.";
+}
+
+function renderMoodChoices() {
+  const profile = currentProfile();
+  const moodList = document.querySelector("#mood-list");
+  moodList.replaceChildren();
+
+  for (const mood of appData.moods) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "mood-chip";
+    button.setAttribute("aria-pressed", String(profile?.mood === mood.mood_key));
+    button.dataset.mood = mood.mood_key;
+    button.style.setProperty("--mood-color", mood.color);
+
+    const icon = document.createElement("img");
+    icon.src = moodIcons[mood.mood_key] || "img/elements/earth.svg";
+    icon.alt = "";
+    icon.width = 18;
+    icon.height = 18;
+
+    const label = document.createElement("strong");
+    label.textContent = mood.label;
+    const subtext = document.createElement("span");
+    subtext.textContent = mood.subtext;
+    const row = document.createElement("span");
+    row.className = "mood-chip-label";
+    row.append(icon, label);
+    button.append(row, subtext);
+    button.addEventListener("click", () => selectMood(mood.mood_key));
+    moodList.append(button);
+  }
+  renderReflection();
+}
+
+function renderReflection() {
+  const reflection = document.querySelector("#reflection");
+  const mood = appData.moods.find((item) => item.mood_key === currentProfile()?.mood);
+  if (!mood) {
+    reflection.replaceChildren();
+    const title = document.createElement("p");
+    title.className = "reflection-title";
+    title.textContent = "No right answer here.";
+    const copy = document.createElement("p");
+    copy.textContent = "Choose a word if one fits. You can change it whenever you like.";
+    reflection.append(title, copy);
+    return;
+  }
+
+  reflection.classList.add("is-updating");
+  requestAnimationFrame(() => {
+    reflection.replaceChildren();
+    const title = document.createElement("p");
+    title.className = "reflection-title";
+    title.textContent = `${mood.label} is welcome here.`;
+    const nudge = document.createElement("p");
+    nudge.textContent = mood.nudge.replace(/\*([^*]+)\*/g, "$1");
+    reflection.append(title, nudge);
+    reflection.classList.remove("is-updating");
+  });
+}
+
+function selectMood(moodKey) {
+  const profile = currentProfile();
+  if (!profile) return;
+  profile.mood = moodKey;
+  try {
+    writeStoredJson(PROFILE_STORAGE_KEY, profiles);
+    renderMoodChoices();
+    recordCurrentSnapshot();
+  } catch (error) {
+    showToast(`Couldn't save that check-in: ${error.message}`);
+  }
+}
+
+function renderCatchUp(copy) {
+  const card = document.querySelector("#catch-up");
+  const actions = document.querySelector("#catch-up-actions");
+  actions.replaceChildren();
+  if (!copy) {
+    card.hidden = true;
+    return;
+  }
+
+  document.querySelector("#catch-up-title").textContent = copy.headline;
+  document.querySelector("#catch-up-copy").textContent = copy.body;
+  card.hidden = false;
+  for (const pill of copy.pills) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "catch-up-pill";
+    button.textContent = pill.label;
+    button.addEventListener("click", () => {
+      if (pill.target === "weather") {
+        loadWeather();
+        return;
+      }
+      const target = pill.target === "mood" ? document.querySelector("#mood-list")
+        : pill.target === "moon" ? document.querySelector(".moon-card")
+          : document.querySelector(".daily-card");
+      target.scrollIntoView({ behavior: "smooth", block: "center" });
+      if (pill.target === "mood") target.querySelector("button")?.focus();
+    });
+    actions.append(button);
+  }
+}
+
+function getTimeBucket(date, timeZone) {
+  const hourText = new Intl.DateTimeFormat("en-US", {
+    timeZone,
+    hour: "2-digit",
+    hourCycle: "h23"
+  }).format(date);
+  const hour = Number(hourText);
+  if (currentSky?.solar.sunrise && formatZonedDate(date, timeZone) === formatZonedDate(currentSky.solar.sunrise, timeZone) && date < currentSky.solar.sunrise) {
+    return "pre_sunrise";
+  }
+  if (hour < 5) return "night";
+  if (hour < 12) return "morning";
+  if (hour < 17) return "afternoon";
+  if (hour < 21) return "evening";
+  return "night";
+}
+
+function recordCurrentSnapshot(showCatchUp = false) {
+  const profile = currentProfile();
+  if (!profile) return;
+  try {
+    const previous = loadSnapshot(profile.id);
+    const temperature = currentWeather?.current?.temperature_2m;
+    const tempF = typeof temperature === "number"
+      ? (currentWeatherUnit === "C" ? temperature * 9 / 5 + 32 : temperature)
+      : previous?.tempF ?? null;
+    const snapshot = {
+      planetaryDay: currentCorrespondence ? `${currentCorrespondence.day} / ${currentCorrespondence.ruler}` : previous?.planetaryDay ?? null,
+      planetaryHour: previous?.planetaryHour ?? null,
+      moonPhaseBucket: currentSky?.moon.bucket ?? previous?.moonPhaseBucket ?? null,
+      moonSign: currentSky?.moon.sign ?? previous?.moonSign ?? null,
+      weatherBucket: currentWeather ? getWeatherBucket(currentWeather, currentWeatherUnit) : previous?.weatherBucket ?? null,
+      tempF,
+      timeBucket: getTimeBucket(new Date(), getTimeZone()),
+      mood: profile.mood ?? null,
+      coords: activeLocation
+        ? { lat: activeLocation.latitude, lon: activeLocation.longitude }
+        : null
+    };
+    const diff = previous ? diffCheckIn(previous, snapshot) : null;
+    renderCatchUp(showCatchUp && diff ? buildCatchUpCopy(diff, snapshot) : null);
+    saveSnapshot(profile.id, snapshot);
+  } catch (error) {
+    showToast(`Couldn't save this check-in: ${error.message}`);
+  }
+}
+
+function getTimeZone() {
+  return activeLocation?.timezone || Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+}
+
+function updateSky(date = new Date()) {
+  const moon = getMoonReading(date);
+  const solar = activeLocation
+    ? getSolarEvents(activeLocation.latitude, activeLocation.longitude, date)
+    : { sunrise: null, sunset: null };
+  const timeZone = getTimeZone();
+  const effectiveWeekday = getEffectiveWeekday(date, solar.sunrise, timeZone);
+  currentSky = { moon, solar, timeZone, effectiveWeekday };
+  renderMoon();
+  renderSolarTimes();
+  renderDailyCorrespondence(date);
+}
+
+function renderMoon() {
+  if (!currentSky) return;
+  const moon = currentSky.moon;
+  document.querySelector("#moon-phase").textContent = moon.name;
+  document.querySelector("#moon-illumination").textContent = `${moon.illumination}% illuminated`;
+  document.querySelector("#moon-sign").textContent = `${moon.sign} · tropical zodiac`;
+  document.querySelector("#moon-icon").src = `img/moon/${moon.icon}.svg`;
+}
+
+function renderSolarTimes() {
+  const element = document.querySelector("#solar-times");
+  if (!activeLocation) {
+    element.textContent = "Choose a location to see local sunrise and sunset.";
+    return;
+  }
+
+  const { sunrise, sunset } = currentSky.solar;
+  if (!sunrise && !sunset) {
+    element.textContent = "Sunrise and sunset are not available in the next two days at this latitude.";
+    return;
+  }
+  const sunriseText = sunrise ? `Next sunrise · ${formatZonedDateTime(sunrise, currentSky.timeZone)}` : "No sunrise in the next two days";
+  const sunsetText = sunset ? `Next sunset · ${formatZonedDateTime(sunset, currentSky.timeZone)}` : "No sunset in the next two days";
+  element.textContent = `${sunriseText}  ·  ${sunsetText}`;
+}
+
+function renderDailyCorrespondence(date = new Date()) {
+  const weekday = currentSky?.effectiveWeekday ||
+    new Intl.DateTimeFormat(undefined, { weekday: "long" }).format(date);
+  const calendarWeekday = new Intl.DateTimeFormat("en-US", {
+    timeZone: getTimeZone(),
+    weekday: "long"
+  }).format(date);
+  currentCorrespondence = appData.correspondences.find((item) => item.day === weekday) || null;
+  document.querySelector("#today-label").textContent =
+    new Intl.DateTimeFormat(undefined, { weekday: "long", month: "long", day: "numeric", timeZone: getTimeZone() })
+      .format(date)
+      .toUpperCase();
+
+  if (!currentCorrespondence) {
+    document.querySelector("#daily-invitation").textContent = "Take one quiet minute and notice what would feel kind today.";
+    return;
+  }
+
+  const correspondence = currentCorrespondence;
+  const sunriseNote = weekday === calendarWeekday ? "" : " · before sunrise";
+  document.querySelector("#day-ruler").textContent =
+    `${correspondence.day} · ${correspondence.ruler}${sunriseNote}`;
+  document.querySelector("#ruler-icon").src = weekdayIcons[correspondence.day] || "img/weather/sunrise.svg";
+  document.querySelector("#daily-theme").textContent = correspondence.theme;
+  document.querySelector("#daily-invitation").textContent = correspondence.away_option;
+
+  const details = document.querySelector("#correspondence-copy");
+  details.replaceChildren();
+  const lines = [
+    ["Ruler", correspondence.ruler],
+    ["Theme", correspondence.theme],
+    ["Symbolic herb association", correspondence.ideal_herb],
+    ["Everyday alternatives", correspondence.backup_label],
+    ["Safety note", correspondence.safety_note]
+  ];
+  for (const [label, value] of lines) {
+    if (!value) continue;
+    const paragraph = document.createElement("p");
+    const strong = document.createElement("strong");
+    strong.textContent = `${label}: `;
+    paragraph.append(strong, document.createTextNode(value));
+    details.append(paragraph);
+  }
+  const disclaimer = document.createElement("p");
+  disclaimer.textContent = "These are cultural correspondences, not medical or safety advice. Plant safety is still under review; blank fields mean unknown, not safe.";
+  details.append(disclaimer);
+}
+
+function renderWeather(weather, location, { savedAt = Date.now(), fresh = false } = {}) {
+  currentWeather = weather;
+  currentWeatherUnit = preferences.temperatureUnit;
+  const current = weather.current;
+  const condition = getWeatherCondition(current.weather_code, Boolean(current.is_day));
+  document.querySelector("#weather-icon").src = `img/weather/${condition.icon}.svg`;
+  document.querySelector("#temperature").textContent = formatTemperature(current.temperature_2m, currentWeatherUnit);
+  document.querySelector("#weather-description").textContent = condition.description;
+
+  const nextHour = findNextForecastHour(weather);
+  const extra = document.querySelector("#weather-extra");
+  if (nextHour) {
+    const difference = Math.round(nextHour.temperature - current.temperature_2m);
+    const threshold = currentWeatherUnit === "C" ? 3.3 : 6;
+    const shift = Math.abs(difference) >= threshold
+      ? ` A ${Math.abs(difference)}°${currentWeatherUnit} change is expected.`
+      : "";
+    const rain = typeof nextHour.precipitationProbability === "number"
+      ? ` · ${Math.round(nextHour.precipitationProbability)}% chance of precipitation`
+      : "";
+    extra.textContent = `Around ${formatApiTime(nextHour.time)}: ${formatTemperature(nextHour.temperature, currentWeatherUnit)}${rain}.${shift}`;
+  } else {
+    const windUnit = currentWeatherUnit === "C" ? "km/h" : "mph";
+    extra.textContent = `Feels like ${formatTemperature(current.apparent_temperature, currentWeatherUnit)} · wind ${Math.round(current.wind_speed_10m)} ${windUnit}.`;
+  }
+
+  const fetchedAt = new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit" }).format(new Date(savedAt));
+  const modelTime = formatApiTime(current.time);
+  const zone = location.timezoneAbbreviation ? ` ${location.timezoneAbbreviation}` : "";
+  const stale = !fresh && Date.now() - savedAt > WEATHER_STALE_AFTER_MS;
+  const cacheLabel = fresh ? "Updated" : stale ? "Saved forecast · may be stale" : "Saved forecast";
+  document.querySelector("#weather-status").textContent =
+    `Open-Meteo · ${cacheLabel} ${fetchedAt} · model time ${modelTime}${zone} · ${location.label}`;
+}
+
+function getPosition() {
+  return new Promise((resolve, reject) => {
+    if (!navigator.geolocation) {
+      reject(new Error("Location isn't available in this browser."));
+      return;
+    }
+    navigator.geolocation.getCurrentPosition(
+      resolve,
+      (error) => {
+        const messages = {
+          1: "Location permission was not granted. You can try again whenever you like.",
+          2: "Your location couldn't be determined. Please try again.",
+          3: "Location took too long to load. Please try again."
+        };
+        reject(new Error(messages[error.code] || "Couldn't read your location."));
+      },
+      { enableHighAccuracy: false, maximumAge: 0, timeout: 15000 }
+    );
+  });
+}
+
+async function loadWeather() {
+  const button = document.querySelector("#weather-action");
+  const buttonLabel = button.querySelector("span");
+  button.disabled = true;
+  buttonLabel.textContent = savedLocation ? "Refreshing local forecast…" : "Finding your local forecast…";
+  document.querySelector("#weather-status").textContent = savedLocation
+    ? "Refreshing the forecast for your saved place."
+    : "Waiting for your location permission.";
+
+  try {
+    const location = savedLocation || await (async () => {
+      const position = await getPosition();
+      return {
+        latitude: Number(position.coords.latitude.toFixed(2)),
+        longitude: Number(position.coords.longitude.toFixed(2)),
+        label: "Your approximate location",
+        timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"
+      };
+    })();
+    await fetchWeatherForLocation(location);
+  } catch (error) {
+    handleWeatherFailure(error);
+  } finally {
+    button.disabled = false;
+    buttonLabel.textContent = savedLocation ? "Refresh local weather" : "Use my location for weather";
+  }
+}
+
+async function fetchWeatherForLocation(location, { showCatchUp = false } = {}) {
+  const response = await fetch(buildForecastUrl(location, preferences.temperatureUnit));
+  if (!response.ok) throw new Error(`Weather service returned ${response.status}.`);
+  const data = await response.json();
+  if (
+    !data.current ||
+    typeof data.current.temperature_2m !== "number" ||
+    !Array.isArray(data.hourly?.time) ||
+    !Array.isArray(data.hourly?.temperature_2m)
+  ) {
+    throw new Error("Weather service returned an incomplete forecast.");
+  }
+
+  const resolvedLocation = {
+    ...location,
+    timezone: data.timezone || location.timezone || Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC",
+    timezoneAbbreviation: data.timezone_abbreviation || location.timezoneAbbreviation || ""
+  };
+  activeLocation = resolvedLocation;
+  savedLocation = resolvedLocation;
+  currentWeatherUnit = preferences.temperatureUnit;
+  weatherCache = { savedAt: Date.now(), unit: currentWeatherUnit, location: resolvedLocation, weather: data };
+  renderWeather(data, resolvedLocation, { savedAt: weatherCache.savedAt, fresh: true });
+  updateSky();
+  recordCurrentSnapshot(showCatchUp);
+
+  try {
+    writeStoredJson(LOCATION_STORAGE_KEY, savedLocation);
+    writeStoredJson(WEATHER_CACHE_KEY, weatherCache);
+  } catch (error) {
+    showToast(`Forecast loaded, but this device couldn't save it: ${error.message}`);
+  }
+}
+
+function handleWeatherFailure(error, { showCatchUp = false } = {}) {
+  if (weatherCache) {
+    activeLocation = savedLocation || weatherCache.location;
+    const savedWeather = convertForecastUnits(weatherCache.weather, weatherCache.unit, preferences.temperatureUnit);
+    renderWeather(savedWeather, weatherCache.location, { savedAt: weatherCache.savedAt, fresh: false });
+    updateSky();
+    document.querySelector("#weather-status").textContent =
+      `Couldn't refresh. Showing the saved forecast from ${new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit" }).format(new Date(weatherCache.savedAt))}; it may be stale.`;
+    if (showCatchUp) recordCurrentSnapshot(true);
+  } else {
+    document.querySelector("#weather-status").textContent = "No forecast is available. Try again or choose a city instead.";
+    if (showCatchUp) recordCurrentSnapshot(true);
+  }
+  showToast(error.message);
+}
+
+async function setTemperatureUnit(unit) {
+  const previousUnit = preferences.temperatureUnit;
+  preferences.temperatureUnit = unit === "C" ? "C" : "F";
+  try {
+    writeStoredJson(PREFERENCES_KEY, preferences);
+  } catch (error) {
+    preferences.temperatureUnit = previousUnit;
+    document.querySelector("#temperature-unit").value = previousUnit;
+    showToast(`Couldn't save that setting: ${error.message}`);
+    return;
+  }
+
+  if (weatherCache) {
+    const converted = convertForecastUnits(weatherCache.weather, weatherCache.unit, preferences.temperatureUnit);
+    activeLocation = savedLocation || weatherCache.location;
+    renderWeather(converted, weatherCache.location, { savedAt: weatherCache.savedAt, fresh: false });
+    updateSky();
+  }
+  if (savedLocation) {
+    try {
+      await fetchWeatherForLocation(savedLocation);
+    } catch (error) {
+      handleWeatherFailure(error);
+    }
+  }
+}
+
+function openLocationDialog() {
+  locationStatus.textContent = "";
+  locationResults.replaceChildren();
+  locationDialog.showModal();
+  locationQuery.focus();
+}
+
+async function searchLocations(query) {
+  const response = await fetch(buildGeocodingUrl(query));
+  if (!response.ok) throw new Error(`Place search returned ${response.status}.`);
+  const data = await response.json();
+  return Array.isArray(data.results) ? data.results : [];
+}
+
+function renderLocationResults(results) {
+  locationResults.replaceChildren();
+  for (const result of results) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "location-result";
+    const name = document.createElement("strong");
+    name.textContent = result.name;
+    const detail = document.createElement("span");
+    detail.textContent = [result.admin1, result.country].filter(Boolean).join(", ");
+    button.append(name, detail);
+    button.addEventListener("click", async () => {
+      const location = {
+        latitude: Number(result.latitude.toFixed(2)),
+        longitude: Number(result.longitude.toFixed(2)),
+        label: [result.name, result.admin1, result.country].filter(Boolean).join(", "),
+        timezone: result.timezone || "UTC"
+      };
+      locationStatus.textContent = "Loading the local forecast…";
+      try {
+        await fetchWeatherForLocation(location);
+        locationDialog.close();
+      } catch (error) {
+        locationStatus.textContent = error.message;
+      }
+    });
+    locationResults.append(button);
+  }
+  if (!results.length) locationStatus.textContent = "No places found. Try a nearby city or town name.";
+}
+
+function showDetails(kind) {
+  const title = document.querySelector("#detail-title");
+  const eyebrow = document.querySelector("#detail-eyebrow");
+  const copy = document.querySelector("#detail-copy");
+  copy.replaceChildren();
+  if (kind === "weather") {
+    eyebrow.textContent = "LOCAL FORECAST";
+    title.textContent = "Weather, right now";
+    const lines = currentWeather
+      ? [
+          `Temperature: ${formatTemperature(currentWeather.current.temperature_2m, currentWeatherUnit)}`,
+          `Feels like: ${formatTemperature(currentWeather.current.apparent_temperature, currentWeatherUnit)}`,
+          `Wind: ${Math.round(currentWeather.current.wind_speed_10m)} ${currentWeatherUnit === "C" ? "km/h" : "mph"}`,
+          `Model time: ${currentWeather.current.time} ${activeLocation?.timezoneAbbreviation || ""}`,
+          `Saved location: ${activeLocation?.label || "not set"}`,
+          "Open-Meteo forecasts are model-based, not readings from a personal weather station."
+        ]
+      : ["No weather has been requested. Use your location or choose a city to load a forecast."];
+    for (const line of lines) {
+      const paragraph = document.createElement("p");
+      paragraph.textContent = line;
+      copy.append(paragraph);
+    }
+  } else {
+    if (!currentSky) throw new Error("The sky reading is not ready yet.");
+    const moon = currentSky.moon;
+    eyebrow.textContent = "LOCAL ASTRONOMY";
+    title.textContent = moon.name;
+    const lines = [
+      `Illuminated: ${moon.illumination}%`,
+      `Lunar age: ${moon.ageDays.toFixed(2)} days since the last new Moon`,
+      `Tropical zodiac sign: ${moon.sign} (${moon.longitude.toFixed(1)}° ecliptic longitude)`,
+      "Calculated locally with Astronomy Engine. The zodiac label is a tropical astrological correspondence, not an astronomical constellation."
+    ];
+    for (const line of lines) {
+      const paragraph = document.createElement("p");
+      paragraph.textContent = line;
+      copy.append(paragraph);
+    }
+  }
+  detailDialog.showModal();
+}
+
+function openProfileDialog() {
+  profileStatus.textContent = "";
+  profileForm.dataset.mode = "edit";
+  document.querySelector("#profile-delete-confirm").hidden = true;
+  document.querySelector("#delete-profile").textContent = profiles.length === 1
+    ? "Reset this profile"
+    : "Delete this profile";
+  profileNameInput.value = currentProfile()?.name || "";
+  profileDialog.showModal();
+  profileNameInput.focus();
+}
+
+function addProfile(name) {
+  const profile = { id: crypto.randomUUID(), name, mood: null };
+  const nextProfiles = [...profiles, profile];
+  writeStoredJson(PROFILE_STORAGE_KEY, nextProfiles);
+  writeStoredJson(PROFILE_KEY, profile.id);
+  profiles = nextProfiles;
+  activeProfileId = profile.id;
+  renderProfiles();
+  renderGreeting();
+  renderMoodChoices();
+  recordCurrentSnapshot();
+}
+
+function requestProfileDeletion() {
+  const profile = currentProfile();
+  if (!profile) return;
+  document.querySelector("#profile-delete-copy").textContent =
+    profiles.length === 1
+      ? `Reset ${profile.name}'s profile? Its saved mood and check-in history will be removed from this device, then a fresh “My sky” profile will be created.`
+      : `Delete ${profile.name}'s profile? Its saved mood and check-in history will be removed from this device. Shared weather location will stay.`;
+  document.querySelector("#profile-delete-confirm").hidden = false;
+  document.querySelector("#confirm-profile-delete").focus();
+}
+
+function deleteCurrentProfile() {
+  const profile = currentProfile();
+  if (!profile) throw new Error("The selected profile is unavailable.");
+  const remaining = profiles.filter((item) => item.id !== profile.id);
+  const nextProfiles = remaining.length
+    ? remaining
+    : [{ id: crypto.randomUUID(), name: "My sky", mood: null }];
+  const nextActiveId = remaining.length ? remaining[0].id : nextProfiles[0].id;
+  writeStoredJson(PROFILE_STORAGE_KEY, nextProfiles);
+  writeStoredJson(PROFILE_KEY, nextActiveId);
+  deleteSnapshot(profile.id);
+  profiles = nextProfiles;
+  activeProfileId = nextActiveId;
+  renderProfiles();
+  renderGreeting();
+  renderMoodChoices();
+  renderCatchUp(null);
+  recordCurrentSnapshot(true);
+}
+
+async function start() {
+  try {
+    const response = await fetch("data/app-data.json");
+    if (!response.ok) throw new Error(`Couldn't load app data (${response.status}).`);
+    appData = await response.json();
+
+    preferences = readStoredJson(PREFERENCES_KEY, { temperatureUnit: "F" });
+    if (!preferences || !["F", "C"].includes(preferences.temperatureUnit)) {
+      throw new Error("Saved temperature preferences have an unexpected format.");
+    }
+    document.querySelector("#temperature-unit").value = preferences.temperatureUnit;
+
+    profiles = readStoredJson(PROFILE_STORAGE_KEY, []);
+    if (!Array.isArray(profiles) || profiles.some((profile) => !profile.id || !profile.name)) {
+      throw new Error("Saved profiles are in an unexpected format.");
+    }
+    if (!profiles.length) {
+      profiles = [{ id: crypto.randomUUID(), name: "My sky", mood: null }];
+      writeStoredJson(PROFILE_STORAGE_KEY, profiles);
+    }
+    activeProfileId = readStoredJson(PROFILE_KEY, profiles[0].id);
+    if (!profiles.some((profile) => profile.id === activeProfileId)) activeProfileId = profiles[0].id;
+    savedLocation = readStoredJson(LOCATION_STORAGE_KEY, null);
+    weatherCache = readStoredJson(WEATHER_CACHE_KEY, null);
+    if (savedLocation && (!Number.isFinite(savedLocation.latitude) || !Number.isFinite(savedLocation.longitude))) {
+      throw new Error("Saved weather location has an unexpected format.");
+    }
+    if (weatherCache) {
+      if (
+        !weatherCache.weather?.current ||
+        !weatherCache.location ||
+        !["F", "C"].includes(weatherCache.unit) ||
+        !Number.isFinite(weatherCache.savedAt)
+      ) {
+        throw new Error("Saved weather forecast has an unexpected format.");
+      }
+      savedLocation = savedLocation || weatherCache.location;
+      currentWeather = convertForecastUnits(weatherCache.weather, weatherCache.unit, preferences.temperatureUnit);
+      currentWeatherUnit = preferences.temperatureUnit;
+      activeLocation = savedLocation;
+      renderWeather(currentWeather, activeLocation, { savedAt: weatherCache.savedAt, fresh: false });
+    } else {
+      activeLocation = savedLocation;
+    }
+
+    renderProfiles();
+    renderGreeting();
+    renderMoodChoices();
+    updateSky();
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("sw.js").catch((error) => {
+        showToast(`Offline install isn't available: ${error.message}`);
+      });
+    }
+    if (savedLocation) {
+      fetchWeatherForLocation(savedLocation, { showCatchUp: true })
+        .catch((error) => handleWeatherFailure(error, { showCatchUp: true }));
+    } else {
+      recordCurrentSnapshot(true);
+    }
+  } catch (error) {
+    document.querySelector("#greeting").textContent = "We couldn't open this reading.";
+    showToast(error.message);
+    throw error;
+  }
+}
+
+profileSelect.addEventListener("change", () => {
+  activeProfileId = profileSelect.value;
+  try {
+    writeStoredJson(PROFILE_KEY, activeProfileId);
+    renderGreeting();
+    renderMoodChoices();
+    recordCurrentSnapshot(true);
+  } catch (error) {
+    showToast(`Couldn't switch profiles: ${error.message}`);
+  }
+});
+
+document.querySelector("#manage-profiles").addEventListener("click", openProfileDialog);
+document.querySelector("#weather-action").addEventListener("click", loadWeather);
+document.querySelector("#city-action").addEventListener("click", openLocationDialog);
+document.querySelector("#temperature-unit").addEventListener("change", (event) => {
+  setTemperatureUnit(event.target.value);
+});
+document.querySelectorAll(".detail-trigger").forEach((button) => {
+  button.addEventListener("click", () => showDetails(button.dataset.detail));
+});
+document.querySelectorAll("[data-close-dialog]").forEach((button) => {
+  button.addEventListener("click", () => button.closest("dialog").close());
+});
+document.querySelector("#new-profile").addEventListener("click", () => {
+  profileForm.dataset.mode = "new";
+  document.querySelector("#profile-delete-confirm").hidden = true;
+  profileNameInput.value = "";
+  profileStatus.textContent = "Add a name, then choose Save name.";
+  profileNameInput.focus();
+});
+profileForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const name = profileNameInput.value.trim();
+  if (!name) {
+    profileStatus.textContent = "Please enter a name.";
+    return;
+  }
+  try {
+    if (profileForm.dataset.mode === "new") {
+      addProfile(name);
+      profileForm.dataset.mode = "edit";
+    } else {
+      const profile = currentProfile();
+      if (!profile) throw new Error("The selected profile is unavailable.");
+      profile.name = name;
+      writeStoredJson(PROFILE_STORAGE_KEY, profiles);
+      renderProfiles();
+      renderGreeting();
+    }
+    profileDialog.close();
+  } catch (error) {
+    profileStatus.textContent = `Couldn't save the profile: ${error.message}`;
+  }
+});
+document.querySelector("#delete-profile").addEventListener("click", requestProfileDeletion);
+document.querySelector("#cancel-profile-delete").addEventListener("click", () => {
+  document.querySelector("#profile-delete-confirm").hidden = true;
+  document.querySelector("#delete-profile").focus();
+});
+document.querySelector("#confirm-profile-delete").addEventListener("click", () => {
+  try {
+    deleteCurrentProfile();
+    profileDialog.close();
+  } catch (error) {
+    profileStatus.textContent = `Couldn't delete this profile: ${error.message}`;
+  }
+});
+locationForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const query = locationQuery.value.trim();
+  if (query.length < 2) {
+    locationStatus.textContent = "Enter at least two characters to search.";
+    return;
+  }
+  locationStatus.textContent = "Searching nearby places…";
+  locationResults.replaceChildren();
+  try {
+    renderLocationResults(await searchLocations(query));
+  } catch (error) {
+    locationStatus.textContent = error.message;
+  }
+});
+document.querySelector("#clear-location").addEventListener("click", () => {
+  try {
+    localStorage.removeItem(LOCATION_STORAGE_KEY);
+    localStorage.removeItem(WEATHER_CACHE_KEY);
+    savedLocation = null;
+    activeLocation = null;
+    weatherCache = null;
+    currentWeather = null;
+    document.querySelector("#temperature").textContent = "—";
+    document.querySelector("#weather-description").textContent = "Weather is waiting for you";
+    document.querySelector("#weather-icon").src = "img/weather/weather-temperature.svg";
+    document.querySelector("#weather-extra").textContent = "No location is saved. Nothing is shared until you ask.";
+    document.querySelector("#weather-status").textContent =
+      "Tapping sends your approximate location to Open-Meteo for a forecast; the location is saved on this device.";
+    document.querySelector("#weather-action span").textContent = "Use my location for weather";
+    updateSky();
+    recordCurrentSnapshot();
+    locationDialog.close();
+  } catch (error) {
+    locationStatus.textContent = `Couldn't clear the saved location: ${error.message}`;
+  }
+});
+detailDialog.addEventListener("click", (event) => {
+  if (event.target === detailDialog) detailDialog.close();
+});
+
+start().catch((error) => console.error(error));

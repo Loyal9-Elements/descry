@@ -1,0 +1,75 @@
+{
+  "meta": {
+    "version": "1.0",
+    "description": "Two-way mood check-in responses tied to live sky, moon phase, weather, and element match.",
+    "tone": "warm best friend over morning coffee \u2014 validating, grounded, zero pressure"
+  },
+  "mood_order": [
+    "heavy",
+    "restless",
+    "foggy",
+    "steady",
+    "bright"
+  ],
+  "moods": {
+    "heavy": {
+      "label": "Heavy",
+      "subtext": "weighed down or low",
+      "color": "#6b7280",
+      "data_reasons": {
+        "waning_or_new": "With the {moon_phase} Moon pulling energy inward, it makes total sense if things feel a little heavier than usual today.",
+        "weather_gray": "Gray skies and damp air naturally slow everything down\u2014your body is just matching the weather outside.",
+        "element_contrast": "Today's {moon_sign} Moon sits in a different element than your {sun_sign} Sun, which can feel like swimming slightly upstream.",
+        "default": "Today's {weekday_ruler} energy is asking you to slow down and feel what's real instead of forcing a fake smile."
+      },
+      "nudge": "Skip the big to-do list for now. Wrap your hands around a warm mug, drop your shoulders, and give yourself permission to just take today one small hour at a time."
+    },
+    "restless": {
+      "label": "Restless",
+      "subtext": "wired, tense, or scattered",
+      "color": "#d97706",
+      "data_reasons": {
+        "high_energy_ruler": "{weekday_ruler} energy can make your brain feel like it has way too many tabs open before noon.",
+        "full_moon": "A bright, full {moon_phase} Moon amplifies everything\u2014if you feel buzzing or on edge, you're not imagining it.",
+        "weather_wind": "Shifting wind outside often shows up as restless, scattered energy inside.",
+        "default": "There's a lot of moving energy in the sky today, and you're picking up on all of it."
+      },
+      "nudge": "Dump the top three thoughts rattling around in your head into your Notes app, then exhale longer than you inhale\u2014just three times. You don't have to solve the whole week today."
+    },
+    "foggy": {
+      "label": "Foggy",
+      "subtext": "tired, unmotivated, or meh",
+      "color": "#8b5cf6",
+      "data_reasons": {
+        "pre_sunrise": "You're up before the sun\u2014of course your brain hasn't fully booted up yet.",
+        "weather_gray": "Overcast skies and a {moon_phase} Moon make for classic low-battery weather.",
+        "waning_or_new": "The {moon_phase} phase favors rest and quiet resets over high-output hustle.",
+        "default": "Not every morning has to feel electric. Low-battery days are part of the cycle too."
+      },
+      "nudge": "Drink a full glass of water, open a curtain (or step by a bright window for 60 seconds), and pick just *one* easy win for the morning."
+    },
+    "steady": {
+      "label": "Steady",
+      "subtext": "calm, neutral, or grounded",
+      "color": "#0d9488",
+      "data_reasons": {
+        "element_match": "Today's {moon_sign} Moon speaks the same element as your {sun_sign} Sun\u2014no wonder you feel centered.",
+        "weather_clear": "Calm skies and {weekday_ruler} energy are giving you a really clean, balanced backdrop today.",
+        "default": "You're right in sync with today's {moon_phase} Moon\u2014quietly grounded and steady."
+      },
+      "nudge": "Ride that quiet peace. Do one small thing today purely because it keeps your space and head feeling this clear."
+    },
+    "bright": {
+      "label": "Bright",
+      "subtext": "hopeful, light, or energized",
+      "color": "#eab308",
+      "data_reasons": {
+        "element_match": "Today's {moon_sign} Moon is backing up your {sun_sign} Sun right out of the gate\u2014that's real alignment.",
+        "weather_clear": "Clear light outside + {weekday_ruler} energy is a great combo for feeling wide awake and hopeful.",
+        "waxing_or_full": "The {moon_phase} Moon is building momentum, and you're catching the good wave of it.",
+        "default": "Something about today's sky is clicking with you\u2014trust that good feeling."
+      },
+      "nudge": "Put a little of this bright energy toward something *you* actually want to do today\u2014before everybody else claims your time."
+    }
+  }
+}
