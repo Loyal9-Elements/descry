@@ -516,6 +516,20 @@ h2 {
   font-weight: 700;
 }
 
+.reflection .reflection-reason {
+  margin-bottom: 7px;
+  color: var(--ink);
+}
+
+.reflection .reflection-context {
+  margin-bottom: 8px;
+  font-size: .82rem;
+}
+
+.reflection .reflection-nudge {
+  margin-top: 6px;
+}
+
 .crystal-arrival {
   margin-top: 12px;
   padding-top: 11px;
@@ -568,6 +582,13 @@ h2 {
   margin: 0;
   font-family: Georgia, "Times New Roman", serif;
   font-size: 1.14rem;
+  line-height: 1.55;
+}
+
+.daily-away-option {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: .8rem;
   line-height: 1.55;
 }
 

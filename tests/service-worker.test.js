@@ -48,6 +48,7 @@ test("service-worker install precaches existing shell, modules, and dynamic icon
   }
   for (const required of [
     "./js/sky.js",
+    "./js/readings.js",
     "./js/weather.js",
     "./js/checkin.js",
     "./js/numerology.js",
@@ -76,6 +77,7 @@ test("service-worker activation leaves unrelated origin caches alone", async () 
     "descry-preview-v8",
     "descry-preview-v9",
     "descry-preview-v10",
+    "descry-preview-v11",
     "descry-other-cache"
   ]);
   let activation;
@@ -91,6 +93,7 @@ test("service-worker activation leaves unrelated origin caches alone", async () 
     "descry-preview-v7",
     "descry-preview-v8",
     "descry-preview-v9",
-    "descry-preview-v10"
+    "descry-preview-v10",
+    "descry-preview-v11"
   ]);
 });

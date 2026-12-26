@@ -14,6 +14,7 @@ import {
   formatZonedDate,
   formatZonedDateTime
 } from "./sky.js";
+import { buildRotatingDailyCopy, interpolateReading, selectMoodReason } from "./readings.js";
 import { getBirthReading, getElementForSign } from "./numerology.js";
 import { getRisingReading, resolveLocalBirthTime } from "./birthchart.js";
 import { makeBirthPlaceLabel, searchBirthCities } from "./birthplace.js";
@@ -235,6 +236,35 @@ function getElementMatchCopy(sunSign) {
     : `Today's Moon is in ${moonElement}; notice the contrast if it feels useful.`;
 }
 
+function getSelectedMoodReason(mood, profile) {
+  const sunSign = profile?.birthDate
+    ? getBirthReading(profile.name, profile.birthDate).sunSign
+    : null;
+  const sunElement = getElementForSign(sunSign);
+  const moonElement = getElementForSign(currentSky?.moon.sign);
+  const elementRelation = !sunElement || !moonElement
+    ? null
+    : sunElement === moonElement ? "match" : "contrast";
+  const selected = selectMoodReason(mood, {
+    timeBucket: getTimeBucket(new Date(), getTimeZone()),
+    moonPhaseBucket: currentSky?.moon.bucket,
+    elementRelation,
+    weatherBucket: currentWeather ? getWeatherBucket(currentWeather, currentWeatherUnit) : null,
+    weekdayRuler: currentCorrespondence?.ruler
+  });
+
+  return {
+    ...selected,
+    sunSign,
+    text: interpolateReading(selected.text, {
+      weekday_ruler: currentCorrespondence?.ruler || "current",
+      moon_phase: currentSky?.moon.name || "current",
+      moon_sign: currentSky?.moon.sign || "Moon",
+      sun_sign: sunSign || "Sun sign"
+    })
+  };
+}
+
 function renderMoodChoices() {
   const profile = currentProfile();
   const moodList = document.querySelector("#mood-list");
@@ -270,7 +300,8 @@ function renderMoodChoices() {
 
 function renderReflection() {
   const reflection = document.querySelector("#reflection");
-  const mood = appData.moods.find((item) => item.mood_key === currentProfile()?.mood);
+  const profile = currentProfile();
+  const mood = appData.moods.find((item) => item.mood_key === profile?.mood);
   if (!mood) {
     reflection.replaceChildren();
     const title = document.createElement("p");
@@ -282,11 +313,16 @@ function renderReflection() {
     return;
   }
 
-  const context = [
-    mood.nudge.replace(/\*([^*]+)\*/g, "$1"),
-    getWeatherReflection(currentWeather) || getTimeReflection(new Date(), getTimeZone()),
-    currentProfile()?.birthDate ? getElementMatchCopy(getBirthReading(currentProfile().name, currentProfile().birthDate).sunSign) : ""
-  ].filter(Boolean);
+  const reason = getSelectedMoodReason(mood, profile);
+  const weatherContext = getWeatherReflection(currentWeather);
+  const timeContext = getTimeReflection(new Date(), getTimeZone());
+  const contextualNote = reason.key.startsWith("reason_weather_")
+    ? timeContext
+    : reason.key === "reason_pre_sunrise" ? weatherContext : weatherContext || timeContext;
+  const elementContext = profile?.birthDate &&
+    !["reason_element_match", "reason_element_contrast"].includes(reason.key)
+    ? getElementMatchCopy(reason.sunSign)
+    : "";
   const day = currentCorrespondence?.day;
   const crystalSuggestions = day
     ? appData.crystal_recommendations?.[mood.mood_key]?.[day] || []
@@ -297,9 +333,21 @@ function renderReflection() {
     const title = document.createElement("p");
     title.className = "reflection-title";
     title.textContent = `${mood.label} is welcome here.`;
+    const reasonCopy = document.createElement("p");
+    reasonCopy.className = "reflection-reason";
+    reasonCopy.textContent = reason.text;
+    reflection.append(title, reasonCopy);
+    const contextCopy = [contextualNote, elementContext].filter(Boolean).join(" ");
+    if (contextCopy) {
+      const contextParagraph = document.createElement("p");
+      contextParagraph.className = "reflection-context";
+      contextParagraph.textContent = contextCopy;
+      reflection.append(contextParagraph);
+    }
     const nudge = document.createElement("p");
-    nudge.textContent = context.join(" ");
-    reflection.append(title, nudge);
+    nudge.className = "reflection-nudge";
+    nudge.textContent = mood.nudge.replace(/\*([^*]+)\*/g, "$1");
+    reflection.append(nudge);
     if (crystalSuggestions.length) {
       reflection.append(createCrystalArrival(mood, day, crystalSuggestions));
     }
@@ -573,7 +621,14 @@ function renderDailyCorrespondence(date = new Date()) {
     `${correspondence.day} · ${correspondence.ruler}${sunriseNote}`;
   document.querySelector("#ruler-icon").src = weekdayIcons[correspondence.day] || "img/weather/sunrise.svg";
   document.querySelector("#daily-theme").textContent = correspondence.theme;
-  document.querySelector("#daily-invitation").textContent = correspondence.away_option;
+  document.querySelector("#daily-invitation").textContent = buildRotatingDailyCopy(
+    correspondence,
+    currentSky.moon.bucket,
+    date,
+    getTimeZone()
+  );
+  document.querySelector("#daily-away-option").textContent =
+    `A no-prop option: ${correspondence.away_option}`;
 
   const details = document.querySelector("#correspondence-copy");
   details.replaceChildren();
