@@ -11,13 +11,18 @@ index.html                 App shell and accessible dialogs
 css/styles.css             Responsive dashboard styling
 js/app.js                  UI, profile, weather, and storage coordination
 js/checkin.js              Per-profile snapshots and return-visit summaries
+js/numerology.js           Local Pythagorean numbers and date-based Sun sign
+js/birthplace.js           Local city search for entered birthplaces
+js/birthchart.js           Historical local-time resolution and approximate Rising
 js/sky.js                  Moon, sunrise/sunset, and local weekday calculations
 js/weather.js              Open-Meteo URL, condition, unit, and forecast helpers
 js/vendor/astronomy.js     Vendored Astronomy Engine ESM library
 js/vendor/                  Upstream license and provenance
 data/*.csv                 Editable source data
 data/app-data.json         Generated browser data; do not hand-edit
+data/cities-us.json        Generated, filtered GeoNames birthplace index
 scripts/build-data.mjs     Rebuilds app-data.json from the source CSVs
+scripts/build-city-index.py Downloads/filters the GeoNames US index
 img/                       App artwork and selected, attributed SVG assets
 sw.js                      Versioned offline app-shell cache
 tests/                     Node built-in tests
@@ -29,6 +34,7 @@ Requirements: Node.js 18 or newer and Python 3 (for the local preview server). N
 
 ```powershell
 npm run data:build
+npm run cities:build
 npm test
 python -m http.server 8765 --bind 127.0.0.1
 ```
@@ -44,29 +50,32 @@ Blank herb safety fields mean **unknown**, not safe. The app labels symbolic pla
 ## Current behavior
 
 - Multiple named profiles and their mood selections are stored in this browser. Users can rename or delete a profile; deleting the last one creates a fresh “My sky” profile.
+- Profiles may also store a full name, birth date, birth time, and birthplace in this browser. Pythagorean Expression, Soul Urge, and Life Path numbers plus an approximate date-based tropical Sun sign are calculated locally. Birthplace type-ahead searches a bundled, filtered GeoNames US index; the user must select the matching city and state, and birth details are never sent to a lookup service. An approximate Rising sign is calculated locally with the selected place's coordinates and IANA time zone. Repeated daylight-saving times require a user choice, skipped local times are rejected, and results before 1970 are especially approximate.
 - Mood check-ins and return-visit snapshots are stored per profile in `localStorage`. They are not encrypted, synced, or backed up.
 - No location is requested until the user chooses “Use my location for weather” or searches for a city. Coordinates are rounded to 0.01° before being sent to Open-Meteo or saved. City names are sent to Open-Meteo's geocoding service.
 - A location explicitly saved by the user is refreshed on a later app open without asking for geolocation again. A saved forecast is shown when refresh fails and labeled as potentially stale. Temperature display supports Fahrenheit and Celsius.
 - Astronomy Engine runs locally for Moon phase, illumination, lunar age, tropical zodiac sign, and solar rise/set. Sunrise and sunset require a chosen location. Before local sunrise, the symbolic weekday uses the previous weekday and is labeled “before sunrise.” These are informational/cultural readings, not predictions.
 - Open-Meteo provides the weather forecast. The footer links to its service; review its attribution and usage terms before publishing or materially changing distribution.
-- The service worker supports an offline app shell after its initial successful install. Weather and city search still require a network connection.
+- The service worker precaches the profile city index for offline birthplace search after its initial successful install. Weather search and forecasts still require a network connection.
 - Return-visit copy compares the saved profile snapshot with the current reading. Weather pills refresh weather; mood pills lead to the mood controls; moon and time-related pills navigate to their relevant dashboard sections. Planetary-hour calculations and a dedicated hour popup are not implemented.
+- The mood reflection can include optional weather or time-of-day context and a Sun/Moon element prompt. A known weather bucket overrides the time-of-day suggestion slot; prompts are symbolic invitations, not claims about how weather affects a person's mood. Same-day weather and time changes appear in the catch-up strip when a new snapshot is recorded.
 
 ## Privacy and limitations
 
-All profile and check-in data stays in this browser's local storage unless the user chooses to send approximate coordinates or a city query to Open-Meteo. Anyone with access to the same browser profile may be able to read local data. Clearing site data removes profiles and snapshots. Weather data can be stale, and forecasts are model output rather than personal-station observations.
+All profile, birth, and check-in data stays in this browser's local storage unless the user chooses to send approximate coordinates or a city query to Open-Meteo. Anyone with access to the same browser profile may be able to read local data. Clearing site data removes profiles and snapshots. Weather data can be stale, and forecasts are model output rather than personal-station observations.
 
-The current dashboard does not implement accounts, cross-device sync, birth-chart calculations, numerology, herb substitution recommendations, or personalized medical guidance. Those are future scope, not available features.
+The current dashboard does not implement accounts, cross-device sync, a complete birth chart, herb substitution recommendations, or personalized medical guidance. Rising is approximate rather than a complete natal chart. Name/date numerology and the date-based Sun sign are lightweight cultural reflection features.
 
 ## Asset and dependency licenses
 
 - Astronomy Engine is vendored locally; its license and provenance are in `js/vendor/`.
+- The birthplace index is derived from GeoNames' US export, filtered to populated places with population at least 100 plus administrative seats, and redistributed under CC BY 4.0. The profile dialog and footer identify GeoNames and link to the license; rebuild it with `npm run cities:build`. Birthplace lookup currently covers U.S. places only.
 - Weather Icons and Tabler asset attribution/license notes are in `img/`.
 - Preserve those notices when distributing the project. Re-check upstream terms if assets or library versions are changed.
 
 ## Before sharing as a finished product
 
 1. Review `data/all-data.csv` and resolve its outstanding human-review/safety fields.
-2. Test the app on the target phones and browsers, including offline first install, keyboard navigation, and screen readers.
+2. Test the app on the target phones and browsers, including offline first install, birthplace search and profile save/reopen, daylight-saving gaps/folds, keyboard navigation, and screen readers.
 3. Review the Open-Meteo terms, asset attributions, and privacy wording for the intended audience and distribution.
 4. Create the Git repository and make a backup before deciding whether any source/reference files are redundant. No files have been deleted as part of this finish pass.

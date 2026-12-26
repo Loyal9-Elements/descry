@@ -50,7 +50,11 @@ test("service-worker install precaches existing shell, modules, and dynamic icon
     "./js/sky.js",
     "./js/weather.js",
     "./js/checkin.js",
+    "./js/numerology.js",
+    "./js/birthplace.js",
+    "./js/birthchart.js",
     "./js/vendor/astronomy.js",
+    "./data/cities-us.json",
     "./img/moon/moon-waxing-crescent-05.svg",
     "./img/moon/moon-waning-gibbous-06.svg",
     "./img/weather/weather-clear-night.svg",
@@ -65,11 +69,20 @@ test("service-worker activation leaves unrelated origin caches alone", async () 
     "unrelated-app-cache",
     "descry-preview-v2",
     "descry-preview-v3",
+    "descry-preview-v4",
+    "descry-preview-v5",
+    "descry-preview-v6",
     "descry-other-cache"
   ]);
   let activation;
   worker.listeners.get("activate")({ waitUntil: (promise) => { activation = promise; } });
   await activation;
 
-  assert.deepEqual(worker.deletedCaches, ["descry-preview-v2"]);
+  assert.deepEqual(worker.deletedCaches, [
+    "descry-preview-v2",
+    "descry-preview-v3",
+    "descry-preview-v4",
+    "descry-preview-v5",
+    "descry-preview-v6"
+  ]);
 });

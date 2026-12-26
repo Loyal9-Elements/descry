@@ -75,6 +75,27 @@ test("clearing or changing a saved location is included in the catch-up diff", (
   assert.ok(moved.changed.some((item) => item.key === "location"));
 });
 
+test("same-day weather and time-bucket changes remain catch-up layers", () => {
+  const previous = {
+    timestamp: 0,
+    planetaryDay: "Friday / Venus",
+    moonSign: "Leo",
+    moonPhaseBucket: "full",
+    timeBucket: "morning",
+    weatherBucket: "clear",
+    mood: "steady"
+  };
+  const current = {
+    ...previous,
+    timestamp: 60000,
+    timeBucket: "afternoon",
+    weatherBucket: "wet"
+  };
+  const diff = diffCheckIn(previous, current, 60000);
+  assert.deepEqual(diff.changed.map((item) => item.key), ["timeBucket", "weatherBucket"]);
+  assert.ok(buildCatchUpCopy(diff, current).pills.some((pill) => pill.target === "weather"));
+});
+
 test("snapshot corruption is surfaced instead of silently ignored", () => {
   useMemoryStorage();
   localStorage.setItem(getSnapshotKey("broken"), "{");

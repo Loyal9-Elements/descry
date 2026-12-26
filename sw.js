@@ -1,4 +1,4 @@
-const CACHE_NAME = "descry-preview-v3";
+const CACHE_NAME = "descry-preview-v7";
 const MOON_ICONS = [
   "moon-new",
   "moon-first-quarter",
@@ -37,8 +37,12 @@ const APP_FILES = [
   "./js/sky.js",
   "./js/weather.js",
   "./js/checkin.js",
+  "./js/numerology.js",
+  "./js/birthplace.js",
+  "./js/birthchart.js",
   "./js/vendor/astronomy.js",
   "./data/app-data.json",
+  "./data/cities-us.json",
   "./manifest.json",
   "./img/launcher-icon.png",
   "./img/launcher-icon-192.png",

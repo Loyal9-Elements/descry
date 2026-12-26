@@ -7,6 +7,9 @@ import {
   saveSnapshot
 } from "./checkin.js";
 import { getEffectiveWeekday, getMoonReading, getSolarEvents, formatZonedDate, formatZonedDateTime } from "./sky.js";
+import { getBirthReading, getElementForSign } from "./numerology.js";
+import { getRisingReading, resolveLocalBirthTime } from "./birthchart.js";
+import { makeBirthPlaceLabel, searchBirthCities } from "./birthplace.js";
 import {
   buildForecastUrl,
   buildGeocodingUrl,
@@ -29,6 +32,14 @@ const profileSelect = document.querySelector("#profile-select");
 const profileDialog = document.querySelector("#profile-dialog");
 const profileForm = document.querySelector("#profile-form");
 const profileNameInput = document.querySelector("#profile-name");
+const profileBirthDateInput = document.querySelector("#profile-birth-date");
+const profileBirthTimeInput = document.querySelector("#profile-birth-time");
+const profileBirthPlaceInput = document.querySelector("#profile-birth-place");
+const profileBirthPlaceResults = document.querySelector("#birth-place-results");
+const profileBirthPlaceStatus = document.querySelector("#birthplace-status");
+const profileBirthTimeOccurrenceInput = document.querySelector("#birth-time-occurrence");
+const profileBirthTimeOccurrenceLabel = document.querySelector("#birth-time-occurrence-label");
+const profileBirthTimeStatus = document.querySelector("#birth-time-status");
 const profileStatus = document.querySelector("#profile-status");
 const detailDialog = document.querySelector("#detail-dialog");
 const locationDialog = document.querySelector("#location-dialog");
@@ -49,6 +60,9 @@ let savedLocation = null;
 let activeLocation = null;
 let currentSky = null;
 let currentCorrespondence = null;
+let birthCities = null;
+let birthCitiesPromise = null;
+let selectedBirthPlace = null;
 let toastTimer;
 
 const weekdayIcons = {
@@ -83,6 +97,14 @@ function writeStoredJson(key, value) {
   localStorage.setItem(key, JSON.stringify(value));
 }
 
+function formatLocalDate(date = new Date()) {
+  return [
+    date.getFullYear(),
+    String(date.getMonth() + 1).padStart(2, "0"),
+    String(date.getDate()).padStart(2, "0")
+  ].join("-");
+}
+
 function showToast(message) {
   toast.textContent = message;
   toast.classList.add("is-visible");
@@ -109,6 +131,100 @@ function renderGreeting() {
   const profile = currentProfile();
   document.querySelector("#greeting").textContent =
     profile && profile.name ? `A little room to arrive, ${profile.name}.` : "A little room to arrive.";
+  renderPersonalReading();
+}
+
+function renderPersonalReading() {
+  const profile = currentProfile();
+  const card = document.querySelector("#personal-card");
+  const numbers = document.querySelector("#personal-numbers");
+  const note = document.querySelector("#personal-note");
+  numbers.replaceChildren();
+  if (!profile) {
+    card.hidden = true;
+    return;
+  }
+
+  const fullName = profile.name === "My sky" ? "" : profile.name;
+  const reading = getBirthReading(fullName, profile.birthDate || "");
+  const rising = getRisingReading(
+    profile.birthDate,
+    profile.birthTime,
+    profile.birthLocation,
+    profile.birthTimeOccurrence
+  );
+  const entries = [
+    ...(reading.expression !== null ? [["Expression", reading.expression], ["Soul Urge", reading.soulUrge]] : []),
+    ["Life Path", reading.lifePath],
+    ["Sun sign", reading.sunSign],
+    ["Approx. Rising", rising.status === "ready" ? rising.sign : null]
+  ].filter(([, value]) => value !== null);
+  if (!entries.length && !profile.birthTime && !profile.birthPlace) {
+    card.hidden = true;
+    return;
+  }
+  for (const [label, value] of entries) {
+    const item = document.createElement("div");
+    item.className = "personal-number";
+    const valueElement = document.createElement("strong");
+    valueElement.textContent = value ?? "—";
+    const labelElement = document.createElement("span");
+    labelElement.textContent = label;
+    item.append(valueElement, labelElement);
+    numbers.append(item);
+  }
+
+  const birthDetails = [
+    profile.birthTime ? `Birth time: ${profile.birthTime}` : "",
+    profile.birthPlace ? `Birthplace: ${profile.birthPlace}` : ""
+  ].filter(Boolean);
+  const sunNote = reading.sunSign
+    ? `Your approximate tropical Sun sign is ${reading.sunSign}. ${getElementMatchCopy(reading.sunSign)}`
+    : "Add a birth date for a Life Path number and approximate tropical Sun sign.";
+  const risingNote = getRisingStatusCopy(rising, profile);
+  note.textContent = [
+    "Pythagorean numerology is a symbolic reflection prompt, not a prediction.",
+    reading.expression === null ? "Add a full name for Expression and Soul Urge numbers." : "",
+    sunNote,
+    ...birthDetails,
+    profile.birthDate ? "Sun-sign boundaries can vary near transition dates; birth time and place are not used in this estimate." : "",
+    risingNote
+  ].filter(Boolean).join(" ");
+  card.hidden = false;
+}
+
+function getRisingStatusCopy(rising, profile) {
+  if (rising.status === "ready") {
+    return "Rising uses the selected city's coordinates and IANA time zone; historical results are approximate.";
+  }
+  if (rising.status === "ambiguous") {
+    return "This birth time happened twice during a clock change. Choose the correct occurrence in profile settings, or leave Rising blank.";
+  }
+  if (rising.status === "nonexistent") {
+    return "This local birth time did not occur because clocks changed. Check the recorded date and time.";
+  }
+  if (rising.status === "invalid-time-zone") {
+    return "The selected city's time zone is unavailable, so Rising could not be calculated.";
+  }
+  if (rising.status === "unavailable") {
+    return "Rising could not be resolved for this place and time.";
+  }
+  if (profile.birthDate && (!profile.birthTime || !profile.birthLocation)) {
+    return "Add a birth time and choose a matching U.S. city to calculate Approx. Rising.";
+  }
+  if (profile.birthPlace && !profile.birthLocation) {
+    return "Choose a matching U.S. city from the local results to calculate Approx. Rising.";
+  }
+  return "";
+}
+
+function getElementMatchCopy(sunSign) {
+  const sunElement = getElementForSign(sunSign);
+  const moonElement = getElementForSign(currentSky?.moon.sign);
+  if (!sunElement || !moonElement) return "Today's Moon element is not available.";
+  return sunElement === moonElement
+    ? `Today's Moon is also in ${moonElement}, a symbolic element match.`
+    : `Today's Moon is in ${moonElement}; notice the contrast if it feels useful.`;
 }
 
 function renderMoodChoices() {
@@ -158,6 +274,11 @@ function renderReflection() {
     return;
   }
 
+  const context = [
+    mood.nudge.replace(/\*([^*]+)\*/g, "$1"),
+    getWeatherReflection(currentWeather) || getTimeReflection(new Date(), getTimeZone()),
+    currentProfile()?.birthDate ? getElementMatchCopy(getBirthReading(currentProfile().name, currentProfile().birthDate).sunSign) : ""
+  ].filter(Boolean);
   reflection.classList.add("is-updating");
   requestAnimationFrame(() => {
     reflection.replaceChildren();
@@ -165,10 +286,42 @@ function renderReflection() {
     title.className = "reflection-title";
     title.textContent = `${mood.label} is welcome here.`;
     const nudge = document.createElement("p");
-    nudge.textContent = mood.nudge.replace(/\*([^*]+)\*/g, "$1");
+    nudge.textContent = context.join(" ");
     reflection.append(title, nudge);
     reflection.classList.remove("is-updating");
   });
+}
+
+function getTimeReflection(date, timeZone) {
+  const hour = Number(new Intl.DateTimeFormat("en-US", {
+    timeZone,
+    hour: "2-digit",
+    hourCycle: "h23"
+  }).format(date));
+  if (currentSky?.solar.sunrise &&
+      formatZonedDate(date, timeZone) === formatZonedDate(currentSky.solar.sunrise, timeZone) &&
+      date < currentSky.solar.sunrise) {
+    return "Before sunrise can be a quiet reset, if that suits this moment.";
+  }
+  if (hour < 5) return "Night can make room for rest and release, if that feels right.";
+  if (hour < 12) return "Morning can be a gentle time to begin, at your own pace.";
+  if (hour < 17) return "The afternoon can invite a small moment of momentum, if useful.";
+  if (hour < 21) return "Evening can offer space to wind down, if that feels kind.";
+  return "Night can make room for rest and release, if that feels right.";
+}
+
+function getWeatherReflection(weather) {
+  if (!weather) return "";
+  const bucket = getWeatherBucket(weather, currentWeatherUnit);
+  const prompts = {
+    clear: "Clear weather can be an invitation to notice light or step outside, if you want.",
+    gray: "Gray skies can offer a cozy, contained pause, if that feels good.",
+    cloudy: "Clouds can be a soft backdrop; take the day at your own pace.",
+    wind: "Wind can be a cue to find a steady breath or grounding moment, if useful.",
+    cold: "Cold weather can invite warmth and an extra layer, if that suits you.",
+    wet: "Rain or storms can be a reason to make a little room indoors, if you prefer."
+  };
+  return prompts[bucket] || "";
 }
 
 function selectMood(moodKey) {
@@ -278,6 +431,8 @@ function updateSky(date = new Date()) {
   renderMoon();
   renderSolarTimes();
   renderDailyCorrespondence(date);
+  renderPersonalReading();
+  renderReflection();
 }
 
 function renderMoon() {
@@ -560,6 +715,130 @@ function renderLocationResults(results) {
   if (!results.length) locationStatus.textContent = "No places found. Try a nearby city or town name.";
 }
 
+async function loadBirthCities() {
+  if (birthCities) return birthCities;
+  if (!birthCitiesPromise) {
+    birthCitiesPromise = (async () => {
+      const response = await fetch("data/cities-us.json");
+      if (!response.ok) throw new Error(`Couldn't load the offline birthplace list (${response.status}).`);
+      const data = await response.json();
+      if (!Array.isArray(data.cities) || data.cities.some((city) =>
+        !city.id ||
+        !city.name ||
+        !city.state ||
+        !Number.isFinite(city.latitude) ||
+        !Number.isFinite(city.longitude) ||
+        !city.timeZone
+      )) {
+        throw new Error("The offline birthplace list has an unexpected format.");
+      }
+      birthCities = data.cities;
+      return birthCities;
+    })();
+  }
+  try {
+    return await birthCitiesPromise;
+  } catch (error) {
+    birthCitiesPromise = null;
+    throw error;
+  }
+}
+
+function renderBirthCityResults(query) {
+  profileBirthPlaceResults.replaceChildren();
+  if (selectedBirthPlace && query === selectedBirthPlace.label) {
+    profileBirthPlaceResults.hidden = true;
+    profileBirthPlaceStatus.textContent = `Selected ${selectedBirthPlace.label}.`;
+    return;
+  }
+  if (query.trim().length < 2) {
+    profileBirthPlaceResults.hidden = true;
+    profileBirthPlaceStatus.textContent = "Type at least two characters to search the offline U.S. city list.";
+    return;
+  }
+  if (!birthCities) {
+    profileBirthPlaceResults.hidden = true;
+    profileBirthPlaceStatus.textContent = "The offline city list is still loading.";
+    return;
+  }
+
+  const matches = searchBirthCities(birthCities, query);
+  profileBirthPlaceResults.hidden = matches.length === 0;
+  for (const city of matches) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "location-result";
+    const name = document.createElement("strong");
+    name.textContent = makeBirthPlaceLabel(city);
+    const detail = document.createElement("span");
+    detail.textContent = `Population ${city.population.toLocaleString()} · GeoNames place`;
+    button.append(name, detail);
+    button.addEventListener("click", () => {
+      selectedBirthPlace = {
+        id: city.id,
+        name: city.name,
+        state: city.state,
+        latitude: city.latitude,
+        longitude: city.longitude,
+        timeZone: city.timeZone,
+        label: makeBirthPlaceLabel(city)
+      };
+      profileBirthPlaceInput.value = selectedBirthPlace.label;
+      profileBirthPlaceResults.replaceChildren();
+      profileBirthPlaceResults.hidden = true;
+      profileBirthPlaceStatus.textContent = `Selected ${selectedBirthPlace.label}.`;
+      profileBirthTimeOccurrenceInput.value = "";
+      updateBirthTimeChoice();
+    });
+    profileBirthPlaceResults.append(button);
+  }
+  profileBirthPlaceStatus.textContent = matches.length
+    ? `${matches.length} local match${matches.length === 1 ? "" : "es"}; choose the city and state that match the birthplace.`
+    : "No local U.S. city matches. Check the spelling or use the city and state abbreviation.";
+}
+
+function formatUtcOffset(date, timeZone) {
+  const name = new Intl.DateTimeFormat("en-US", {
+    timeZone,
+    timeZoneName: "shortOffset"
+  }).formatToParts(date).find((part) => part.type === "timeZoneName")?.value;
+  return name || "UTC offset unavailable";
+}
+
+function updateBirthTimeChoice() {
+  const place = selectedBirthPlace;
+  const date = profileBirthDateInput.value;
+  const time = profileBirthTimeInput.value;
+  profileBirthTimeOccurrenceLabel.hidden = true;
+  profileBirthTimeOccurrenceInput.hidden = true;
+  if (!place || !date || !time) {
+    profileBirthTimeStatus.textContent = "";
+    return;
+  }
+
+  const result = resolveLocalBirthTime(date, time, place.timeZone);
+  if (result.status === "ambiguous") {
+    const [first, second] = result.candidates;
+    profileBirthTimeOccurrenceInput.options[1].textContent =
+      `First occurrence (${formatUtcOffset(first, place.timeZone)})`;
+    profileBirthTimeOccurrenceInput.options[2].textContent =
+      `Second occurrence (${formatUtcOffset(second, place.timeZone)})`;
+    profileBirthTimeOccurrenceLabel.hidden = false;
+    profileBirthTimeOccurrenceInput.hidden = false;
+    profileBirthTimeStatus.textContent =
+      "Daylight-saving time made this local time occur twice. Choose the recorded occurrence, or leave it unselected to skip Rising.";
+  } else if (result.status === "nonexistent") {
+    profileBirthTimeStatus.textContent =
+      "That local time did not occur because clocks changed. Check the birth record; Rising will be left blank.";
+  } else if (result.status === "unique") {
+    profileBirthTimeStatus.textContent = "";
+  } else if (result.status === "invalid-time-zone") {
+    profileBirthTimeStatus.textContent = "This place's time-zone identifier could not be resolved on this device.";
+  } else {
+    profileBirthTimeStatus.textContent = "Enter a valid birth date and time to calculate Rising.";
+  }
+}
+
 function showDetails(kind) {
   const title = document.querySelector("#detail-title");
   const eyebrow = document.querySelector("#detail-eyebrow");
@@ -604,19 +883,50 @@ function showDetails(kind) {
 }
 
 function openProfileDialog() {
+  const profile = currentProfile();
   profileStatus.textContent = "";
   profileForm.dataset.mode = "edit";
   document.querySelector("#profile-delete-confirm").hidden = true;
   document.querySelector("#delete-profile").textContent = profiles.length === 1
     ? "Reset this profile"
     : "Delete this profile";
-  profileNameInput.value = currentProfile()?.name || "";
+  profileNameInput.value = profile?.name || "";
+  profileBirthDateInput.value = profile?.birthDate || "";
+  profileBirthTimeInput.value = profile?.birthTime || "";
+  selectedBirthPlace = profile?.birthLocation
+    ? {
+        ...profile.birthLocation,
+        label: makeBirthPlaceLabel(profile.birthLocation)
+      }
+    : null;
+  profileBirthPlaceInput.value = profile?.birthPlace || selectedBirthPlace?.label || "";
+  profileBirthPlaceResults.replaceChildren();
+  profileBirthPlaceResults.hidden = true;
+  profileBirthTimeOccurrenceInput.value = profile?.birthTimeOccurrence || "";
+  profileBirthPlaceStatus.textContent = selectedBirthPlace
+    ? `Selected ${selectedBirthPlace.label}.`
+    : "Type your birthplace; matching is done from an offline U.S. city list. No location lookup is sent over the network.";
+  updateBirthTimeChoice();
   profileDialog.showModal();
   profileNameInput.focus();
+  loadBirthCities()
+    .then(() => renderBirthCityResults(profileBirthPlaceInput.value))
+    .catch((error) => {
+      profileBirthPlaceStatus.textContent = error.message;
+    });
 }
 
-function addProfile(name) {
-  const profile = { id: crypto.randomUUID(), name, mood: null };
+function addProfile(name, birthDate, birthTime, birthPlace, birthLocation, birthTimeOccurrence) {
+  const profile = {
+    id: crypto.randomUUID(),
+    name,
+    birthDate,
+    birthTime,
+    birthPlace,
+    birthLocation,
+    birthTimeOccurrence,
+    mood: null
+  };
   const nextProfiles = [...profiles, profile];
   writeStoredJson(PROFILE_STORAGE_KEY, nextProfiles);
   writeStoredJson(PROFILE_KEY, profile.id);
@@ -625,6 +935,7 @@ function addProfile(name) {
   renderProfiles();
   renderGreeting();
   renderMoodChoices();
+  renderReflection();
   recordCurrentSnapshot();
 }
 
@@ -633,8 +944,8 @@ function requestProfileDeletion() {
   if (!profile) return;
   document.querySelector("#profile-delete-copy").textContent =
     profiles.length === 1
-      ? `Reset ${profile.name}'s profile? Its saved mood and check-in history will be removed from this device, then a fresh “My sky” profile will be created.`
-      : `Delete ${profile.name}'s profile? Its saved mood and check-in history will be removed from this device. Shared weather location will stay.`;
+      ? `Reset ${profile.name}'s profile? Its saved birth details, mood, and check-in history will be removed from this device, then a fresh “My sky” profile will be created.`
+      : `Delete ${profile.name}'s profile? Its saved birth details, mood, and check-in history will be removed from this device. Shared weather location will stay.`;
   document.querySelector("#profile-delete-confirm").hidden = false;
   document.querySelector("#confirm-profile-delete").focus();
 }
@@ -675,10 +986,30 @@ async function start() {
     if (!Array.isArray(profiles) || profiles.some((profile) => !profile.id || !profile.name)) {
       throw new Error("Saved profiles are in an unexpected format.");
     }
+    if (profiles.some((profile) => {
+      const place = profile.birthLocation;
+      return place != null && (
+        typeof place !== "object" ||
+        !place.id ||
+        !place.name ||
+        !place.state ||
+        !Number.isFinite(place.latitude) ||
+        place.latitude < -90 ||
+        place.latitude > 90 ||
+        !Number.isFinite(place.longitude) ||
+        place.longitude < -180 ||
+        place.longitude > 180 ||
+        typeof place.timeZone !== "string" ||
+        !place.timeZone
+      );
+    })) {
+      throw new Error("Saved birthplace data has an unexpected format.");
+    }
     if (!profiles.length) {
       profiles = [{ id: crypto.randomUUID(), name: "My sky", mood: null }];
       writeStoredJson(PROFILE_STORAGE_KEY, profiles);
     }
+    profileBirthDateInput.max = formatLocalDate();
     activeProfileId = readStoredJson(PROFILE_KEY, profiles[0].id);
     if (!profiles.some((profile) => profile.id === activeProfileId)) activeProfileId = profiles[0].id;
     savedLocation = readStoredJson(LOCATION_STORAGE_KEY, null);
@@ -754,32 +1085,94 @@ document.querySelector("#new-profile").addEventListener("click", () => {
   profileForm.dataset.mode = "new";
   document.querySelector("#profile-delete-confirm").hidden = true;
   profileNameInput.value = "";
-  profileStatus.textContent = "Add a name, then choose Save name.";
+  profileBirthDateInput.value = "";
+  profileBirthTimeInput.value = "";
+  profileBirthPlaceInput.value = "";
+  profileBirthPlaceResults.replaceChildren();
+  profileBirthPlaceResults.hidden = true;
+  profileBirthTimeOccurrenceInput.value = "";
+  profileBirthTimeOccurrenceLabel.hidden = true;
+  profileBirthTimeOccurrenceInput.hidden = true;
+  profileBirthTimeStatus.textContent = "";
+  profileBirthPlaceStatus.textContent = "Type your birthplace; matching is done from an offline U.S. city list. No location lookup is sent over the network.";
+  selectedBirthPlace = null;
+  loadBirthCities()
+    .then(() => renderBirthCityResults(profileBirthPlaceInput.value))
+    .catch((error) => {
+      profileBirthPlaceStatus.textContent = error.message;
+    });
+  profileStatus.textContent = "Add a name and optional birth details, then save the profile.";
   profileNameInput.focus();
 });
 profileForm.addEventListener("submit", (event) => {
   event.preventDefault();
   const name = profileNameInput.value.trim();
+  const birthDate = profileBirthDateInput.value;
+  const birthTime = profileBirthTimeInput.value;
+  const birthPlace = profileBirthPlaceInput.value.trim();
+  const birthLocation = selectedBirthPlace ? {
+    id: selectedBirthPlace.id,
+    name: selectedBirthPlace.name,
+    state: selectedBirthPlace.state,
+    latitude: selectedBirthPlace.latitude,
+    longitude: selectedBirthPlace.longitude,
+    timeZone: selectedBirthPlace.timeZone
+  } : null;
+  const birthTimeOccurrence = profileBirthTimeOccurrenceInput.value;
   if (!name) {
     profileStatus.textContent = "Please enter a name.";
     return;
   }
+  if (birthDate && birthDate > formatLocalDate()) {
+    profileStatus.textContent = "Birth date cannot be in the future.";
+    return;
+  }
   try {
     if (profileForm.dataset.mode === "new") {
-      addProfile(name);
+      addProfile(name, birthDate, birthTime, birthPlace, birthLocation, birthTimeOccurrence);
       profileForm.dataset.mode = "edit";
     } else {
       const profile = currentProfile();
       if (!profile) throw new Error("The selected profile is unavailable.");
       profile.name = name;
+      profile.birthDate = birthDate;
+      profile.birthTime = birthTime;
+      profile.birthPlace = birthPlace;
+      profile.birthLocation = birthLocation;
+      profile.birthTimeOccurrence = birthTimeOccurrence;
       writeStoredJson(PROFILE_STORAGE_KEY, profiles);
       renderProfiles();
       renderGreeting();
+      renderReflection();
     }
     profileDialog.close();
   } catch (error) {
     profileStatus.textContent = `Couldn't save the profile: ${error.message}`;
   }
+});
+profileBirthPlaceInput.addEventListener("input", () => {
+  if (selectedBirthPlace && profileBirthPlaceInput.value !== selectedBirthPlace.label) {
+    selectedBirthPlace = null;
+    profileBirthTimeOccurrenceInput.value = "";
+  }
+  updateBirthTimeChoice();
+  if (birthCities) {
+    renderBirthCityResults(profileBirthPlaceInput.value);
+  } else {
+    loadBirthCities()
+      .then(() => renderBirthCityResults(profileBirthPlaceInput.value))
+      .catch((error) => {
+        profileBirthPlaceStatus.textContent = error.message;
+      });
+  }
+});
+profileBirthDateInput.addEventListener("input", () => {
+  profileBirthTimeOccurrenceInput.value = "";
+  updateBirthTimeChoice();
+});
+profileBirthTimeInput.addEventListener("input", () => {
+  profileBirthTimeOccurrenceInput.value = "";
+  updateBirthTimeChoice();
 });
 document.querySelector("#delete-profile").addEventListener("click", requestProfileDeletion);
 document.querySelector("#cancel-profile-delete").addEventListener("click", () => {

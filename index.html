@@ -90,6 +90,17 @@
         </article>
       </section>
 
+      <section class="personal-card" id="personal-card" aria-labelledby="personal-title" hidden>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">YOUR PERSONAL SYMBOLS</p>
+            <h2 id="personal-title">A little about your numbers</h2>
+          </div>
+        </div>
+        <div class="personal-numbers" id="personal-numbers"></div>
+        <p class="personal-note" id="personal-note"></p>
+      </section>
+
       <section class="catch-up-card" id="catch-up" aria-labelledby="catch-up-title" hidden>
         <p class="eyebrow">SINCE YOUR LAST CHECK-IN</p>
         <h2 id="catch-up-title"></h2>
@@ -130,7 +141,7 @@
 
       <footer class="footer">
         <img src="img/ui/offline.svg" alt="">
-        <span>Your check-ins stay on this device. Weather by <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a>. Preview in progress.</span>
+        <span>Your check-ins stay on this device. Weather by <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a>. Place data from <a href="https://www.geonames.org/" target="_blank" rel="noreferrer">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>). Preview in progress.</span>
       </footer>
     </main>
 
@@ -139,12 +150,27 @@
         <button class="dialog-close" type="button" data-close-dialog aria-label="Close">×</button>
         <p class="eyebrow">YOUR PEOPLE</p>
         <h2 id="profile-dialog-title">Make this space yours</h2>
-        <label for="profile-name">Name for this profile</label>
-        <input id="profile-name" name="name" maxlength="32" autocomplete="off" required>
-        <p class="microcopy">Profiles and mood check-ins are saved only in this browser on this device.</p>
+        <label for="profile-name">Full name</label>
+        <input id="profile-name" name="name" maxlength="80" autocomplete="name" required>
+        <label for="profile-birth-date">Birth date (optional)</label>
+        <input id="profile-birth-date" name="birthDate" type="date">
+        <label for="profile-birth-time">Birth time (optional)</label>
+        <input id="profile-birth-time" name="birthTime" type="time">
+        <label for="profile-birth-place">Birthplace (optional; U.S. cities)</label>
+        <input id="profile-birth-place" name="birthPlace" maxlength="100" autocomplete="off">
+        <div class="location-results" id="birth-place-results" role="group" aria-label="Local birthplace matches" hidden></div>
+        <label id="birth-time-occurrence-label" for="birth-time-occurrence" hidden>That local time happened twice when clocks changed. Choose the occurrence if known.</label>
+        <select id="birth-time-occurrence" name="birthTimeOccurrence" hidden>
+          <option value="">Choose an occurrence</option>
+          <option value="earlier">First occurrence</option>
+          <option value="later">Second occurrence</option>
+        </select>
+        <p class="microcopy" id="birth-time-status" aria-live="polite"></p>
+        <p class="microcopy" id="birthplace-status" aria-live="polite">Type your birthplace; matching is done from an offline U.S. city list. No location lookup is sent over the network.</p>
+        <p class="microcopy">Profile and birth details stay in this browser on this device. Rising is approximate, uses the selected city’s coordinates and IANA time zone, and may be less reliable for dates before 1970.</p>
         <div class="dialog-actions">
           <button class="secondary-button" id="new-profile" type="button">Add another person</button>
-          <button class="primary-button" type="submit">Save name</button>
+          <button class="primary-button" type="submit">Save profile</button>
         </div>
         <button class="delete-button" id="delete-profile" type="button">Delete this profile</button>
         <div class="delete-confirm" id="profile-delete-confirm" hidden>
