@@ -12,9 +12,10 @@ css/styles.css             Responsive dashboard styling
 js/app.js                  UI, profile, weather, and storage coordination
 js/checkin.js              Per-profile snapshots and return-visit summaries
 js/numerology.js           Local Pythagorean numbers and date-based Sun sign
+js/crystals.js             Mood/day matching for crystal arrival prompts
 js/birthplace.js           Local city search for entered birthplaces
 js/birthchart.js           Historical local-time resolution and approximate Rising
-js/sky.js                  Moon, sunrise/sunset, and local weekday calculations
+js/sky.js                  Moon, solar events, weekday, and planetary-hour calculations
 js/weather.js              Open-Meteo URL, condition, unit, and forecast helpers
 js/vendor/astronomy.js     Vendored Astronomy Engine ESM library
 js/vendor/                  Upstream license and provenance
@@ -54,10 +55,11 @@ Blank herb safety fields mean **unknown**, not safe. The app labels symbolic pla
 - Mood check-ins and return-visit snapshots are stored per profile in `localStorage`. They are not encrypted, synced, or backed up.
 - No location is requested until the user chooses “Use my location for weather” or searches for a city. Coordinates are rounded to 0.01° before being sent to Open-Meteo or saved. City names are sent to Open-Meteo's geocoding service.
 - A location explicitly saved by the user is refreshed on a later app open without asking for geolocation again. A saved forecast is shown when refresh fails and labeled as potentially stale. Temperature display supports Fahrenheit and Celsius.
-- Astronomy Engine runs locally for Moon phase, illumination, lunar age, tropical zodiac sign, and solar rise/set. Sunrise and sunset require a chosen location. Before local sunrise, the symbolic weekday uses the previous weekday and is labeled “before sunrise.” These are informational/cultural readings, not predictions.
+- Astronomy Engine runs locally for Moon phase, illumination, lunar age, tropical zodiac sign, solar rise/set, and traditional planetary hours. Planetary hours require a chosen location; local daylight and nighttime are each divided into 12 unequal clock spans, and the current planet/hour and interval appear in the daily reading. The display refreshes at the next hour boundary; return-visit snapshots can surface hour changes. Before local sunrise, the symbolic weekday uses the previous weekday and is labeled “before sunrise.” These are informational/cultural readings, not predictions.
+- Choosing a mood matches its `intention-to-arrive.csv` tags against crystals assigned to the effective weekday, then shows up to three crystal names and their matching intention tags. The app supplies an original, optional reflection prompt instead of reproducing the source's meaning text; the [Wicca Academy crystal reference](https://wiccaacademy.com/witchs-cabinet/crystals/cheat-sheet/) is linked in the footer.
 - Open-Meteo provides the weather forecast. The footer links to its service; review its attribution and usage terms before publishing or materially changing distribution.
 - The service worker precaches the profile city index for offline birthplace search after its initial successful install. Weather search and forecasts still require a network connection.
-- Return-visit copy compares the saved profile snapshot with the current reading. Weather pills refresh weather; mood pills lead to the mood controls; moon and time-related pills navigate to their relevant dashboard sections. Planetary-hour calculations and a dedicated hour popup are not implemented.
+- Return-visit copy compares the saved profile snapshot with the current reading. Weather pills refresh weather; mood pills lead to the mood controls; moon and time-related pills navigate to their relevant dashboard sections. Planetary-hour details are inline in the daily correspondence card rather than a separate popup.
 - The mood reflection can include optional weather or time-of-day context and a Sun/Moon element prompt. A known weather bucket overrides the time-of-day suggestion slot; prompts are symbolic invitations, not claims about how weather affects a person's mood. Same-day weather and time changes appear in the catch-up strip when a new snapshot is recorded.
 
 ## Privacy and limitations

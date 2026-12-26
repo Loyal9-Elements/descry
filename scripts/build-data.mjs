@@ -1,6 +1,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { getMoodMatchedCrystals } from "../js/crystals.js";
 
 const projectRoot = resolve(fileURLToPath(new URL("..", import.meta.url)));
 
@@ -59,10 +60,12 @@ async function readCsv(relativePath) {
   return parseCsv(text, relativePath);
 }
 
-const [moods, correspondences, herbRows] = await Promise.all([
+const [moods, correspondences, herbRows, arrivalRows, crystalRows] = await Promise.all([
   readCsv("data/moods.csv"),
   readCsv("data/correspondences.csv"),
-  readCsv("data/all-data.csv")
+  readCsv("data/all-data.csv"),
+  readCsv("data/intention-to-arrive.csv"),
+  readCsv("data/crystals-cheat-sheet.csv")
 ]);
 
 const herbs = herbRows.map((row) => ({
@@ -86,12 +89,27 @@ const herbs = herbRows.map((row) => ({
   review_notes: row.review_notes
 }));
 
+const crystalRecommendations = Object.fromEntries(moods.map((mood) => [
+  mood.mood_key,
+  Object.fromEntries(correspondences.map((correspondence) => [
+    correspondence.day,
+    getMoodMatchedCrystals(crystalRows, arrivalRows, mood.mood_key, correspondence.day)
+  ]))
+]));
+
 const output = {
-  generated_from: ["data/moods.csv", "data/correspondences.csv", "data/all-data.csv"],
+  generated_from: [
+    "data/moods.csv",
+    "data/correspondences.csv",
+    "data/all-data.csv",
+    "data/intention-to-arrive.csv",
+    "data/crystals-cheat-sheet.csv"
+  ],
   generated_at: new Date().toISOString(),
   moods,
   correspondences,
-  herbs
+  herbs,
+  crystal_recommendations: crystalRecommendations
 };
 const outputPath = resolve(projectRoot, "data/app-data.json");
 await writeFile(outputPath, `${JSON.stringify(output, null, 2)}\n`, "utf8");

@@ -1,4 +1,4 @@
-const CACHE_NAME = "descry-preview-v7";
+const CACHE_NAME = "descry-preview-v11";
 const MOON_ICONS = [
   "moon-new",
   "moon-first-quarter",

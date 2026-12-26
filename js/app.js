@@ -6,7 +6,14 @@ import {
   loadSnapshot,
   saveSnapshot
 } from "./checkin.js";
-import { getEffectiveWeekday, getMoonReading, getSolarEvents, formatZonedDate, formatZonedDateTime } from "./sky.js";
+import {
+  getEffectiveWeekday,
+  getMoonReading,
+  getPlanetaryHour,
+  getSolarEvents,
+  formatZonedDate,
+  formatZonedDateTime
+} from "./sky.js";
 import { getBirthReading, getElementForSign } from "./numerology.js";
 import { getRisingReading, resolveLocalBirthTime } from "./birthchart.js";
 import { makeBirthPlaceLabel, searchBirthCities } from "./birthplace.js";
@@ -64,6 +71,7 @@ let birthCities = null;
 let birthCitiesPromise = null;
 let selectedBirthPlace = null;
 let toastTimer;
+let planetaryHourTimer;
 
 const weekdayIcons = {
   Sunday: "img/weather/sunrise.svg",
@@ -279,6 +287,10 @@ function renderReflection() {
     getWeatherReflection(currentWeather) || getTimeReflection(new Date(), getTimeZone()),
     currentProfile()?.birthDate ? getElementMatchCopy(getBirthReading(currentProfile().name, currentProfile().birthDate).sunSign) : ""
   ].filter(Boolean);
+  const day = currentCorrespondence?.day;
+  const crystalSuggestions = day
+    ? appData.crystal_recommendations?.[mood.mood_key]?.[day] || []
+    : [];
   reflection.classList.add("is-updating");
   requestAnimationFrame(() => {
     reflection.replaceChildren();
@@ -288,8 +300,37 @@ function renderReflection() {
     const nudge = document.createElement("p");
     nudge.textContent = context.join(" ");
     reflection.append(title, nudge);
+    if (crystalSuggestions.length) {
+      reflection.append(createCrystalArrival(mood, day, crystalSuggestions));
+    }
     reflection.classList.remove("is-updating");
   });
+}
+
+function createCrystalArrival(mood, day, suggestions) {
+  const section = document.createElement("div");
+  section.className = "crystal-arrival";
+  const heading = document.createElement("p");
+  heading.className = "crystal-arrival-title";
+  heading.textContent = `Crystal ideas for ${mood.label} on ${day}`;
+
+  const list = document.createElement("ul");
+  list.className = "crystal-suggestion-list";
+  for (const suggestion of suggestions) {
+    const item = document.createElement("li");
+    const crystal = document.createElement("strong");
+    crystal.textContent = suggestion.crystal;
+    const intentions = document.createElement("span");
+    intentions.textContent = `Traditionally associated with ${suggestion.intentions.join(", ")}`;
+    item.append(crystal, intentions);
+    list.append(item);
+  }
+
+  const note = document.createElement("p");
+  note.className = "crystal-arrival-note";
+  note.textContent = "If one feels right, choose a matched intention and take a slow breath. This is a symbolic prompt, not a promise or requirement; no crystal is needed.";
+  section.append(heading, list, note);
+  return section;
 }
 
 function getTimeReflection(date, timeZone) {
@@ -397,7 +438,7 @@ function recordCurrentSnapshot(showCatchUp = false) {
       : previous?.tempF ?? null;
     const snapshot = {
       planetaryDay: currentCorrespondence ? `${currentCorrespondence.day} / ${currentCorrespondence.ruler}` : previous?.planetaryDay ?? null,
-      planetaryHour: previous?.planetaryHour ?? null,
+      planetaryHour: currentSky?.planetaryHour ? getPlanetaryHourLabel(currentSky.planetaryHour) : null,
       moonPhaseBucket: currentSky?.moon.bucket ?? previous?.moonPhaseBucket ?? null,
       moonSign: currentSky?.moon.sign ?? previous?.moonSign ?? null,
       weatherBucket: currentWeather ? getWeatherBucket(currentWeather, currentWeatherUnit) : previous?.weatherBucket ?? null,
@@ -421,18 +462,29 @@ function getTimeZone() {
 }
 
 function updateSky(date = new Date()) {
+  clearTimeout(planetaryHourTimer);
+  planetaryHourTimer = null;
   const moon = getMoonReading(date);
   const solar = activeLocation
     ? getSolarEvents(activeLocation.latitude, activeLocation.longitude, date)
     : { sunrise: null, sunset: null };
   const timeZone = getTimeZone();
   const effectiveWeekday = getEffectiveWeekday(date, solar.sunrise, timeZone);
-  currentSky = { moon, solar, timeZone, effectiveWeekday };
+  const planetaryHour = activeLocation
+    ? getPlanetaryHour(activeLocation.latitude, activeLocation.longitude, date, timeZone)
+    : null;
+  currentSky = { moon, solar, timeZone, effectiveWeekday, planetaryHour };
   renderMoon();
   renderSolarTimes();
+  renderPlanetaryHour();
   renderDailyCorrespondence(date);
   renderPersonalReading();
   renderReflection();
+
+  if (planetaryHour) {
+    const delay = Math.max(1000, planetaryHour.end.getTime() - Date.now() + 250);
+    planetaryHourTimer = setTimeout(() => updateSky(), delay);
+  }
 }
 
 function renderMoon() {
@@ -459,6 +511,42 @@ function renderSolarTimes() {
   const sunriseText = sunrise ? `Next sunrise · ${formatZonedDateTime(sunrise, currentSky.timeZone)}` : "No sunrise in the next two days";
   const sunsetText = sunset ? `Next sunset · ${formatZonedDateTime(sunset, currentSky.timeZone)}` : "No sunset in the next two days";
   element.textContent = `${sunriseText}  ·  ${sunsetText}`;
+}
+
+function getPlanetaryHourLabel(hour) {
+  const period = hour.period === "daylight" ? "daylight" : "night";
+  return `${hour.planet} · ${hour.hourNumber}${getOrdinalSuffix(hour.hourNumber)} ${period} hour`;
+}
+
+function getOrdinalSuffix(number) {
+  const lastTwoDigits = number % 100;
+  if (lastTwoDigits >= 11 && lastTwoDigits <= 13) return "th";
+  return number % 10 === 1 ? "st" : number % 10 === 2 ? "nd" : number % 10 === 3 ? "rd" : "th";
+}
+
+function formatClockTime(date, timeZone) {
+  return new Intl.DateTimeFormat(undefined, {
+    timeZone,
+    hour: "numeric",
+    minute: "2-digit"
+  }).format(date);
+}
+
+function renderPlanetaryHour() {
+  const element = document.querySelector("#planetary-hour");
+  if (!activeLocation) {
+    element.textContent = "Choose a location to see the current planetary hour.";
+    return;
+  }
+  const hour = currentSky?.planetaryHour;
+  if (!hour) {
+    element.textContent = "Planetary hours aren't available here when sunrise or sunset can't be determined.";
+    return;
+  }
+
+  const start = formatClockTime(hour.start, currentSky.timeZone);
+  const end = formatClockTime(hour.end, currentSky.timeZone);
+  element.textContent = `Current planetary hour · ${getPlanetaryHourLabel(hour)} (${start}–${end})`;
 }
 
 function renderDailyCorrespondence(date = new Date()) {
@@ -489,12 +577,17 @@ function renderDailyCorrespondence(date = new Date()) {
 
   const details = document.querySelector("#correspondence-copy");
   details.replaceChildren();
+  const planetaryHour = currentSky?.planetaryHour;
   const lines = [
     ["Ruler", correspondence.ruler],
     ["Theme", correspondence.theme],
     ["Symbolic herb association", correspondence.ideal_herb],
     ["Everyday alternatives", correspondence.backup_label],
-    ["Safety note", correspondence.safety_note]
+    ["Safety note", correspondence.safety_note],
+    ["Current planetary hour", planetaryHour ? getPlanetaryHourLabel(planetaryHour) : null],
+    ["Clock span", planetaryHour
+      ? `${formatClockTime(planetaryHour.start, currentSky.timeZone)}–${formatClockTime(planetaryHour.end, currentSky.timeZone)}`
+      : null]
   ];
   for (const [label, value] of lines) {
     if (!value) continue;
@@ -507,6 +600,9 @@ function renderDailyCorrespondence(date = new Date()) {
   const disclaimer = document.createElement("p");
   disclaimer.textContent = "These are cultural correspondences, not medical or safety advice. Plant safety is still under review; blank fields mean unknown, not safe.";
   details.append(disclaimer);
+  const hourNote = document.createElement("p");
+  hourNote.textContent = "Traditional planetary hours divide local daylight and nighttime into 12 equal spans each. Their clock lengths change with the seasons.";
+  details.append(hourNote);
 }
 
 function renderWeather(weather, location, { savedAt = Date.now(), fresh = false } = {}) {
@@ -1226,6 +1322,12 @@ document.querySelector("#clear-location").addEventListener("click", () => {
 });
 detailDialog.addEventListener("click", (event) => {
   if (event.target === detailDialog) detailDialog.close();
+});
+
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState !== "visible") return;
+  updateSky();
+  recordCurrentSnapshot(true);
 });
 
 start().catch((error) => console.error(error));

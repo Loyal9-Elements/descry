@@ -96,6 +96,23 @@ test("same-day weather and time-bucket changes remain catch-up layers", () => {
   assert.ok(buildCatchUpCopy(diff, current).pills.some((pill) => pill.target === "weather"));
 });
 
+test("planetary-hour changes appear as a catch-up action", () => {
+  const previous = {
+    timestamp: 0,
+    planetaryHour: "Sun · 1st daylight hour",
+    mood: "steady"
+  };
+  const current = {
+    ...previous,
+    timestamp: 60000,
+    planetaryHour: "Venus · 2nd daylight hour"
+  };
+  const diff = diffCheckIn(previous, current, 60000);
+
+  assert.deepEqual(diff.changed.map((item) => item.key), ["planetaryHour"]);
+  assert.ok(buildCatchUpCopy(diff, current).pills.some((pill) => pill.target === "hour"));
+});
+
 test("snapshot corruption is surfaced instead of silently ignored", () => {
   useMemoryStorage();
   localStorage.setItem(getSnapshotKey("broken"), "{");

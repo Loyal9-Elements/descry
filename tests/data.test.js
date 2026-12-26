@@ -44,3 +44,11 @@ test("the guide's garden sage name resolves to the existing Garden Sage entry", 
   assert.ok(sage);
   assert.equal(sage.aliases_pipe_separated, "sage");
 });
+
+test("crystal recommendations are limited to mood intentions and weekdays", () => {
+  const suggestions = data.crystal_recommendations.heavy.Saturday;
+  assert.equal(suggestions.length, 3);
+  assert.ok(suggestions.every((item) =>
+    item.crystal && item.intentions.length > 0 && !Object.hasOwn(item, "meaning")
+  ));
+});

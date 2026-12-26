@@ -2,9 +2,11 @@
   "generated_from": [
     "data/moods.csv",
     "data/correspondences.csv",
-    "data/all-data.csv"
+    "data/all-data.csv",
+    "data/intention-to-arrive.csv",
+    "data/crystals-cheat-sheet.csv"
   ],
-  "generated_at": "2026-12-26T16:53:34.524Z",
+  "generated_at": "2026-12-26T18:50:50.594Z",
   "moods": [
     {
       "mood_order": "1",
@@ -216,7 +218,7 @@
       "moon_framing_new": "Fresh slate energy. One quiet, honest wish is more than enough today.",
       "mad_libs_template_1": "For today's energy, {ideal_label} is a classic match. If you don't have it nearby, {backup_label} is another simple option. {friendly_line} {moon_frame}",
       "mad_libs_template_2": "Keep your {day} ritual simple: try {ideal_label}, or reach for {backup_label} instead. {friendly_line} {moon_frame}",
-      "mad_libs_template_3": "A small {day} practice could start with {ideal_label}; {backup_label} is an easy alternative. {friendly_line} {moon_frame}"
+      "mad_libs_template_3": "A small {day} practice could start with {ideal_label}; {backup_label} is an easy alternative."
     },
     {
       "weekday_number": "4",
@@ -4955,5 +4957,824 @@
       "review_status": "REVIEWED-BY-HUMAN",
       "review_notes": "Human review completed. The guide associates Mint with money, communication, freshness, and travel; only money maps to the current controlled intentions. The linked page was not independently checked. Blank safety, pantry, substitution, and reference-check fields mean unknown or not yet reviewed."
     }
-  ]
+  ],
+  "crystal_recommendations": {
+    "heavy": {
+      "Sunday": [
+        {
+          "crystal": "Clear Quartz",
+          "intentions": [
+            "Cleansing",
+            "Healing"
+          ]
+        },
+        {
+          "crystal": "Druzy",
+          "intentions": [
+            "Peace",
+            "Healing"
+          ]
+        },
+        {
+          "crystal": "Amber",
+          "intentions": [
+            "Healing"
+          ]
+        }
+      ],
+      "Monday": [
+        {
+          "crystal": "Aquamarine",
+          "intentions": [
+            "Peace",
+            "Cleansing"
+          ]
+        },
+        {
+          "crystal": "Blue Calcite",
+          "intentions": [
+            "Peace",
+            "Healing"
+          ]
+        },
+        {
+          "crystal": "Chalcedony",
+          "intentions": [
+            "Peace",
+            "Healing"
+          ]
+        }
+      ],
+      "Tuesday": [
+        {
+          "crystal": "Sulfur",
+          "intentions": [
+            "Cleansing",
+            "Banishing"
+          ]
+        },
+        {
+          "crystal": "Vesuvianite",
+          "intentions": [
+            "New Beginnings",
+            "Healing"
+          ]
+        },
+        {
+          "crystal": "Aegirine",
+          "intentions": [
+            "Cleansing"
+          ]
+        }
+      ],
+      "Wednesday": [
+        {
+          "crystal": "Blue Lace Agate",
+          "intentions": [
+            "Peace",
+            "Healing"
+          ]
+        },
+        {
+          "crystal": "Botswana Agate",
+          "intentions": [
+            "Peace",
+            "Healing"
+          ]
+        },
+        {
+          "crystal": "Amazonite",
+          "intentions": [
+            "Peace"
+          ]
+        }
+      ],
+      "Thursday": [
+        {
+          "crystal": "Epidote",
+          "intentions": [
+            "Healing",
+            "New Beginnings"
+          ]
+        },
+        {
+          "crystal": "Green Aventurine",
+          "intentions": [
+            "New Beginnings",
+            "Healing"
+          ]
+        },
+        {
+          "crystal": "Turquoise",
+          "intentions": [
+            "Healing",
+            "Peace"
+          ]
+        }
+      ],
+      "Friday": [
+        {
+          "crystal": "Malachite",
+          "intentions": [
+            "Healing",
+            "Banishing",
+            "New Beginnings"
+          ]
+        },
+        {
+          "crystal": "Chrysocolla",
+          "intentions": [
+            "Peace",
+            "Healing"
+          ]
+        },
+        {
+          "crystal": "Danburite",
+          "intentions": [
+            "Peace",
+            "Healing"
+          ]
+        }
+      ],
+      "Saturday": [
+        {
+          "crystal": "Apache Tear",
+          "intentions": [
+            "Healing",
+            "Peace"
+          ]
+        },
+        {
+          "crystal": "Aragonite",
+          "intentions": [
+            "Peace",
+            "Healing"
+          ]
+        },
+        {
+          "crystal": "Dolomite",
+          "intentions": [
+            "Peace",
+            "Healing"
+          ]
+        }
+      ]
+    },
+    "restless": {
+      "Sunday": [
+        {
+          "crystal": "Amber",
+          "intentions": [
+            "Protection"
+          ]
+        },
+        {
+          "crystal": "Clear Quartz",
+          "intentions": [
+            "Cleansing"
+          ]
+        },
+        {
+          "crystal": "Druzy",
+          "intentions": [
+            "Peace"
+          ]
+        }
+      ],
+      "Monday": [
+        {
+          "crystal": "Aquamarine",
+          "intentions": [
+            "Peace",
+            "Protection",
+            "Cleansing"
+          ]
+        },
+        {
+          "crystal": "Blue Calcite",
+          "intentions": [
+            "Peace",
+            "Sleep and Dreams"
+          ]
+        },
+        {
+          "crystal": "Chalcedony",
+          "intentions": [
+            "Peace",
+            "Sleep and Dreams"
+          ]
+        }
+      ],
+      "Tuesday": [
+        {
+          "crystal": "Aegirine",
+          "intentions": [
+            "Protection",
+            "Cleansing"
+          ]
+        },
+        {
+          "crystal": "Bronzite",
+          "intentions": [
+            "Protection",
+            "Grounding"
+          ]
+        },
+        {
+          "crystal": "Flint",
+          "intentions": [
+            "Protection",
+            "Grounding"
+          ]
+        }
+      ],
+      "Wednesday": [
+        {
+          "crystal": "Fluorite",
+          "intentions": [
+            "Cleansing",
+            "Protection"
+          ]
+        },
+        {
+          "crystal": "Amazonite",
+          "intentions": [
+            "Peace"
+          ]
+        },
+        {
+          "crystal": "Bismuth",
+          "intentions": [
+            "Grounding"
+          ]
+        }
+      ],
+      "Thursday": [
+        {
+          "crystal": "Amethyst",
+          "intentions": [
+            "Peace",
+            "Sleep and Dreams"
+          ]
+        },
+        {
+          "crystal": "Charoite",
+          "intentions": [
+            "Peace",
+            "Protection"
+          ]
+        },
+        {
+          "crystal": "Turquoise",
+          "intentions": [
+            "Protection",
+            "Peace"
+          ]
+        }
+      ],
+      "Friday": [
+        {
+          "crystal": "Pink Tourmaline",
+          "intentions": [
+            "Peace",
+            "Protection"
+          ]
+        },
+        {
+          "crystal": "Chrysocolla",
+          "intentions": [
+            "Peace"
+          ]
+        },
+        {
+          "crystal": "Danburite",
+          "intentions": [
+            "Peace"
+          ]
+        }
+      ],
+      "Saturday": [
+        {
+          "crystal": "Apache Tear",
+          "intentions": [
+            "Protection",
+            "Grounding",
+            "Peace"
+          ]
+        },
+        {
+          "crystal": "Black Kyanite",
+          "intentions": [
+            "Cleansing",
+            "Protection",
+            "Grounding"
+          ]
+        },
+        {
+          "crystal": "Dravite",
+          "intentions": [
+            "Grounding",
+            "Protection",
+            "Peace"
+          ]
+        }
+      ]
+    },
+    "foggy": {
+      "Sunday": [
+        {
+          "crystal": "Druzy",
+          "intentions": [
+            "Creativity",
+            "Peace",
+            "Healing"
+          ]
+        },
+        {
+          "crystal": "Aura Quartz",
+          "intentions": [
+            "Creativity",
+            "Healing"
+          ]
+        },
+        {
+          "crystal": "Clear Quartz",
+          "intentions": [
+            "Healing",
+            "Wisdom"
+          ]
+        }
+      ],
+      "Monday": [
+        {
+          "crystal": "Arfvedsonite",
+          "intentions": [
+            "Wisdom",
+            "New Beginnings"
+          ]
+        },
+        {
+          "crystal": "Blue Calcite",
+          "intentions": [
+            "Peace",
+            "Healing"
+          ]
+        },
+        {
+          "crystal": "Chalcedony",
+          "intentions": [
+            "Peace",
+            "Healing"
+          ]
+        }
+      ],
+      "Tuesday": [
+        {
+          "crystal": "Vesuvianite",
+          "intentions": [
+            "New Beginnings",
+            "Healing"
+          ]
+        },
+        {
+          "crystal": "Bloodstone",
+          "intentions": [
+            "Healing"
+          ]
+        },
+        {
+          "crystal": "Carnelian",
+          "intentions": [
+            "Creativity"
+          ]
+        }
+      ],
+      "Wednesday": [
+        {
+          "crystal": "Apatite",
+          "intentions": [
+            "Wisdom",
+            "Creativity"
+          ]
+        },
+        {
+          "crystal": "Bismuth",
+          "intentions": [
+            "New Beginnings",
+            "Creativity"
+          ]
+        },
+        {
+          "crystal": "Blue Lace Agate",
+          "intentions": [
+            "Peace",
+            "Healing"
+          ]
+        }
+      ],
+      "Thursday": [
+        {
+          "crystal": "Amethyst",
+          "intentions": [
+            "Peace",
+            "Wisdom"
+          ]
+        },
+        {
+          "crystal": "Charoite",
+          "intentions": [
+            "Wisdom",
+            "Peace"
+          ]
+        },
+        {
+          "crystal": "Epidote",
+          "intentions": [
+            "Healing",
+            "New Beginnings"
+          ]
+        }
+      ],
+      "Friday": [
+        {
+          "crystal": "Chrysocolla",
+          "intentions": [
+            "Peace",
+            "Healing",
+            "Wisdom"
+          ]
+        },
+        {
+          "crystal": "Danburite",
+          "intentions": [
+            "Peace",
+            "Healing",
+            "Wisdom"
+          ]
+        },
+        {
+          "crystal": "Hemimorphite",
+          "intentions": [
+            "Peace",
+            "Creativity",
+            "Healing"
+          ]
+        }
+      ],
+      "Saturday": [
+        {
+          "crystal": "Apache Tear",
+          "intentions": [
+            "Healing",
+            "Peace"
+          ]
+        },
+        {
+          "crystal": "Aragonite",
+          "intentions": [
+            "Peace",
+            "Healing"
+          ]
+        },
+        {
+          "crystal": "Dolomite",
+          "intentions": [
+            "Peace",
+            "Healing"
+          ]
+        }
+      ]
+    },
+    "steady": {
+      "Sunday": [
+        {
+          "crystal": "Bumblebee Jasper",
+          "intentions": [
+            "Creativity",
+            "Prosperity"
+          ]
+        },
+        {
+          "crystal": "Citrine",
+          "intentions": [
+            "Prosperity",
+            "Creativity"
+          ]
+        },
+        {
+          "crystal": "Goldstone",
+          "intentions": [
+            "Prosperity",
+            "Creativity"
+          ]
+        }
+      ],
+      "Monday": [
+        {
+          "crystal": "Labradorite",
+          "intentions": [
+            "Protection",
+            "Creativity",
+            "Wisdom"
+          ]
+        },
+        {
+          "crystal": "Geode",
+          "intentions": [
+            "Wisdom",
+            "Protection"
+          ]
+        },
+        {
+          "crystal": "Aquamarine",
+          "intentions": [
+            "Protection"
+          ]
+        }
+      ],
+      "Tuesday": [
+        {
+          "crystal": "Bloodstone",
+          "intentions": [
+            "Protection",
+            "Prosperity"
+          ]
+        },
+        {
+          "crystal": "Bronzite",
+          "intentions": [
+            "Protection",
+            "Grounding"
+          ]
+        },
+        {
+          "crystal": "Carnelian",
+          "intentions": [
+            "Creativity",
+            "Protection"
+          ]
+        }
+      ],
+      "Wednesday": [
+        {
+          "crystal": "Apatite",
+          "intentions": [
+            "Wisdom",
+            "Creativity"
+          ]
+        },
+        {
+          "crystal": "Bismuth",
+          "intentions": [
+            "Grounding",
+            "Creativity"
+          ]
+        },
+        {
+          "crystal": "Fluorite",
+          "intentions": [
+            "Wisdom",
+            "Protection"
+          ]
+        }
+      ],
+      "Thursday": [
+        {
+          "crystal": "Chalcopyrite",
+          "intentions": [
+            "Prosperity",
+            "Wisdom"
+          ]
+        },
+        {
+          "crystal": "Charoite",
+          "intentions": [
+            "Wisdom",
+            "Protection"
+          ]
+        },
+        {
+          "crystal": "Lapis Lazuli",
+          "intentions": [
+            "Wisdom",
+            "Protection"
+          ]
+        }
+      ],
+      "Friday": [
+        {
+          "crystal": "Emerald",
+          "intentions": [
+            "Prosperity",
+            "Wisdom"
+          ]
+        },
+        {
+          "crystal": "Jade",
+          "intentions": [
+            "Prosperity",
+            "Wisdom"
+          ]
+        },
+        {
+          "crystal": "Moss Agate",
+          "intentions": [
+            "Prosperity",
+            "Grounding"
+          ]
+        }
+      ],
+      "Saturday": [
+        {
+          "crystal": "Petrified Wood",
+          "intentions": [
+            "Grounding",
+            "Wisdom",
+            "Protection"
+          ]
+        },
+        {
+          "crystal": "Snowflake Obsidian",
+          "intentions": [
+            "Grounding",
+            "Protection",
+            "Wisdom"
+          ]
+        },
+        {
+          "crystal": "Apache Tear",
+          "intentions": [
+            "Protection",
+            "Grounding"
+          ]
+        }
+      ]
+    },
+    "bright": {
+      "Sunday": [
+        {
+          "crystal": "Citrine",
+          "intentions": [
+            "Prosperity",
+            "Confidence",
+            "Creativity",
+            "Luck"
+          ]
+        },
+        {
+          "crystal": "Bumblebee Jasper",
+          "intentions": [
+            "Confidence",
+            "Creativity",
+            "Prosperity"
+          ]
+        },
+        {
+          "crystal": "Goldstone",
+          "intentions": [
+            "Confidence",
+            "Prosperity",
+            "Creativity"
+          ]
+        }
+      ],
+      "Monday": [
+        {
+          "crystal": "Opal",
+          "intentions": [
+            "Creativity",
+            "Luck"
+          ]
+        },
+        {
+          "crystal": "Aquamarine",
+          "intentions": [
+            "Confidence"
+          ]
+        },
+        {
+          "crystal": "Arfvedsonite",
+          "intentions": [
+            "New Beginnings"
+          ]
+        }
+      ],
+      "Tuesday": [
+        {
+          "crystal": "Spinel",
+          "intentions": [
+            "Confidence",
+            "New Beginnings",
+            "Luck"
+          ]
+        },
+        {
+          "crystal": "Bloodstone",
+          "intentions": [
+            "Confidence",
+            "Prosperity"
+          ]
+        },
+        {
+          "crystal": "Carnelian",
+          "intentions": [
+            "Confidence",
+            "Creativity"
+          ]
+        }
+      ],
+      "Wednesday": [
+        {
+          "crystal": "Alexandrite",
+          "intentions": [
+            "Luck",
+            "Confidence",
+            "Creativity"
+          ]
+        },
+        {
+          "crystal": "Amazonite",
+          "intentions": [
+            "Luck",
+            "Confidence",
+            "Prosperity"
+          ]
+        },
+        {
+          "crystal": "Apatite",
+          "intentions": [
+            "Creativity",
+            "Confidence"
+          ]
+        }
+      ],
+      "Thursday": [
+        {
+          "crystal": "Green Aventurine",
+          "intentions": [
+            "Luck",
+            "Prosperity",
+            "New Beginnings"
+          ]
+        },
+        {
+          "crystal": "Chalcopyrite",
+          "intentions": [
+            "Prosperity",
+            "Luck"
+          ]
+        },
+        {
+          "crystal": "Epidote",
+          "intentions": [
+            "Prosperity",
+            "New Beginnings"
+          ]
+        }
+      ],
+      "Friday": [
+        {
+          "crystal": "Chrysoprase",
+          "intentions": [
+            "New Beginnings",
+            "Luck"
+          ]
+        },
+        {
+          "crystal": "Green Calcite",
+          "intentions": [
+            "Prosperity",
+            "New Beginnings"
+          ]
+        },
+        {
+          "crystal": "Jade",
+          "intentions": [
+            "Prosperity",
+            "Luck"
+          ]
+        }
+      ],
+      "Saturday": [
+        {
+          "crystal": "Black Onyx",
+          "intentions": [
+            "Confidence"
+          ]
+        },
+        {
+          "crystal": "Mahogany Obsidian",
+          "intentions": [
+            "Confidence"
+          ]
+        },
+        {
+          "crystal": "Tektite",
+          "intentions": [
+            "New Beginnings"
+          ]
+        }
+      ]
+    }
+  }
 }
