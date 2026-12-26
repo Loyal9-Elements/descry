@@ -119,22 +119,30 @@ scripts/                   Data and city-index build scripts
 tests/                     Node.js built-in tests
 img/                       App artwork, icons, and preview image
 sw.js                      Versioned service-worker app cache
+LICENSE                    MIT grant for original software code only
+THIRD_PARTY_NOTICES.md      Third-party data, code, and asset terms
 ```
 
 The app-data build currently reads `moods.csv`, `correspondences.csv`, `all-data.csv`, `intention-to-arrive.csv`, and `crystals-cheat-sheet.csv`. It generates mood/day crystal suggestions from the matching intention tags; source meanings are not copied into the reflection.
 
+## License
+
+Original Descry software code created for Loyal9 LLC is licensed under the
+[MIT License](./LICENSE), copyright © 2026 Loyal9 LLC. This grant is limited to
+original software code; it does not cover project datasets, third-party code,
+artwork, icons, fonts, or other separately licensed content.
+
+See [Third-Party Notices](./THIRD_PARTY_NOTICES.md) for the applicable
+attributions, licenses, and exclusions. In particular, the GeoNames city
+index, SimpleMaps ZIP-code source file, crystal reference data, Astronomy
+Engine, and icon sets are not relicensed under Descry's MIT grant.
+
 ## Data sources and acknowledgements
 
 - **Project concept and direction — Uthin.** The project vision, original roadmap, product priorities, review, and final UX decisions came from the project maintainer.
-- **Data curation — Uthin.** The project maintainer assembled the crystal reference and intention datasets, including `data/crystals-cheat-sheet.csv` and `data/intention-to-arrive.csv`, from their source research. The Wicca Academy crystal reference is linked in the app and available [online](https://wiccaacademy.com/witchs-cabinet/crystals/cheat-sheet/). Descry uses names and matching tags for its suggestions rather than reproducing the source's prose meanings.
+- **Data curation — Uthin.** The project maintainer assembled the crystal reference and intention datasets, including `data/crystals-cheat-sheet.csv` and `data/intention-to-arrive.csv`, from their source research. Descry uses names and matching intention tags rather than reproducing the source's meaning prose. See [Third-Party Notices](./THIRD_PARTY_NOTICES.md) before reusing these files.
 - **AI-assisted implementation and technical collaboration — Copilot SDK in VS Code.** The AI assistant helped turn the roadmap into the working PWA: application architecture and JavaScript modules; responsive UI and interaction refinements; local profile, sky, numerology, weather, and return-visit behavior; data-building and city-index tooling; authored check-in dialogue; tests; and project documentation. The maintainer directed the work, supplied and reviewed source data, and made the final product decisions.
-- **Birthplace city index — GeoNames.** The generated U.S. index is filtered from the [GeoNames U.S. country export](https://download.geonames.org/export/dump/US.zip). It is redistributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) with attribution to [GeoNames](https://www.geonames.org/).
-- **Astronomy calculations — Astronomy Engine.** Vendored locally under the MIT license; see `js/vendor/` for the upstream license and provenance.
-- **Weather — Open-Meteo.** Forecasts use the [Open-Meteo API](https://open-meteo.com/). Review its current attribution and usage terms before changing distribution.
-- **SimpleMaps source file.** A U.S. ZIP-code CSV and its license are retained under `data/source/`; the app's current birthplace lookup uses GeoNames, not that ZIP-code file. If you use or redistribute the SimpleMaps data, follow its terms, including the required link to [SimpleMaps U.S. ZIP Codes](https://simplemaps.com/data/us-zips).
-- **Artwork and icons.** Third-party asset attribution and license notes are kept alongside the applicable assets.
-
-No project-wide license has been added. Third-party datasets, libraries, and assets remain subject to their own licenses and terms.
+- **Data, libraries, and assets.** GeoNames, SimpleMaps, Astronomy Engine, Open-Meteo, Tabler Icons, Weather Icons, and the crystal reference each have their own terms and attribution requirements. See [Third-Party Notices](./THIRD_PARTY_NOTICES.md) and the notices distributed beside the relevant files.
 
 ## Current boundaries
 
