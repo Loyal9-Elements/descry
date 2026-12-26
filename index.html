@@ -152,8 +152,11 @@
         <button class="dialog-close" type="button" data-close-dialog aria-label="Close">×</button>
         <p class="eyebrow">YOUR PEOPLE</p>
         <h2 id="profile-dialog-title">Make this space yours</h2>
-        <label for="profile-name">Full name</label>
+        <label for="profile-name">Full name (used for numerology)</label>
         <input id="profile-name" name="name" maxlength="80" autocomplete="name" required>
+        <label for="profile-preferred-name">What should we call you? (optional)</label>
+        <input id="profile-preferred-name" name="preferredName" maxlength="40" autocomplete="nickname">
+        <p class="microcopy">Used occasionally in check-ins. Leave blank if you'd rather not use a name.</p>
         <label for="profile-birth-date">Birth date (optional)</label>
         <input id="profile-birth-date" name="birthDate" type="date">
         <label for="profile-birth-time">Birth time (optional)</label>
@@ -169,7 +172,7 @@
         </select>
         <p class="microcopy" id="birth-time-status" aria-live="polite"></p>
         <p class="microcopy" id="birthplace-status" aria-live="polite">Type your birthplace; matching is done from an offline U.S. city list. No location lookup is sent over the network.</p>
-        <p class="microcopy">Profile and birth details stay in this browser on this device. Rising is approximate, uses the selected city’s coordinates and IANA time zone, and may be less reliable for dates before 1970.</p>
+        <p class="microcopy">Profile, preferred name, and birth details stay in this browser on this device. Rising is approximate, uses the selected city’s coordinates and IANA time zone, and may be less reliable for dates before 1970.</p>
         <div class="dialog-actions">
           <button class="secondary-button" id="new-profile" type="button">Add another person</button>
           <button class="primary-button" type="submit">Save profile</button>

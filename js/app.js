@@ -14,7 +14,14 @@ import {
   formatZonedDate,
   formatZonedDateTime
 } from "./sky.js";
-import { buildRotatingDailyCopy, interpolateReading, selectMoodReason } from "./readings.js";
+import {
+  buildMoodDialogue,
+  buildRotatingDailyCopy,
+  buildWeatherInvitation,
+  interpolateReading,
+  selectMoodReason,
+  shouldMentionWeather
+} from "./readings.js";
 import { getBirthReading, getElementForSign } from "./numerology.js";
 import { getRisingReading, resolveLocalBirthTime } from "./birthchart.js";
 import { makeBirthPlaceLabel, searchBirthCities } from "./birthplace.js";
@@ -26,7 +33,8 @@ import {
   formatApiTime,
   formatTemperature,
   getWeatherBucket,
-  getWeatherCondition
+  getWeatherCondition,
+  isWeatherFresh
 } from "./weather.js";
 
 const PROFILE_STORAGE_KEY = "descry_profiles_v1";
@@ -34,12 +42,11 @@ const LOCATION_STORAGE_KEY = "descry_shared_location_v1";
 const WEATHER_CACHE_KEY = "descry_weather_cache_v1";
 const PREFERENCES_KEY = "descry_preferences_v1";
 const PROFILE_KEY = "descry_active_profile_v1";
-const WEATHER_STALE_AFTER_MS = 20 * 60 * 1000;
-
 const profileSelect = document.querySelector("#profile-select");
 const profileDialog = document.querySelector("#profile-dialog");
 const profileForm = document.querySelector("#profile-form");
 const profileNameInput = document.querySelector("#profile-name");
+const profilePreferredNameInput = document.querySelector("#profile-preferred-name");
 const profileBirthDateInput = document.querySelector("#profile-birth-date");
 const profileBirthTimeInput = document.querySelector("#profile-birth-time");
 const profileBirthPlaceInput = document.querySelector("#profile-birth-place");
@@ -138,8 +145,9 @@ function renderProfiles() {
 
 function renderGreeting() {
   const profile = currentProfile();
+  const displayName = profile?.preferredName || profile?.name;
   document.querySelector("#greeting").textContent =
-    profile && profile.name ? `A little room to arrive, ${profile.name}.` : "A little room to arrive.";
+    displayName ? `A little room to arrive, ${displayName}.` : "A little room to arrive.";
   renderPersonalReading();
 }
 
@@ -236,12 +244,34 @@ function getElementMatchCopy(sunSign) {
     : `Today's Moon is in ${moonElement}; notice the contrast if it feels useful.`;
 }
 
-function getSelectedMoodReason(mood, profile) {
+function getFreshWeather() {
+  return currentWeather && weatherCache && isWeatherFresh(weatherCache.savedAt)
+    ? currentWeather
+    : null;
+}
+
+function getWeatherPlaceLabel() {
+  const label = activeLocation?.label;
+  return !label || label === "Your approximate location" ? "your approximate area" : label;
+}
+
+function getSelectedMoodReason(mood, profile, weather) {
   const sunSign = profile?.birthDate
     ? getBirthReading(profile.name, profile.birthDate).sunSign
     : null;
   const sunElement = getElementForSign(sunSign);
   const moonElement = getElementForSign(currentSky?.moon.sign);
+  const temperature = weather?.current?.temperature_2m;
+  const temperatureF = Number.isFinite(temperature)
+    ? currentWeatherUnit === "C" ? temperature * 9 / 5 + 32 : temperature
+    : null;
+  const weatherBucket = Number.isFinite(temperature)
+    ? getWeatherBucket(weather, currentWeatherUnit)
+    : null;
+  const warmBrightClear = mood.mood_key === "bright" &&
+    weatherBucket === "clear" &&
+    temperatureF >= 70 &&
+    temperatureF <= 82;
   const elementRelation = !sunElement || !moonElement
     ? null
     : sunElement === moonElement ? "match" : "contrast";
@@ -249,18 +279,21 @@ function getSelectedMoodReason(mood, profile) {
     timeBucket: getTimeBucket(new Date(), getTimeZone()),
     moonPhaseBucket: currentSky?.moon.bucket,
     elementRelation,
-    weatherBucket: currentWeather ? getWeatherBucket(currentWeather, currentWeatherUnit) : null,
+    weatherBucket: warmBrightClear ? null : weatherBucket,
     weekdayRuler: currentCorrespondence?.ruler
   });
 
   return {
     ...selected,
-    sunSign,
     text: interpolateReading(selected.text, {
       weekday_ruler: currentCorrespondence?.ruler || "current",
       moon_phase: currentSky?.moon.name || "current",
       moon_sign: currentSky?.moon.sign || "Moon",
-      sun_sign: sunSign || "Sun sign"
+      sun_sign: sunSign || "Sun sign",
+      weather_place: getWeatherPlaceLabel(),
+      temperature: Number.isFinite(weather?.current?.temperature_2m)
+        ? formatTemperature(weather.current.temperature_2m, currentWeatherUnit)
+        : ""
     })
   };
 }
@@ -313,16 +346,37 @@ function renderReflection() {
     return;
   }
 
-  const reason = getSelectedMoodReason(mood, profile);
-  const weatherContext = getWeatherReflection(currentWeather);
-  const timeContext = getTimeReflection(new Date(), getTimeZone());
-  const contextualNote = reason.key.startsWith("reason_weather_")
-    ? timeContext
-    : reason.key === "reason_pre_sunrise" ? weatherContext : weatherContext || timeContext;
-  const elementContext = profile?.birthDate &&
-    !["reason_element_match", "reason_element_contrast"].includes(reason.key)
-    ? getElementMatchCopy(reason.sunSign)
-    : "";
+  const now = new Date();
+  const dialogue = buildMoodDialogue(mood.mood_key, {
+    date: now,
+    timeZone: getTimeZone(),
+    profileId: profile.id,
+    preferredName: profile.preferredName
+  });
+  const weather = getFreshWeather();
+  const reason = getSelectedMoodReason(mood, profile, weather);
+  const temperature = weather?.current?.temperature_2m;
+  const temperatureF = Number.isFinite(temperature)
+    ? currentWeatherUnit === "C" ? temperature * 9 / 5 + 32 : temperature
+    : null;
+  const weatherContext = reason.key.startsWith("reason_weather_") ||
+    !shouldMentionWeather(
+      mood.mood_key,
+      weather ? getWeatherBucket(weather, currentWeatherUnit) : null,
+      temperatureF,
+      dialogue.variantIndex
+    )
+    ? ""
+    : buildWeatherInvitation({
+        moodKey: mood.mood_key,
+        weatherBucket: getWeatherBucket(weather, currentWeatherUnit),
+        temperatureF,
+        temperatureLabel: Number.isFinite(temperature)
+          ? formatTemperature(temperature, currentWeatherUnit)
+          : "",
+        weatherPlace: getWeatherPlaceLabel(),
+        variantIndex: dialogue.variantIndex
+      });
   const day = currentCorrespondence?.day;
   const crystalSuggestions = day
     ? appData.crystal_recommendations?.[mood.mood_key]?.[day] || []
@@ -332,22 +386,24 @@ function renderReflection() {
     reflection.replaceChildren();
     const title = document.createElement("p");
     title.className = "reflection-title";
-    title.textContent = `${mood.label} is welcome here.`;
-    const reasonCopy = document.createElement("p");
-    reasonCopy.className = "reflection-reason";
-    reasonCopy.textContent = reason.text;
-    reflection.append(title, reasonCopy);
-    const contextCopy = [contextualNote, elementContext].filter(Boolean).join(" ");
-    if (contextCopy) {
+    title.textContent = dialogue.opening;
+    reflection.append(title);
+    if (reason.key !== "reason_default") {
+      const reasonCopy = document.createElement("p");
+      reasonCopy.className = "reflection-reason";
+      reasonCopy.textContent = reason.text;
+      reflection.append(reasonCopy);
+    }
+    if (weatherContext) {
       const contextParagraph = document.createElement("p");
       contextParagraph.className = "reflection-context";
-      contextParagraph.textContent = contextCopy;
+      contextParagraph.textContent = weatherContext;
       reflection.append(contextParagraph);
     }
-    const nudge = document.createElement("p");
-    nudge.className = "reflection-nudge";
-    nudge.textContent = mood.nudge.replace(/\*([^*]+)\*/g, "$1");
-    reflection.append(nudge);
+    const prompt = document.createElement("p");
+    prompt.className = "reflection-nudge";
+    prompt.textContent = dialogue.question;
+    reflection.append(prompt);
     if (crystalSuggestions.length) {
       reflection.append(createCrystalArrival(mood, day, crystalSuggestions));
     }
@@ -379,38 +435,6 @@ function createCrystalArrival(mood, day, suggestions) {
   note.textContent = "If one feels right, choose a matched intention and take a slow breath. This is a symbolic prompt, not a promise or requirement; no crystal is needed.";
   section.append(heading, list, note);
   return section;
-}
-
-function getTimeReflection(date, timeZone) {
-  const hour = Number(new Intl.DateTimeFormat("en-US", {
-    timeZone,
-    hour: "2-digit",
-    hourCycle: "h23"
-  }).format(date));
-  if (currentSky?.solar.sunrise &&
-      formatZonedDate(date, timeZone) === formatZonedDate(currentSky.solar.sunrise, timeZone) &&
-      date < currentSky.solar.sunrise) {
-    return "Before sunrise can be a quiet reset, if that suits this moment.";
-  }
-  if (hour < 5) return "Night can make room for rest and release, if that feels right.";
-  if (hour < 12) return "Morning can be a gentle time to begin, at your own pace.";
-  if (hour < 17) return "The afternoon can invite a small moment of momentum, if useful.";
-  if (hour < 21) return "Evening can offer space to wind down, if that feels kind.";
-  return "Night can make room for rest and release, if that feels right.";
-}
-
-function getWeatherReflection(weather) {
-  if (!weather) return "";
-  const bucket = getWeatherBucket(weather, currentWeatherUnit);
-  const prompts = {
-    clear: "Clear weather can be an invitation to notice light or step outside, if you want.",
-    gray: "Gray skies can offer a cozy, contained pause, if that feels good.",
-    cloudy: "Clouds can be a soft backdrop; take the day at your own pace.",
-    wind: "Wind can be a cue to find a steady breath or grounding moment, if useful.",
-    cold: "Cold weather can invite warmth and an extra layer, if that suits you.",
-    wet: "Rain or storms can be a reason to make a little room indoors, if you prefer."
-  };
-  return prompts[bucket] || "";
 }
 
 function selectMood(moodKey) {
@@ -689,7 +713,7 @@ function renderWeather(weather, location, { savedAt = Date.now(), fresh = false 
   const fetchedAt = new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit" }).format(new Date(savedAt));
   const modelTime = formatApiTime(current.time);
   const zone = location.timezoneAbbreviation ? ` ${location.timezoneAbbreviation}` : "";
-  const stale = !fresh && Date.now() - savedAt > WEATHER_STALE_AFTER_MS;
+  const stale = !fresh && !isWeatherFresh(savedAt);
   const cacheLabel = fresh ? "Updated" : stale ? "Saved forecast · may be stale" : "Saved forecast";
   document.querySelector("#weather-status").textContent =
     `Open-Meteo · ${cacheLabel} ${fetchedAt} · model time ${modelTime}${zone} · ${location.label}`;
@@ -1042,6 +1066,7 @@ function openProfileDialog() {
     ? "Reset this profile"
     : "Delete this profile";
   profileNameInput.value = profile?.name || "";
+  profilePreferredNameInput.value = profile?.preferredName || "";
   profileBirthDateInput.value = profile?.birthDate || "";
   profileBirthTimeInput.value = profile?.birthTime || "";
   selectedBirthPlace = profile?.birthLocation
@@ -1067,10 +1092,11 @@ function openProfileDialog() {
     });
 }
 
-function addProfile(name, birthDate, birthTime, birthPlace, birthLocation, birthTimeOccurrence) {
+function addProfile(name, preferredName, birthDate, birthTime, birthPlace, birthLocation, birthTimeOccurrence) {
   const profile = {
     id: crypto.randomUUID(),
     name,
+    preferredName,
     birthDate,
     birthTime,
     birthPlace,
@@ -1136,6 +1162,12 @@ async function start() {
     profiles = readStoredJson(PROFILE_STORAGE_KEY, []);
     if (!Array.isArray(profiles) || profiles.some((profile) => !profile.id || !profile.name)) {
       throw new Error("Saved profiles are in an unexpected format.");
+    }
+    if (profiles.some((profile) =>
+      profile.preferredName != null &&
+      (typeof profile.preferredName !== "string" || profile.preferredName.length > 40)
+    )) {
+      throw new Error("Saved preferred-name data has an unexpected format.");
     }
     if (profiles.some((profile) => {
       const place = profile.birthLocation;
@@ -1236,6 +1268,7 @@ document.querySelector("#new-profile").addEventListener("click", () => {
   profileForm.dataset.mode = "new";
   document.querySelector("#profile-delete-confirm").hidden = true;
   profileNameInput.value = "";
+  profilePreferredNameInput.value = "";
   profileBirthDateInput.value = "";
   profileBirthTimeInput.value = "";
   profileBirthPlaceInput.value = "";
@@ -1258,6 +1291,7 @@ document.querySelector("#new-profile").addEventListener("click", () => {
 profileForm.addEventListener("submit", (event) => {
   event.preventDefault();
   const name = profileNameInput.value.trim();
+  const preferredName = profilePreferredNameInput.value.trim();
   const birthDate = profileBirthDateInput.value;
   const birthTime = profileBirthTimeInput.value;
   const birthPlace = profileBirthPlaceInput.value.trim();
@@ -1274,18 +1308,23 @@ profileForm.addEventListener("submit", (event) => {
     profileStatus.textContent = "Please enter a name.";
     return;
   }
+  if (preferredName.length > 40) {
+    profileStatus.textContent = "Preferred name must be 40 characters or fewer.";
+    return;
+  }
   if (birthDate && birthDate > formatLocalDate()) {
     profileStatus.textContent = "Birth date cannot be in the future.";
     return;
   }
   try {
     if (profileForm.dataset.mode === "new") {
-      addProfile(name, birthDate, birthTime, birthPlace, birthLocation, birthTimeOccurrence);
+      addProfile(name, preferredName, birthDate, birthTime, birthPlace, birthLocation, birthTimeOccurrence);
       profileForm.dataset.mode = "edit";
     } else {
       const profile = currentProfile();
       if (!profile) throw new Error("The selected profile is unavailable.");
       profile.name = name;
+      profile.preferredName = preferredName;
       profile.birthDate = birthDate;
       profile.birthTime = birthTime;
       profile.birthPlace = birthPlace;

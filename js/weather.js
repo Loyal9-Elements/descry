@@ -29,6 +29,15 @@ const CONDITIONS = {
   99: ["Thunderstorm, hail", "weather-thunderstorm-day", "weather-thunderstorm-night"]
 };
 
+export const WEATHER_STALE_AFTER_MS = 20 * 60 * 1000;
+
+export function isWeatherFresh(savedAt, nowMs = Date.now()) {
+  return Number.isFinite(savedAt) &&
+    Number.isFinite(nowMs) &&
+    nowMs >= savedAt &&
+    nowMs - savedAt <= WEATHER_STALE_AFTER_MS;
+}
+
 export function getWeatherCondition(code, isDay = true) {
   const condition = CONDITIONS[code] || ["Conditions available", "weather-cloudy", "weather-cloudy"];
   return {

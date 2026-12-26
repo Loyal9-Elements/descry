@@ -1,4 +1,58 @@
 const HIGH_ENERGY_RULERS = new Set(["Jupiter", "Mars", "Sun"]);
+const MOOD_DIALOGUE = {
+  heavy: [
+    { opening: "Heavy is welcome here. You don't have to explain it.", question: "Would it help to let one thing wait until later?" },
+    { opening: "I'm glad you checked in. No bright side required.", question: "What would make the next hour a little gentler?" },
+    { opening: "We can meet today where it is; no forcing a smile.", question: "Want to choose one small thing for now and leave the rest for later?" }
+  ],
+  restless: [
+    { opening: "Restless can be a lot to hold.", question: "Want to get one thought out of your head and onto paper?" },
+    { opening: "That too-many-tabs feeling is exhausting; no need to untangle it all at once.", question: "What can wait until tomorrow?" },
+    { opening: "We don't have to solve the whole week in one sitting.", question: "Would a short reset help, or would you rather just name it and move on?" }
+  ],
+  foggy: [
+    { opening: "Foggy counts as an answer. You don't need to force a big start.", question: "What's the easiest next step you can see?" },
+    { opening: "A slow start is still a start.", question: "Want to pick one small win—or leave the list alone for now?" },
+    { opening: "Let's keep the bar kind today.", question: "What would make the next ten minutes easier?" }
+  ],
+  steady: [
+    { opening: "Steady sounds like a good place to meet yourself.", question: "Anything you want to keep simple today?" },
+    { opening: "Nothing needs fixing just because you checked in.", question: "What would you like to give your attention to?" },
+    { opening: "Ordinary and enough can be lovely.", question: "Want to protect a little space for what's working?" }
+  ],
+  bright: [
+    { opening: "Bright—I'm glad there's a little lift here today.", question: "What do you want to spend a little of it on?" },
+    { opening: "That hopeful energy is yours; you don't owe all of it away.", question: "What sounds fun or meaningful today?" },
+    { opening: "A little lightness can be lovely.", question: "What would you enjoy before the day fills up?" }
+  ]
+};
+
+const WEATHER_INVITATIONS = {
+  clear: [
+    "It's clear and {temperature} in {place}. If you're nearby and fresh air sounds good, you could enjoy a few minutes of it.",
+    "The forecast for {place} is clear at {temperature}; if you're there and that's your kind of day, maybe take a little time in the daylight."
+  ],
+  cloudy: [
+    "It's cloudy outside. If a little daylight sounds good, a window-side pause is an option.",
+    "Clouds are around today; you could find a cozy spot or step out for a moment, whichever sounds better."
+  ],
+  gray: [
+    "It's gray outside. If that changes what sounds good, a cozy indoor moment is there for you.",
+    "Fog or snow is in the forecast; take the day at your own pace and choose what feels comfortable."
+  ],
+  wet: [
+    "It's wet outside; an indoor pause or a little rain-watching are both options, if either appeals.",
+    "Rain is around. If you're heading out, you may want a layer or umbrella; otherwise, no need to make plans around it."
+  ],
+  wind: [
+    "It's breezy outside. If you head out, a layer might feel good; if not, let the wind stay outside.",
+    "There's some wind around. Fresh air is an option, but so is staying cozy."
+  ],
+  cold: [
+    "It's {temperature} in {place}. If you're heading out there, an extra layer may be welcome.",
+    "The forecast for {place} is {temperature}; a warm layer could be useful if you're there and heading out."
+  ]
+};
 
 function isWaningOrNew(phase) {
   return phase === "new" || phase === "third-quarter" ||
@@ -81,6 +135,91 @@ function getLocalDayOrdinal(date, timeZone) {
   }).formatToParts(date).map(({ type, value }) => [type, value]));
   const dayStart = Date.UTC(Number(parts.year), Number(parts.month) - 1, Number(parts.day));
   return Math.floor(dayStart / 86400000);
+}
+
+function getProfileOffset(profileId) {
+  let hash = 0;
+  for (const character of profileId || "") {
+    hash = (hash * 31 + character.charCodeAt(0)) >>> 0;
+  }
+  return hash;
+}
+
+function positiveModulo(value, divisor) {
+  return ((value % divisor) + divisor) % divisor;
+}
+
+export function buildMoodDialogue(moodKey, {
+  date = new Date(),
+  timeZone = "UTC",
+  profileId = "",
+  preferredName = ""
+} = {}) {
+  const variants = MOOD_DIALOGUE[moodKey];
+  if (!variants) throw new Error(`No mood dialogue is available for ${moodKey}.`);
+
+  const variantIndex = positiveModulo(
+    getLocalDayOrdinal(date, timeZone) + getProfileOffset(profileId),
+    variants.length
+  );
+  const variant = variants[variantIndex];
+  const name = typeof preferredName === "string" ? preferredName.trim() : "";
+  const opening = name && variantIndex === 0
+    ? `Hey ${name}, ${variant.opening[0].toLowerCase()}${variant.opening.slice(1)}`
+    : variant.opening;
+  return { opening, question: variant.question, variantIndex };
+}
+
+export function shouldMentionWeather(moodKey, weatherBucket, temperatureF, variantIndex) {
+  if (!weatherBucket) return false;
+  if (
+    moodKey === "bright" &&
+    weatherBucket === "clear" &&
+    Number.isFinite(temperatureF) &&
+    temperatureF >= 70 &&
+    temperatureF <= 82
+  ) {
+    return true;
+  }
+  return variantIndex === 0;
+}
+
+export function buildWeatherInvitation({
+  moodKey,
+  weatherBucket,
+  temperatureF,
+  temperatureLabel,
+  weatherPlace,
+  variantIndex
+}) {
+  if (!weatherBucket) return "";
+  const place = typeof weatherPlace === "string" && weatherPlace.trim()
+    ? weatherPlace.trim()
+    : "your saved weather location";
+  if (
+    moodKey === "bright" &&
+    weatherBucket === "clear" &&
+    Number.isFinite(temperatureF) &&
+    temperatureF >= 70 &&
+    temperatureF <= 82 &&
+    temperatureLabel
+  ) {
+    return variantIndex % 2 === 0
+      ? `It's clear and around ${temperatureLabel} in ${place}—if that feels comfortable where you are, maybe enjoy a little of the warmth.`
+      : `Clear skies and ${temperatureLabel} in ${place}; if the warmth sounds good, take a little time with it.`;
+  }
+
+  const templates = WEATHER_INVITATIONS[weatherBucket];
+  if (!templates) return "";
+  const template = templates[positiveModulo(variantIndex, templates.length)];
+  if (template.includes("{temperature}")) {
+    if (!temperatureLabel) return "";
+    return interpolateReading(template, {
+      temperature: temperatureLabel,
+      place
+    });
+  }
+  return template;
 }
 
 function splitPipeList(value, field, day) {

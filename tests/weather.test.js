@@ -7,7 +7,9 @@ import {
   formatApiTime,
   formatTemperature,
   getWeatherBucket,
-  getWeatherCondition
+  getWeatherCondition,
+  isWeatherFresh,
+  WEATHER_STALE_AFTER_MS
 } from "../js/weather.js";
 
 test("forecast URL requests the selected units and local timezone", () => {
@@ -34,6 +36,15 @@ test("temperature conversion preserves the source forecast and formats units", (
   assert.equal(Math.round(converted.current.temperature_2m), 20);
   assert.equal(source.current.temperature_2m, 68);
   assert.equal(formatTemperature(20.2, "C"), "20°C");
+});
+
+test("weather is fresh only within its age window and never when timestamped in the future", () => {
+  const savedAt = 1_000_000;
+  assert.equal(isWeatherFresh(savedAt, savedAt), true);
+  assert.equal(isWeatherFresh(savedAt, savedAt + WEATHER_STALE_AFTER_MS), true);
+  assert.equal(isWeatherFresh(savedAt, savedAt + WEATHER_STALE_AFTER_MS + 1), false);
+  assert.equal(isWeatherFresh(savedAt + 1, savedAt), false);
+  assert.equal(isWeatherFresh(Number.NaN, savedAt), false);
 });
 
 test("next-hour forecast and local wall-clock formatter use API time strings", () => {

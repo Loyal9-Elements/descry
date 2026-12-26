@@ -78,6 +78,8 @@ test("service-worker activation leaves unrelated origin caches alone", async () 
     "descry-preview-v9",
     "descry-preview-v10",
     "descry-preview-v11",
+    "descry-preview-v12",
+    "descry-preview-v13",
     "descry-other-cache"
   ]);
   let activation;
@@ -94,6 +96,8 @@ test("service-worker activation leaves unrelated origin caches alone", async () 
     "descry-preview-v8",
     "descry-preview-v9",
     "descry-preview-v10",
-    "descry-preview-v11"
+    "descry-preview-v11",
+    "descry-preview-v12",
+    "descry-preview-v13"
   ]);
 });

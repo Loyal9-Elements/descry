@@ -2,9 +2,12 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import {
+  buildMoodDialogue,
   buildRotatingDailyCopy,
+  buildWeatherInvitation,
   interpolateReading,
-  selectMoodReason
+  selectMoodReason,
+  shouldMentionWeather
 } from "../js/readings.js";
 
 const data = JSON.parse(readFileSync(new URL("../data/app-data.json", import.meta.url), "utf8"));
@@ -39,6 +42,9 @@ test("mood reasons prefer applicable live conditions and fall back to the defaul
   for (const mood of data.moods) {
     assert.equal(selectMoodReason(mood).key, "reason_default");
   }
+  assert.match(restless.reason_full_moon, /Some traditions/);
+  assert.match(restless.reason_full_moon, /doesn't explain how you're feeling/);
+  assert.match(heavy.reason_weather_gray, /If that is affecting your energy/);
 });
 
 test("selected reasons interpolate current sky details and never leave placeholders", () => {
@@ -102,4 +108,42 @@ test("every weekday has usable rotating copy for each Moon-phase family", () => 
       assert.ok(copy.length > 0, `Missing ${phase} copy for ${correspondence.day}`);
     }
   }
+});
+
+test("mood dialogue rotates predictably and uses an optional preferred name sparingly", () => {
+  const options = {
+    date: new Date("2026-06-21T12:00:00Z"),
+    timeZone: "UTC",
+    preferredName: "Sam"
+  };
+  const first = buildMoodDialogue("bright", options);
+  const repeated = buildMoodDialogue("bright", options);
+  const nextDay = buildMoodDialogue("bright", {
+    ...options,
+    date: new Date("2026-06-22T12:00:00Z")
+  });
+
+  assert.deepEqual(first, repeated);
+  assert.notEqual(first.variantIndex, nextDay.variantIndex);
+  assert.equal(first.variantIndex, 0);
+  assert.match(first.opening, /^Hey Sam,/);
+  assert.doesNotMatch(nextDay.opening, /Sam/);
+  assert.ok(first.question.endsWith("?"));
+});
+
+test("weather is an occasional invitation, with a specific warm-clear Bright option", () => {
+  assert.equal(shouldMentionWeather("bright", "clear", 75, 2), true);
+  assert.equal(shouldMentionWeather("heavy", "gray", 60, 0), true);
+  assert.equal(shouldMentionWeather("steady", "clear", 75, 1), false);
+
+  const copy = buildWeatherInvitation({
+    moodKey: "bright",
+    weatherBucket: "clear",
+    temperatureF: 75,
+    temperatureLabel: "75°F",
+    weatherPlace: "your area",
+    variantIndex: 2
+  });
+  assert.match(copy, /75°F/);
+  assert.match(copy, /feels comfortable/i);
 });
