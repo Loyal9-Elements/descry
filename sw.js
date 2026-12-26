@@ -1,4 +1,4 @@
-const CACHE_NAME = "descry-preview-v14";
+const CACHE_NAME = "descry-preview-v15";
 const MOON_ICONS = [
   "moon-new",
   "moon-first-quarter",
@@ -49,6 +49,7 @@ const APP_FILES = [
   "./img/launcher-icon-192.png",
   "./img/launcher-icon-512.png",
   "./img/apple-touch-icon.png",
+  "./img/preview.png",
   "./img/ui/profile-edit.svg",
   "./img/ui/info.svg",
   "./img/ui/location-pin.svg",

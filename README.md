@@ -1,0 +1,141 @@
+# Descry
+
+### A gentle daily sky reading.
+
+Descry is a small, local-first companion for checking in with yourself and noticing the sky around you. It brings together a self-chosen mood, local Moon and solar readings, optional weather, and gentle prompts—without treating astrology or weather as a verdict about how you feel.
+
+**[Open Descry](https://loyal9-elements.github.io/descry/)**
+
+![Descry: a gold crescent moon beside the words “a gentle daily sky reading.”](img/preview.png)
+
+> The sky is a backdrop, not a verdict. Take what feels useful and leave the rest.
+
+## What you can do
+
+- **Check in on your own terms.** Choose Heavy, Restless, Foggy, Steady, or Bright. Your choice guides the reflection; Descry does not infer your mood from the sky or weather.
+- **Get a reading that feels personal, not prescriptive.** Authored dialogue varies by profile and local date. Optional name greetings and context-aware prompts add warmth without claiming that a Moon phase or forecast caused a feeling.
+- **Explore the local sky.** See Moon phase, illumination, lunar age, tropical zodiac sign, sunrise and sunset, and—when a location is available—the traditional planetary day and hour.
+- **Add personal birth details if you want.** Full name and birth date support local numerology and an approximate tropical Sun sign. Optional birth time and birthplace can produce an **approximate Rising sign**.
+- **Find a small way to arrive.** A mood can match your intention tags to crystals associated with the effective weekday. Descry offers up to three suggestions and their matching tags.
+- **Notice what changed since your last visit.** A catch-up strip can surface shifts in time of day, weather, temperature, planetary hour, location, and mood.
+- **Use the app offline.** The installable PWA caches its app shell and data. Weather forecasts still need a network connection.
+
+## Thoughtful by design
+
+Descry is a reflection tool, not a diagnostic, predictive, or medical app.
+
+- You choose the mood; the app does not tell you how you feel.
+- Weather is an occasional observation or invitation—not an explanation for your mood. Forecasts older than 20 minutes are excluded from mood copy.
+- Astrology and planetary hours are presented as cultural or symbolic correspondences, not scientific predictions.
+- Rising-sign results are labeled approximate. Birthplace lookup is limited to the bundled U.S. city index; historical timezone rules, especially before 1970, may limit accuracy. This is not a full natal chart.
+- Plant safety information is not medical or pet-safety advice. Blank safety fields mean **unknown**, not safe.
+
+## Privacy at a glance
+
+Profiles, birth details, mood selections, preferences, and return-visit snapshots are saved in this browser's `localStorage`. They are not encrypted, synced, or backed up. Anyone with access to this browser profile may be able to read them.
+
+Descry does not request your location automatically. If you ask for local weather:
+
+- You can choose browser location or search for a weather city.
+- Approximate coordinates are rounded to 0.01° before being sent to Open-Meteo or saved on this device.
+- Weather requests go to [Open-Meteo](https://open-meteo.com/); searched city names go to its geocoding service.
+- Birth details and birthplace searches are processed locally and are not sent to a lookup service.
+
+Clearing this site's browser data removes locally saved profiles and readings.
+
+## Run it locally
+
+You need Node.js 18 or newer to build data and run tests. Python 3 is only needed if you want to rebuild the city index or serve the app with Python's simple web server. The app itself has no package-install step.
+
+```powershell
+npm run data:build
+npm test
+python -m http.server 8765 --bind 127.0.0.1
+```
+
+Then open <http://127.0.0.1:8765/>. Serve the app from localhost or HTTPS; opening `index.html` directly as a `file:` URL will not work correctly with its ES modules and service worker.
+
+### Data commands
+
+```powershell
+npm run data:build
+```
+
+Rebuilds `data/app-data.json` from the reviewed CSV inputs. **Do not edit the generated JSON by hand.**
+
+```powershell
+npm run cities:build
+```
+
+Downloads or uses a local GeoNames U.S. export, filters populated places, and regenerates `data/cities-us.json`. The city index is bundled for offline birthplace search after installation.
+
+```powershell
+npm test
+```
+
+Runs the Node.js built-in test suite. No third-party test runner is required.
+
+## How the readings work
+
+### Sky and time
+
+Moon, solar-event, weekday, and planetary-hour calculations run locally with the vendored [Astronomy Engine](https://github.com/cosinekitty/astronomy). Planetary hours divide daylight and nighttime into 12 spans each, so their clock lengths change with the seasons. They require a location with calculable sunrise and sunset.
+
+The zodiac labels use the tropical zodiac. The pre-sunrise correspondence follows the app's effective-day convention and is labeled accordingly.
+
+### Mood, weather, and return visits
+
+Mood reasons use authored source copy and available context such as time of day, Moon phase, symbolic Sun/Moon element relation, weekday ruler, and fresh weather. The copy is deterministic for the current profile and local date, so it remains stable when the screen rerenders and can rotate on a later day.
+
+Weather is optional. A clear, mild day may prompt a Bright check-in with an invitation to enjoy the warmth; other weather mentions are occasional and phrased without assuming how the user feels. A stale forecast can remain visible in the weather card with a stale label, but it does not influence mood copy.
+
+Return-visit snapshots are stored per profile. When the reading changes, tappable catch-up actions lead back to the relevant dashboard controls or details.
+
+### Birth details
+
+Full-name numerology uses local Pythagorean calculations. Birth date supplies a Life Path number and approximate date-based tropical Sun sign. Birth time and a selected city can be used to calculate an approximate Rising sign; local time is resolved with the city's IANA timezone. Ambiguous daylight-saving times require a choice, and nonexistent local times are rejected rather than guessed.
+
+Birthplace suggestions come from an offline, filtered U.S. city index. Type a place and choose the matching city and state; the lookup does not send the birth details to a service.
+
+## Project map
+
+```text
+index.html                 App shell, metadata, and dialogs
+css/styles.css             Responsive dashboard and dialog styles
+js/app.js                  UI, profile, weather, and storage coordination
+js/readings.js             Mood dialogue, live reasons, and rotating copy
+js/sky.js                  Moon, solar events, weekday, and planetary hours
+js/weather.js              Open-Meteo forecast helpers and freshness checks
+js/checkin.js              Per-profile snapshots and return-visit comparisons
+js/numerology.js           Pythagorean name numbers and date-based Sun sign
+js/birthplace.js           Offline birthplace search
+js/birthchart.js           Local birth-time resolution and approximate Rising
+js/crystals.js             Mood-intention and weekday crystal matching
+js/vendor/                 Vendored Astronomy Engine and license
+data/*.csv                 Human-reviewable source datasets
+data/app-data.json         Generated runtime data
+data/cities-us.json        Generated offline U.S. city index
+scripts/                   Data and city-index build scripts
+tests/                     Node.js built-in tests
+img/                       App artwork, icons, and preview image
+sw.js                      Versioned service-worker app cache
+```
+
+The app-data build currently reads `moods.csv`, `correspondences.csv`, `all-data.csv`, `intention-to-arrive.csv`, and `crystals-cheat-sheet.csv`. It generates mood/day crystal suggestions from the matching intention tags; source meanings are not copied into the reflection.
+
+## Data sources and acknowledgements
+
+- **Project concept and direction — Uthin.** The project vision, original roadmap, product priorities, review, and final UX decisions came from the project maintainer.
+- **Data curation — Uthin.** The project maintainer assembled the crystal reference and intention datasets, including `data/crystals-cheat-sheet.csv` and `data/intention-to-arrive.csv`, from their source research. The Wicca Academy crystal reference is linked in the app and available [online](https://wiccaacademy.com/witchs-cabinet/crystals/cheat-sheet/). Descry uses names and matching tags for its suggestions rather than reproducing the source's prose meanings.
+- **AI-assisted implementation and technical collaboration — Copilot SDK in VS Code.** The AI assistant helped turn the roadmap into the working PWA: application architecture and JavaScript modules; responsive UI and interaction refinements; local profile, sky, numerology, weather, and return-visit behavior; data-building and city-index tooling; authored check-in dialogue; tests; and project documentation. The maintainer directed the work, supplied and reviewed source data, and made the final product decisions.
+- **Birthplace city index — GeoNames.** The generated U.S. index is filtered from the [GeoNames U.S. country export](https://download.geonames.org/export/dump/US.zip). It is redistributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) with attribution to [GeoNames](https://www.geonames.org/).
+- **Astronomy calculations — Astronomy Engine.** Vendored locally under the MIT license; see `js/vendor/` for the upstream license and provenance.
+- **Weather — Open-Meteo.** Forecasts use the [Open-Meteo API](https://open-meteo.com/). Review its current attribution and usage terms before changing distribution.
+- **SimpleMaps source file.** A U.S. ZIP-code CSV and its license are retained under `data/source/`; the app's current birthplace lookup uses GeoNames, not that ZIP-code file. If you use or redistribute the SimpleMaps data, follow its terms, including the required link to [SimpleMaps U.S. ZIP Codes](https://simplemaps.com/data/us-zips).
+- **Artwork and icons.** Third-party asset attribution and license notes are kept alongside the applicable assets.
+
+No project-wide license has been added. Third-party datasets, libraries, and assets remain subject to their own licenses and terms.
+
+## Current boundaries
+
+Descry does not have accounts, cloud sync, a complete natal chart, worldwide birthplace search, or individualized medical guidance. Herb-safety data still needs human review. The project is an evolving preview; review the data, attribution, privacy language, and target-device behavior before treating it as a finished public product.

@@ -59,7 +59,8 @@ test("service-worker install precaches existing shell, modules, and dynamic icon
     "./img/moon/moon-waxing-crescent-05.svg",
     "./img/moon/moon-waning-gibbous-06.svg",
     "./img/weather/weather-clear-night.svg",
-    "./img/weather/weather-thunderstorm-night.svg"
+    "./img/weather/weather-thunderstorm-night.svg",
+    "./img/preview.png"
   ]) {
     assert.ok(worker.precachedFiles.includes(required), `Not precached: ${required}`);
   }
@@ -80,6 +81,7 @@ test("service-worker activation leaves unrelated origin caches alone", async () 
     "descry-preview-v11",
     "descry-preview-v12",
     "descry-preview-v13",
+    "descry-preview-v14",
     "descry-other-cache"
   ]);
   let activation;
@@ -98,6 +100,7 @@ test("service-worker activation leaves unrelated origin caches alone", async () 
     "descry-preview-v10",
     "descry-preview-v11",
     "descry-preview-v12",
-    "descry-preview-v13"
+    "descry-preview-v13",
+    "descry-preview-v14"
   ]);
 });
