@@ -16,7 +16,7 @@ Descry is a small, local-first companion for checking in with yourself and notic
 - **Get a reading that feels personal, not prescriptive.** Authored dialogue varies by profile and local date. Optional name greetings and context-aware prompts add warmth without claiming that a Moon phase or forecast caused a feeling.
 - **Explore the local sky.** See Moon phase, illumination, lunar age, tropical zodiac sign, sunrise and sunset, and—when a location is available—the traditional planetary day and hour.
 - **Add personal birth details if you want.** Full name and birth date support local numerology and an approximate tropical Sun sign. Optional birth time and birthplace can produce an **approximate Rising sign**.
-- **Find a small way to arrive.** A mood can match your intention tags to crystals associated with the effective weekday. Descry offers up to three suggestions and their matching tags.
+- **Find a small way to arrive.** A mood can match its intention tags to crystals and symbolic herb correspondences associated with the effective weekday. Descry offers up to three suggestions and their matching tags.
 - **Notice what changed since your last visit.** A catch-up strip can surface shifts in time of day, weather, temperature, planetary hour, location, and mood.
 - **Use the app offline.** The installable PWA caches its app shell and data. Weather forecasts still need a network connection.
 
@@ -29,6 +29,7 @@ Descry is a reflection tool, not a diagnostic, predictive, or medical app.
 - Astrology and planetary hours are presented as cultural or symbolic correspondences, not scientific predictions.
 - Rising-sign results are labeled approximate. Birthplace lookup is limited to the bundled U.S. city index; historical timezone rules, especially before 1970, may limit accuracy. This is not a full natal chart.
 - Plant safety information is not medical or pet-safety advice. Blank safety fields mean **unknown**, not safe.
+- Herb suggestions are symbolic prompts, not medical guidance. Safety indicators show only recorded data; swap ideas are candidates and are not safety-checked.
 
 ## Privacy at a glance
 
@@ -111,6 +112,7 @@ js/numerology.js           Pythagorean name numbers and date-based Sun sign
 js/birthplace.js           Offline birthplace search
 js/birthchart.js           Local birth-time resolution and approximate Rising
 js/crystals.js             Mood-intention and weekday crystal matching
+js/herbs.js                Mood-intention and weekday herb matching
 js/vendor/                 Vendored Astronomy Engine and license
 data/*.csv                 Human-reviewable source datasets
 data/app-data.json         Generated runtime data
@@ -123,7 +125,7 @@ LICENSE                    MIT grant for original software code only
 THIRD_PARTY_NOTICES.md      Third-party data, code, and asset terms
 ```
 
-The app-data build currently reads `moods.csv`, `correspondences.csv`, `all-data.csv`, `intention-to-arrive.csv`, and `crystals-cheat-sheet.csv`. It generates mood/day crystal suggestions from the matching intention tags; source meanings are not copied into the reflection.
+The app-data build currently reads `moods.csv`, `correspondences.csv`, `all-data.csv`, `intention-to-arrive.csv`, and `crystals-cheat-sheet.csv`. It generates mood/day crystal and herb suggestions from matching intention tags; source meanings are not copied into the reflection.
 
 ## License
 

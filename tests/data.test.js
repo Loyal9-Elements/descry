@@ -52,3 +52,14 @@ test("crystal recommendations are limited to mood intentions and weekdays", () =
     item.crystal && item.intentions.length > 0 && !Object.hasOwn(item, "meaning")
   ));
 });
+
+test("herb recommendations match mood and weekday while preserving unknown safety fields", () => {
+  const suggestions = data.herb_recommendations.heavy.Thursday;
+  assert.ok(suggestions.length > 0 && suggestions.length <= 3);
+  assert.ok(suggestions.every((item) =>
+    item.herb &&
+    item.intentions.length > 0 &&
+    ["", "TRUE", "FALSE"].includes(item.water_safe) &&
+    ["", "TRUE", "FALSE"].includes(item.smoke_free)
+  ));
+});

@@ -433,6 +433,12 @@ function renderReflection() {
     if (crystalSuggestions.length) {
       reflection.append(createCrystalArrival(mood, day, crystalSuggestions));
     }
+    const herbSuggestions = day
+      ? appData.herb_recommendations?.[mood.mood_key]?.[day] || []
+      : [];
+    if (herbSuggestions.length) {
+      reflection.append(createHerbArrival(mood, day, herbSuggestions));
+    }
     reflection.classList.remove("is-updating");
   });
 }
@@ -461,6 +467,129 @@ function createCrystalArrival(mood, day, suggestions) {
   note.textContent = "If one feels right, choose a matched intention and take a slow breath. This is a symbolic prompt, not a promise or requirement; no crystal is needed.";
   section.append(heading, list, note);
   return section;
+}
+
+function createHerbArrival(mood, day, suggestions) {
+  const section = document.createElement("div");
+  section.className = "herb-arrival";
+  const heading = document.createElement("p");
+  heading.className = "herb-arrival-title";
+  heading.textContent = `Herb ideas for ${mood.label} on ${day}`;
+
+  const list = document.createElement("ul");
+  list.className = "herb-suggestion-list";
+  for (const suggestion of suggestions) {
+    const item = document.createElement("li");
+    const herb = document.createElement("strong");
+    herb.textContent = suggestion.herb;
+    const intentions = document.createElement("span");
+    intentions.textContent = `Traditionally associated with ${suggestion.intentions.join(", ")}`;
+    item.append(herb, intentions);
+
+    const safety = createHerbSafetyIndicators(suggestion);
+    if (safety.childElementCount) item.append(safety);
+
+    if (suggestion.reason_to_swap) {
+      const caution = document.createElement("span");
+      caution.className = "herb-caution-copy";
+      caution.textContent = `Source caution: ${suggestion.reason_to_swap}`;
+      item.append(caution);
+    }
+    if (suggestion.conservation_status) {
+      const conservation = document.createElement("span");
+      conservation.className = "herb-caution-copy";
+      conservation.textContent = `Conservation note: ${suggestion.conservation_status}`;
+      item.append(conservation);
+    }
+
+    const swaps = [
+      ...suggestion.same_vibe_candidates,
+      ...suggestion.kitchen_swap_candidates
+    ];
+    if (swaps.length) {
+      const swapCopy = document.createElement("span");
+      swapCopy.className = "herb-swap-copy";
+      swapCopy.textContent = `Possible symbolic swap ideas (not safety-checked): ${[...new Set(swaps)].join(", ")}`;
+      item.append(swapCopy);
+    }
+    list.append(item);
+  }
+
+  const note = document.createElement("p");
+  note.className = "herb-arrival-note";
+  note.textContent = "Symbolic prompts, not medical advice. Safety data is limited; blank means unknown. Pet listings may be incomplete, and swap ideas are not safety-checked. Don’t ingest or burn herbs based on this list.";
+  section.append(heading, list, note);
+  return section;
+}
+
+function createHerbSafetyIndicators(herb) {
+  const indicators = document.createElement("span");
+  indicators.className = "herb-safety-indicators";
+  indicators.setAttribute("aria-label", "Known safety information");
+
+  const petSpecies = [
+    ["Cats", "img/animals/tabler-cat.svg"],
+    ["Dogs", "img/animals/tabler-dog.svg"],
+    ["Horses", "img/animals/tabler-horse.svg"]
+  ];
+  const listedSpecies = new Set(
+    herb.toxic_to.split(",").map((species) => species.trim().toLocaleLowerCase()).filter(Boolean)
+  );
+  for (const [species, icon] of petSpecies) {
+    if (!listedSpecies.has(species.toLocaleLowerCase())) continue;
+    indicators.append(createHerbSafetyIndicator(
+      icon,
+      `Potential toxicity to ${species.toLocaleLowerCase()}; the listing may be incomplete.`,
+      true
+    ));
+  }
+  if (!listedSpecies.size && herb.pet_caution.trim().toUpperCase() === "TRUE") {
+    indicators.append(createHerbSafetyIndicator(
+      "img/animals/tabler-paw.svg",
+      "Pet caution recorded; species details are unavailable and the listing may be incomplete.",
+      true
+    ));
+  }
+
+  const waterSafe = herb.water_safe.trim().toUpperCase();
+  if (waterSafe === "TRUE" || waterSafe === "FALSE") {
+    indicators.append(createHerbSafetyIndicator(
+      waterSafe === "TRUE" ? "img/safety/water-safe.svg" : "img/safety/water-caution.svg",
+      waterSafe === "TRUE"
+        ? "Water-safe flag: yes (source-limited)."
+        : "Water-safe flag: no; avoid water contact or infusion.",
+      waterSafe === "FALSE"
+    ));
+  }
+
+  const smokeFree = herb.smoke_free.trim().toUpperCase();
+  if (smokeFree === "TRUE" || smokeFree === "FALSE") {
+    indicators.append(createHerbSafetyIndicator(
+      smokeFree === "TRUE" ? "img/safety/smoke-free.svg" : "img/safety/smoke-caution.svg",
+      smokeFree === "TRUE"
+        ? "Smoke-free use indicated in the source data."
+        : "Not marked smoke-free; avoid burning.",
+      smokeFree === "FALSE"
+    ));
+  }
+
+  return indicators;
+}
+
+function createHerbSafetyIndicator(icon, description, caution) {
+  const indicator = document.createElement("span");
+  indicator.className = `herb-safety-indicator${caution ? " is-caution" : ""}`;
+  indicator.setAttribute("role", "img");
+  indicator.setAttribute("tabindex", "0");
+  indicator.setAttribute("aria-label", description);
+  indicator.setAttribute("data-tooltip", description);
+  indicator.title = description;
+  const image = document.createElement("img");
+  image.src = icon;
+  image.alt = "";
+  image.setAttribute("aria-hidden", "true");
+  indicator.append(image);
+  return indicator;
 }
 
 function selectMood(moodKey) {

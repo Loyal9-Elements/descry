@@ -1,4 +1,4 @@
-const CACHE_NAME = "descry-preview-v16";
+const CACHE_NAME = "descry-preview-v17";
 const MOON_ICONS = [
   "moon-new",
   "moon-first-quarter",
@@ -54,6 +54,14 @@ const APP_FILES = [
   "./img/ui/info.svg",
   "./img/ui/location-pin.svg",
   "./img/ui/offline.svg",
+  "./img/animals/tabler-cat.svg",
+  "./img/animals/tabler-dog.svg",
+  "./img/animals/tabler-horse.svg",
+  "./img/animals/tabler-paw.svg",
+  "./img/safety/smoke-free.svg",
+  "./img/safety/smoke-caution.svg",
+  "./img/safety/water-safe.svg",
+  "./img/safety/water-caution.svg",
   "./img/elements/earth.svg",
   "./img/elements/fire.svg",
   "./img/weather/sunrise.svg",

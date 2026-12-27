@@ -6,7 +6,7 @@
     "data/intention-to-arrive.csv",
     "data/crystals-cheat-sheet.csv"
   ],
-  "generated_at": "2026-12-26T19:32:34.121Z",
+  "generated_at": "2026-12-27T06:56:40.169Z",
   "moods": [
     {
       "mood_order": "1",
@@ -5773,6 +5773,2389 @@
           "intentions": [
             "New Beginnings"
           ]
+        }
+      ]
+    }
+  },
+  "herb_recommendations": {
+    "heavy": {
+      "Sunday": [
+        {
+          "herb_slug": "angelica",
+          "herb": "Angelica",
+          "intentions": [
+            "Healing",
+            "Banishing"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "patchouli | balsam-fir | marigold | calendula",
+          "kitchen_swap_pipe_separated": "black-pepper | thyme",
+          "same_vibe_candidates": [
+            "patchouli",
+            "balsam-fir",
+            "marigold",
+            "calendula"
+          ],
+          "kitchen_swap_candidates": [
+            "black-pepper",
+            "thyme"
+          ]
+        },
+        {
+          "herb_slug": "rooibos",
+          "herb": "Rooibos",
+          "intentions": [
+            "Peace",
+            "Healing"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "basil | chamomile",
+          "kitchen_swap_pipe_separated": "basil | chamomile",
+          "same_vibe_candidates": [
+            "basil",
+            "chamomile"
+          ],
+          "kitchen_swap_candidates": [
+            "basil",
+            "chamomile"
+          ]
+        },
+        {
+          "herb_slug": "witch-hazel",
+          "herb": "Witch Hazel",
+          "intentions": [
+            "Healing",
+            "Peace"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "",
+          "kitchen_swap_pipe_separated": "",
+          "same_vibe_candidates": [],
+          "kitchen_swap_candidates": []
+        }
+      ],
+      "Monday": [
+        {
+          "herb_slug": "cucumber",
+          "herb": "Cucumber",
+          "intentions": [
+            "Healing",
+            "Peace",
+            "Cleansing"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "lavender",
+          "kitchen_swap_pipe_separated": "lavender",
+          "same_vibe_candidates": [
+            "lavender"
+          ],
+          "kitchen_swap_candidates": [
+            "lavender"
+          ]
+        },
+        {
+          "herb_slug": "snowdrop",
+          "herb": "Snowdrop",
+          "intentions": [
+            "New Beginnings",
+            "Healing",
+            "Cleansing"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "",
+          "kitchen_swap_pipe_separated": "",
+          "same_vibe_candidates": [],
+          "kitchen_swap_candidates": []
+        },
+        {
+          "herb_slug": "babys-breath",
+          "herb": "Baby's Breath",
+          "intentions": [
+            "Peace",
+            "New Beginnings"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "basil | lavender",
+          "kitchen_swap_pipe_separated": "basil | lavender",
+          "same_vibe_candidates": [
+            "basil",
+            "lavender"
+          ],
+          "kitchen_swap_candidates": [
+            "basil",
+            "lavender"
+          ]
+        }
+      ],
+      "Tuesday": [
+        {
+          "herb_slug": "anemone",
+          "herb": "Anemone",
+          "intentions": [
+            "Healing",
+            "New Beginnings"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "",
+          "kitchen_swap_pipe_separated": "",
+          "same_vibe_candidates": [],
+          "kitchen_swap_candidates": []
+        },
+        {
+          "herb_slug": "blessed-thistle",
+          "herb": "Blessed Thistle",
+          "intentions": [
+            "Cleansing",
+            "Banishing"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "black-pepper | rosemary",
+          "kitchen_swap_pipe_separated": "black-pepper | rosemary",
+          "same_vibe_candidates": [
+            "black-pepper",
+            "rosemary"
+          ],
+          "kitchen_swap_candidates": [
+            "black-pepper",
+            "rosemary"
+          ]
+        },
+        {
+          "herb_slug": "castor",
+          "herb": "Castor",
+          "intentions": [
+            "Banishing",
+            "Cleansing"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "black-pepper | rosemary",
+          "kitchen_swap_pipe_separated": "",
+          "same_vibe_candidates": [
+            "black-pepper",
+            "rosemary"
+          ],
+          "kitchen_swap_candidates": []
+        }
+      ],
+      "Wednesday": [
+        {
+          "herb_slug": "chervil",
+          "herb": "Chervil",
+          "intentions": [
+            "New Beginnings",
+            "Healing",
+            "Peace"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "",
+          "kitchen_swap_pipe_separated": "",
+          "same_vibe_candidates": [],
+          "kitchen_swap_candidates": []
+        },
+        {
+          "herb_slug": "peppermint",
+          "herb": "Peppermint",
+          "intentions": [
+            "Cleansing",
+            "Healing",
+            "New Beginnings"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "TRUE",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "spearmint",
+          "kitchen_swap_pipe_separated": "",
+          "same_vibe_candidates": [
+            "spearmint"
+          ],
+          "kitchen_swap_candidates": []
+        },
+        {
+          "herb_slug": "alyssum",
+          "herb": "Alyssum",
+          "intentions": [
+            "Peace",
+            "Banishing"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "black-pepper",
+          "kitchen_swap_pipe_separated": "black-pepper",
+          "same_vibe_candidates": [
+            "black-pepper"
+          ],
+          "kitchen_swap_candidates": [
+            "black-pepper"
+          ]
+        }
+      ],
+      "Thursday": [
+        {
+          "herb_slug": "garden-sage",
+          "herb": "Garden Sage",
+          "intentions": [
+            "Cleansing",
+            "Healing"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "rosemary",
+          "kitchen_swap_pipe_separated": "rosemary",
+          "same_vibe_candidates": [
+            "rosemary"
+          ],
+          "kitchen_swap_candidates": [
+            "rosemary"
+          ]
+        },
+        {
+          "herb_slug": "hyssop",
+          "herb": "Hyssop",
+          "intentions": [
+            "Cleansing",
+            "Healing"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "lavender | anise",
+          "kitchen_swap_pipe_separated": "rosemary",
+          "same_vibe_candidates": [
+            "lavender",
+            "anise"
+          ],
+          "kitchen_swap_candidates": [
+            "rosemary"
+          ]
+        },
+        {
+          "herb_slug": "agrimony",
+          "herb": "Agrimony",
+          "intentions": [
+            "Banishing"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "black-pepper | thyme",
+          "kitchen_swap_pipe_separated": "black-pepper | thyme",
+          "same_vibe_candidates": [
+            "black-pepper",
+            "thyme"
+          ],
+          "kitchen_swap_candidates": [
+            "black-pepper",
+            "thyme"
+          ]
+        }
+      ],
+      "Friday": [
+        {
+          "herb_slug": "spearmint",
+          "herb": "Spearmint",
+          "intentions": [
+            "Healing",
+            "Cleansing",
+            "Peace"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "peppermint",
+          "kitchen_swap_pipe_separated": "lavender | basil",
+          "same_vibe_candidates": [
+            "peppermint"
+          ],
+          "kitchen_swap_candidates": [
+            "lavender",
+            "basil"
+          ]
+        },
+        {
+          "herb_slug": "alstroemeria",
+          "herb": "Alstroemeria",
+          "intentions": [
+            "Peace",
+            "New Beginnings"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "basil | lavender",
+          "kitchen_swap_pipe_separated": "basil | lavender",
+          "same_vibe_candidates": [
+            "basil",
+            "lavender"
+          ],
+          "kitchen_swap_candidates": [
+            "basil",
+            "lavender"
+          ]
+        },
+        {
+          "herb_slug": "cowslip",
+          "herb": "Cowslip",
+          "intentions": [
+            "Healing",
+            "New Beginnings"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "",
+          "kitchen_swap_pipe_separated": "",
+          "same_vibe_candidates": [],
+          "kitchen_swap_candidates": []
+        }
+      ],
+      "Saturday": [
+        {
+          "herb_slug": "hellebore",
+          "herb": "Hellebore",
+          "intentions": [
+            "Banishing",
+            "New Beginnings"
+          ],
+          "toxic_to": "Dogs, Cats, Horses",
+          "pet_caution": "TRUE",
+          "reason_to_swap": "ASPCA lists potential toxicity to Dogs, Cats, Horses.",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "tobacco | nettles",
+          "kitchen_swap_pipe_separated": "",
+          "same_vibe_candidates": [
+            "tobacco",
+            "nettles"
+          ],
+          "kitchen_swap_candidates": []
+        },
+        {
+          "herb_slug": "lobelia",
+          "herb": "Lobelia",
+          "intentions": [
+            "Peace",
+            "Banishing"
+          ],
+          "toxic_to": "Dogs, Cats, Horses",
+          "pet_caution": "TRUE",
+          "reason_to_swap": "ASPCA lists potential toxicity to Dogs, Cats, Horses. | United Plant Savers lists this In Review; verify sourcing and conservation status.",
+          "conservation_status": "In Review",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "lavender",
+          "kitchen_swap_pipe_separated": "",
+          "same_vibe_candidates": [
+            "lavender"
+          ],
+          "kitchen_swap_candidates": []
+        },
+        {
+          "herb_slug": "morning-glory",
+          "herb": "Morning Glory",
+          "intentions": [
+            "Peace",
+            "Banishing"
+          ],
+          "toxic_to": "Dogs, Cats, Horses",
+          "pet_caution": "TRUE",
+          "reason_to_swap": "ASPCA lists potential toxicity to Dogs, Cats, Horses.",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "lavender | thyme",
+          "kitchen_swap_pipe_separated": "",
+          "same_vibe_candidates": [
+            "lavender",
+            "thyme"
+          ],
+          "kitchen_swap_candidates": []
+        }
+      ]
+    },
+    "restless": {
+      "Sunday": [
+        {
+          "herb_slug": "calendula",
+          "herb": "Calendula",
+          "intentions": [
+            "Protection",
+            "Sleep and Dreams"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "lemon | ylang-ylang | caraway",
+          "kitchen_swap_pipe_separated": "thyme",
+          "same_vibe_candidates": [
+            "lemon",
+            "ylang-ylang",
+            "caraway"
+          ],
+          "kitchen_swap_candidates": [
+            "thyme"
+          ]
+        },
+        {
+          "herb_slug": "chamomile",
+          "herb": "Chamomile",
+          "intentions": [
+            "Peace",
+            "Sleep and Dreams"
+          ],
+          "toxic_to": "Dogs, Cats, Horses",
+          "pet_caution": "TRUE",
+          "reason_to_swap": "ASPCA lists potential toxicity to Dogs, Cats, Horses.",
+          "conservation_status": "",
+          "water_safe": "TRUE",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "white-daisies | vetiver",
+          "kitchen_swap_pipe_separated": "",
+          "same_vibe_candidates": [
+            "white-daisies",
+            "vetiver"
+          ],
+          "kitchen_swap_candidates": []
+        },
+        {
+          "herb_slug": "chrysanthemum",
+          "herb": "Chrysanthemum",
+          "intentions": [
+            "Protection",
+            "Peace"
+          ],
+          "toxic_to": "Dogs, Cats, Horses",
+          "pet_caution": "TRUE",
+          "reason_to_swap": "ASPCA lists potential toxicity to Dogs, Cats, Horses.",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "",
+          "kitchen_swap_pipe_separated": "",
+          "same_vibe_candidates": [],
+          "kitchen_swap_candidates": []
+        }
+      ],
+      "Monday": [
+        {
+          "herb_slug": "bladderwrack",
+          "herb": "Bladderwrack",
+          "intentions": [
+            "Protection",
+            "Cleansing"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "cinnamon | rosemary",
+          "kitchen_swap_pipe_separated": "cinnamon | rosemary",
+          "same_vibe_candidates": [
+            "cinnamon",
+            "rosemary"
+          ],
+          "kitchen_swap_candidates": [
+            "cinnamon",
+            "rosemary"
+          ]
+        },
+        {
+          "herb_slug": "brugmansia",
+          "herb": "Brugmansia",
+          "intentions": [
+            "Sleep and Dreams",
+            "Protection"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "bay-laurel",
+          "kitchen_swap_pipe_separated": "",
+          "same_vibe_candidates": [
+            "bay-laurel"
+          ],
+          "kitchen_swap_candidates": []
+        },
+        {
+          "herb_slug": "coconut",
+          "herb": "Coconut",
+          "intentions": [
+            "Protection",
+            "Cleansing"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "rosemary",
+          "kitchen_swap_pipe_separated": "rosemary",
+          "same_vibe_candidates": [
+            "rosemary"
+          ],
+          "kitchen_swap_candidates": [
+            "rosemary"
+          ]
+        }
+      ],
+      "Tuesday": [
+        {
+          "herb_slug": "holy-basil",
+          "herb": "Holy Basil",
+          "intentions": [
+            "Protection",
+            "Peace",
+            "Cleansing"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "lavender | rosemary",
+          "kitchen_swap_pipe_separated": "lavender | rosemary",
+          "same_vibe_candidates": [
+            "lavender",
+            "rosemary"
+          ],
+          "kitchen_swap_candidates": [
+            "lavender",
+            "rosemary"
+          ]
+        },
+        {
+          "herb_slug": "pennyroyal",
+          "herb": "Pennyroyal",
+          "intentions": [
+            "Protection",
+            "Peace",
+            "Cleansing"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "lavender | rosemary",
+          "kitchen_swap_pipe_separated": "",
+          "same_vibe_candidates": [
+            "lavender",
+            "rosemary"
+          ],
+          "kitchen_swap_candidates": []
+        },
+        {
+          "herb_slug": "ashwagandha",
+          "herb": "Ashwagandha",
+          "intentions": [
+            "Grounding",
+            "Peace"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "TRUE",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "",
+          "kitchen_swap_pipe_separated": "",
+          "same_vibe_candidates": [],
+          "kitchen_swap_candidates": []
+        }
+      ],
+      "Wednesday": [
+        {
+          "herb_slug": "lavender",
+          "herb": "Lavender",
+          "intentions": [
+            "Peace",
+            "Sleep and Dreams",
+            "Cleansing"
+          ],
+          "toxic_to": "Dogs, Cats, Horses",
+          "pet_caution": "TRUE",
+          "reason_to_swap": "ASPCA lists potential toxicity to Dogs, Cats, Horses.",
+          "conservation_status": "",
+          "water_safe": "TRUE",
+          "smoke_free": "TRUE",
+          "same_vibe_pipe_separated": "rose",
+          "kitchen_swap_pipe_separated": "",
+          "same_vibe_candidates": [
+            "rose"
+          ],
+          "kitchen_swap_candidates": []
+        },
+        {
+          "herb_slug": "alyssum",
+          "herb": "Alyssum",
+          "intentions": [
+            "Peace",
+            "Protection"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "black-pepper",
+          "kitchen_swap_pipe_separated": "black-pepper",
+          "same_vibe_candidates": [
+            "black-pepper"
+          ],
+          "kitchen_swap_candidates": [
+            "black-pepper"
+          ]
+        },
+        {
+          "herb_slug": "fennel",
+          "herb": "Fennel",
+          "intentions": [
+            "Protection",
+            "Cleansing"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "anise-with-clove-bud | dill",
+          "kitchen_swap_pipe_separated": "rosemary",
+          "same_vibe_candidates": [
+            "anise-with-clove-bud",
+            "dill"
+          ],
+          "kitchen_swap_candidates": [
+            "rosemary"
+          ]
+        }
+      ],
+      "Thursday": [
+        {
+          "herb_slug": "anise",
+          "herb": "Anise",
+          "intentions": [
+            "Protection",
+            "Sleep and Dreams",
+            "Cleansing"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "fennel-with-benzoin",
+          "kitchen_swap_pipe_separated": "lavender | rosemary",
+          "same_vibe_candidates": [
+            "fennel-with-benzoin"
+          ],
+          "kitchen_swap_candidates": [
+            "lavender",
+            "rosemary"
+          ]
+        },
+        {
+          "herb_slug": "wood-betony",
+          "herb": "Wood Betony",
+          "intentions": [
+            "Protection",
+            "Cleansing",
+            "Sleep and Dreams"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "lavender | cinnamon | clove",
+          "kitchen_swap_pipe_separated": "lavender | cinnamon | rosemary",
+          "same_vibe_candidates": [
+            "lavender",
+            "cinnamon",
+            "clove"
+          ],
+          "kitchen_swap_candidates": [
+            "lavender",
+            "cinnamon",
+            "rosemary"
+          ]
+        },
+        {
+          "herb_slug": "agrimony",
+          "herb": "Agrimony",
+          "intentions": [
+            "Protection",
+            "Sleep and Dreams"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "black-pepper | thyme",
+          "kitchen_swap_pipe_separated": "black-pepper | thyme",
+          "same_vibe_candidates": [
+            "black-pepper",
+            "thyme"
+          ],
+          "kitchen_swap_candidates": [
+            "black-pepper",
+            "thyme"
+          ]
+        }
+      ],
+      "Friday": [
+        {
+          "herb_slug": "burdock",
+          "herb": "Burdock",
+          "intentions": [
+            "Protection",
+            "Cleansing",
+            "Grounding"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "rosemary",
+          "kitchen_swap_pipe_separated": "rosemary",
+          "same_vibe_candidates": [
+            "rosemary"
+          ],
+          "kitchen_swap_candidates": [
+            "rosemary"
+          ]
+        },
+        {
+          "herb_slug": "valerian",
+          "herb": "Valerian",
+          "intentions": [
+            "Sleep and Dreams",
+            "Peace",
+            "Protection"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "asafetida | catnip",
+          "kitchen_swap_pipe_separated": "lavender | basil | cinnamon",
+          "same_vibe_candidates": [
+            "asafetida",
+            "catnip"
+          ],
+          "kitchen_swap_candidates": [
+            "lavender",
+            "basil",
+            "cinnamon"
+          ]
+        },
+        {
+          "herb_slug": "alkanet",
+          "herb": "Alkanet",
+          "intentions": [
+            "Cleansing",
+            "Protection"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "cinnamon | rosemary",
+          "kitchen_swap_pipe_separated": "cinnamon | rosemary",
+          "same_vibe_candidates": [
+            "cinnamon",
+            "rosemary"
+          ],
+          "kitchen_swap_candidates": [
+            "cinnamon",
+            "rosemary"
+          ]
+        }
+      ],
+      "Saturday": [
+        {
+          "herb_slug": "mimosa",
+          "herb": "Mimosa",
+          "intentions": [
+            "Protection",
+            "Sleep and Dreams",
+            "Cleansing"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "lavender | cinnamon | clove",
+          "kitchen_swap_pipe_separated": "lavender | cinnamon | rosemary",
+          "same_vibe_candidates": [
+            "lavender",
+            "cinnamon",
+            "clove"
+          ],
+          "kitchen_swap_candidates": [
+            "lavender",
+            "cinnamon",
+            "rosemary"
+          ]
+        },
+        {
+          "herb_slug": "asphodel",
+          "herb": "Asphodel",
+          "intentions": [
+            "Peace",
+            "Protection"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "",
+          "kitchen_swap_pipe_separated": "",
+          "same_vibe_candidates": [],
+          "kitchen_swap_candidates": []
+        },
+        {
+          "herb_slug": "cleavers",
+          "herb": "Cleavers",
+          "intentions": [
+            "Protection",
+            "Grounding"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "cinnamon | clove",
+          "kitchen_swap_pipe_separated": "cinnamon",
+          "same_vibe_candidates": [
+            "cinnamon",
+            "clove"
+          ],
+          "kitchen_swap_candidates": [
+            "cinnamon"
+          ]
+        }
+      ]
+    },
+    "foggy": {
+      "Sunday": [
+        {
+          "herb_slug": "chrysanthemum",
+          "herb": "Chrysanthemum",
+          "intentions": [
+            "Peace",
+            "Wisdom"
+          ],
+          "toxic_to": "Dogs, Cats, Horses",
+          "pet_caution": "TRUE",
+          "reason_to_swap": "ASPCA lists potential toxicity to Dogs, Cats, Horses.",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "",
+          "kitchen_swap_pipe_separated": "",
+          "same_vibe_candidates": [],
+          "kitchen_swap_candidates": []
+        },
+        {
+          "herb_slug": "dahlia",
+          "herb": "Dahlia",
+          "intentions": [
+            "Creativity",
+            "New Beginnings"
+          ],
+          "toxic_to": "Dogs, Cats, Horses",
+          "pet_caution": "TRUE",
+          "reason_to_swap": "ASPCA lists potential toxicity to Dogs, Cats, Horses.",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "",
+          "kitchen_swap_pipe_separated": "",
+          "same_vibe_candidates": [],
+          "kitchen_swap_candidates": []
+        },
+        {
+          "herb_slug": "poinsettia",
+          "herb": "Poinsettia",
+          "intentions": [
+            "New Beginnings",
+            "Creativity"
+          ],
+          "toxic_to": "Dogs, Cats, Horses",
+          "pet_caution": "TRUE",
+          "reason_to_swap": "ASPCA lists potential toxicity to Dogs, Cats, Horses.",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "",
+          "kitchen_swap_pipe_separated": "",
+          "same_vibe_candidates": [],
+          "kitchen_swap_candidates": []
+        }
+      ],
+      "Monday": [
+        {
+          "herb_slug": "babys-breath",
+          "herb": "Baby's Breath",
+          "intentions": [
+            "Peace",
+            "New Beginnings"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "basil | lavender",
+          "kitchen_swap_pipe_separated": "basil | lavender",
+          "same_vibe_candidates": [
+            "basil",
+            "lavender"
+          ],
+          "kitchen_swap_candidates": [
+            "basil",
+            "lavender"
+          ]
+        },
+        {
+          "herb_slug": "butterfly-pea",
+          "herb": "Butterfly Pea",
+          "intentions": [
+            "Peace",
+            "Creativity"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "",
+          "kitchen_swap_pipe_separated": "",
+          "same_vibe_candidates": [],
+          "kitchen_swap_candidates": []
+        },
+        {
+          "herb_slug": "calla-lily",
+          "herb": "Calla Lily",
+          "intentions": [
+            "New Beginnings",
+            "Peace"
+          ],
+          "toxic_to": "Dogs, Cats",
+          "pet_caution": "TRUE",
+          "reason_to_swap": "ASPCA lists potential toxicity to Dogs, Cats.",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "basil | lavender",
+          "kitchen_swap_pipe_separated": "",
+          "same_vibe_candidates": [
+            "basil",
+            "lavender"
+          ],
+          "kitchen_swap_candidates": []
+        }
+      ],
+      "Tuesday": [
+        {
+          "herb_slug": "anemone",
+          "herb": "Anemone",
+          "intentions": [
+            "Healing",
+            "New Beginnings"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "",
+          "kitchen_swap_pipe_separated": "",
+          "same_vibe_candidates": [],
+          "kitchen_swap_candidates": []
+        },
+        {
+          "herb_slug": "cilantro",
+          "herb": "Cilantro",
+          "intentions": [
+            "Healing",
+            "Peace"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "basil | lavender | rose",
+          "kitchen_swap_pipe_separated": "basil | lavender",
+          "same_vibe_candidates": [
+            "basil",
+            "lavender",
+            "rose"
+          ],
+          "kitchen_swap_candidates": [
+            "basil",
+            "lavender"
+          ]
+        },
+        {
+          "herb_slug": "hawthorn-berry",
+          "herb": "Hawthorn Berry",
+          "intentions": [
+            "Healing",
+            "Peace"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "FALSE",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "basil | cinnamon | clove",
+          "kitchen_swap_pipe_separated": "basil | cinnamon | lavender",
+          "same_vibe_candidates": [
+            "basil",
+            "cinnamon",
+            "clove"
+          ],
+          "kitchen_swap_candidates": [
+            "basil",
+            "cinnamon",
+            "lavender"
+          ]
+        }
+      ],
+      "Wednesday": [
+        {
+          "herb_slug": "chervil",
+          "herb": "Chervil",
+          "intentions": [
+            "New Beginnings",
+            "Healing",
+            "Peace"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "",
+          "kitchen_swap_pipe_separated": "",
+          "same_vibe_candidates": [],
+          "kitchen_swap_candidates": []
+        },
+        {
+          "herb_slug": "gotu-kola",
+          "herb": "Gotu Kola",
+          "intentions": [
+            "Wisdom",
+            "Peace"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "",
+          "kitchen_swap_pipe_separated": "",
+          "same_vibe_candidates": [],
+          "kitchen_swap_candidates": []
+        },
+        {
+          "herb_slug": "lily-of-the-valley",
+          "herb": "Lily of the Valley",
+          "intentions": [
+            "Peace",
+            "Wisdom"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "basil | lavender",
+          "kitchen_swap_pipe_separated": "",
+          "same_vibe_candidates": [
+            "basil",
+            "lavender"
+          ],
+          "kitchen_swap_candidates": []
+        }
+      ],
+      "Thursday": [
+        {
+          "herb_slug": "garden-sage",
+          "herb": "Garden Sage",
+          "intentions": [
+            "Wisdom",
+            "Healing"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "rosemary",
+          "kitchen_swap_pipe_separated": "rosemary",
+          "same_vibe_candidates": [
+            "rosemary"
+          ],
+          "kitchen_swap_candidates": [
+            "rosemary"
+          ]
+        },
+        {
+          "herb_slug": "allspice",
+          "herb": "Allspice",
+          "intentions": [
+            "Healing"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "cassia | cinnamon | cloves | mace | nutmeg",
+          "kitchen_swap_pipe_separated": "chamomile",
+          "same_vibe_candidates": [
+            "cassia",
+            "cinnamon",
+            "cloves",
+            "mace",
+            "nutmeg"
+          ],
+          "kitchen_swap_candidates": [
+            "chamomile"
+          ]
+        },
+        {
+          "herb_slug": "bells-of-ireland",
+          "herb": "Bells of Ireland",
+          "intentions": [
+            "New Beginnings"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "chamomile",
+          "kitchen_swap_pipe_separated": "chamomile",
+          "same_vibe_candidates": [
+            "chamomile"
+          ],
+          "kitchen_swap_candidates": [
+            "chamomile"
+          ]
+        }
+      ],
+      "Friday": [
+        {
+          "herb_slug": "alstroemeria",
+          "herb": "Alstroemeria",
+          "intentions": [
+            "Peace",
+            "New Beginnings"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "basil | lavender",
+          "kitchen_swap_pipe_separated": "basil | lavender",
+          "same_vibe_candidates": [
+            "basil",
+            "lavender"
+          ],
+          "kitchen_swap_candidates": [
+            "basil",
+            "lavender"
+          ]
+        },
+        {
+          "herb_slug": "apricot",
+          "herb": "Apricot",
+          "intentions": [
+            "Peace",
+            "Creativity"
+          ],
+          "toxic_to": "Dogs, Cats, Horses",
+          "pet_caution": "TRUE",
+          "reason_to_swap": "ASPCA lists potential toxicity to Dogs, Cats, Horses.",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "basil | lavender",
+          "kitchen_swap_pipe_separated": "",
+          "same_vibe_candidates": [
+            "basil",
+            "lavender"
+          ],
+          "kitchen_swap_candidates": []
+        },
+        {
+          "herb_slug": "azalea",
+          "herb": "Azalea",
+          "intentions": [
+            "Peace",
+            "Creativity"
+          ],
+          "toxic_to": "Dogs, Cats, Horses",
+          "pet_caution": "TRUE",
+          "reason_to_swap": "ASPCA lists potential toxicity to Dogs, Cats, Horses.",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "basil | lavender",
+          "kitchen_swap_pipe_separated": "",
+          "same_vibe_candidates": [
+            "basil",
+            "lavender"
+          ],
+          "kitchen_swap_candidates": []
+        }
+      ],
+      "Saturday": [
+        {
+          "herb_slug": "scabiosa",
+          "herb": "Scabiosa",
+          "intentions": [
+            "Peace",
+            "Healing"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "basil | lavender | rose",
+          "kitchen_swap_pipe_separated": "basil | lavender",
+          "same_vibe_candidates": [
+            "basil",
+            "lavender",
+            "rose"
+          ],
+          "kitchen_swap_candidates": [
+            "basil",
+            "lavender"
+          ]
+        },
+        {
+          "herb_slug": "amaranth",
+          "herb": "Amaranth",
+          "intentions": [
+            "Healing"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "cinnamon | clove | rose",
+          "kitchen_swap_pipe_separated": "cinnamon",
+          "same_vibe_candidates": [
+            "cinnamon",
+            "clove",
+            "rose"
+          ],
+          "kitchen_swap_candidates": [
+            "cinnamon"
+          ]
+        },
+        {
+          "herb_slug": "asphodel",
+          "herb": "Asphodel",
+          "intentions": [
+            "Peace"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "",
+          "kitchen_swap_pipe_separated": "",
+          "same_vibe_candidates": [],
+          "kitchen_swap_candidates": []
+        }
+      ]
+    },
+    "steady": {
+      "Sunday": [
+        {
+          "herb_slug": "bay-laurel",
+          "herb": "Bay Laurel",
+          "intentions": [
+            "Protection",
+            "Prosperity"
+          ],
+          "toxic_to": "Dogs, Cats, Horses",
+          "pet_caution": "TRUE",
+          "reason_to_swap": "ASPCA lists potential toxicity to Dogs, Cats, Horses.",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "TRUE",
+          "same_vibe_pipe_separated": "chamomile | cinnamon | star-anise",
+          "kitchen_swap_pipe_separated": "",
+          "same_vibe_candidates": [
+            "chamomile",
+            "cinnamon",
+            "star-anise"
+          ],
+          "kitchen_swap_candidates": []
+        },
+        {
+          "herb_slug": "chrysanthemum",
+          "herb": "Chrysanthemum",
+          "intentions": [
+            "Protection",
+            "Wisdom"
+          ],
+          "toxic_to": "Dogs, Cats, Horses",
+          "pet_caution": "TRUE",
+          "reason_to_swap": "ASPCA lists potential toxicity to Dogs, Cats, Horses.",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "",
+          "kitchen_swap_pipe_separated": "",
+          "same_vibe_candidates": [],
+          "kitchen_swap_candidates": []
+        },
+        {
+          "herb_slug": "cinnamon",
+          "herb": "Cinnamon",
+          "intentions": [
+            "Prosperity",
+            "Protection"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "TRUE",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "cardamom",
+          "kitchen_swap_pipe_separated": "basil | chamomile",
+          "same_vibe_candidates": [
+            "cardamom"
+          ],
+          "kitchen_swap_candidates": [
+            "basil",
+            "chamomile"
+          ]
+        }
+      ],
+      "Monday": [
+        {
+          "herb_slug": "bladderwrack",
+          "herb": "Bladderwrack",
+          "intentions": [
+            "Protection",
+            "Prosperity"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "cinnamon | rosemary",
+          "kitchen_swap_pipe_separated": "cinnamon | rosemary",
+          "same_vibe_candidates": [
+            "cinnamon",
+            "rosemary"
+          ],
+          "kitchen_swap_candidates": [
+            "cinnamon",
+            "rosemary"
+          ]
+        },
+        {
+          "herb_slug": "lotus",
+          "herb": "Lotus",
+          "intentions": [
+            "Wisdom",
+            "Protection"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "",
+          "kitchen_swap_pipe_separated": "",
+          "same_vibe_candidates": [],
+          "kitchen_swap_candidates": []
+        },
+        {
+          "herb_slug": "pumpkin",
+          "herb": "Pumpkin",
+          "intentions": [
+            "Protection",
+            "Prosperity"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "bay-laurel | cinnamon",
+          "kitchen_swap_pipe_separated": "bay-laurel | cinnamon",
+          "same_vibe_candidates": [
+            "bay-laurel",
+            "cinnamon"
+          ],
+          "kitchen_swap_candidates": [
+            "bay-laurel",
+            "cinnamon"
+          ]
+        }
+      ],
+      "Tuesday": [
+        {
+          "herb_slug": "basil",
+          "herb": "Basil",
+          "intentions": [
+            "Prosperity",
+            "Protection"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "lemon-with-pine",
+          "kitchen_swap_pipe_separated": "cinnamon",
+          "same_vibe_candidates": [
+            "lemon-with-pine"
+          ],
+          "kitchen_swap_candidates": [
+            "cinnamon"
+          ]
+        },
+        {
+          "herb_slug": "carrot",
+          "herb": "Carrot",
+          "intentions": [
+            "Grounding",
+            "Prosperity"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "",
+          "kitchen_swap_pipe_separated": "",
+          "same_vibe_candidates": [],
+          "kitchen_swap_candidates": []
+        },
+        {
+          "herb_slug": "echinacea",
+          "herb": "Echinacea",
+          "intentions": [
+            "Protection",
+            "Prosperity"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "United Plant Savers lists this At-Risk and recommends cultivated sources whenever possible.",
+          "conservation_status": "At-Risk",
+          "water_safe": "TRUE",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "rosemary",
+          "kitchen_swap_pipe_separated": "cinnamon",
+          "same_vibe_candidates": [
+            "rosemary"
+          ],
+          "kitchen_swap_candidates": [
+            "cinnamon"
+          ]
+        }
+      ],
+      "Wednesday": [
+        {
+          "herb_slug": "mulberry",
+          "herb": "Mulberry",
+          "intentions": [
+            "Protection",
+            "Wisdom",
+            "Creativity"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "",
+          "kitchen_swap_pipe_separated": "",
+          "same_vibe_candidates": [],
+          "kitchen_swap_candidates": []
+        },
+        {
+          "herb_slug": "caraway",
+          "herb": "Caraway",
+          "intentions": [
+            "Protection",
+            "Wisdom"
+          ],
+          "toxic_to": "Dogs, Cats, Horses",
+          "pet_caution": "TRUE",
+          "reason_to_swap": "ASPCA lists potential toxicity to Dogs, Cats, Horses.",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "cinnamon | clove",
+          "kitchen_swap_pipe_separated": "",
+          "same_vibe_candidates": [
+            "cinnamon",
+            "clove"
+          ],
+          "kitchen_swap_candidates": []
+        },
+        {
+          "herb_slug": "dill",
+          "herb": "Dill",
+          "intentions": [
+            "Protection",
+            "Prosperity"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "fennel | anise",
+          "kitchen_swap_pipe_separated": "cinnamon | basil",
+          "same_vibe_candidates": [
+            "fennel",
+            "anise"
+          ],
+          "kitchen_swap_candidates": [
+            "cinnamon",
+            "basil"
+          ]
+        }
+      ],
+      "Thursday": [
+        {
+          "herb_slug": "bamboo",
+          "herb": "Bamboo",
+          "intentions": [
+            "Protection",
+            "Prosperity"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "chamomile | cinnamon",
+          "kitchen_swap_pipe_separated": "chamomile | cinnamon",
+          "same_vibe_candidates": [
+            "chamomile",
+            "cinnamon"
+          ],
+          "kitchen_swap_candidates": [
+            "chamomile",
+            "cinnamon"
+          ]
+        },
+        {
+          "herb_slug": "cinquefoil",
+          "herb": "Cinquefoil",
+          "intentions": [
+            "Prosperity",
+            "Protection"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "clover | trefoil",
+          "kitchen_swap_pipe_separated": "bay-laurel | chamomile | cinnamon",
+          "same_vibe_candidates": [
+            "clover",
+            "trefoil"
+          ],
+          "kitchen_swap_candidates": [
+            "bay-laurel",
+            "chamomile",
+            "cinnamon"
+          ]
+        },
+        {
+          "herb_slug": "clove",
+          "herb": "Clove",
+          "intentions": [
+            "Protection",
+            "Prosperity"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "nutmeg | mace | cassia",
+          "kitchen_swap_pipe_separated": "cinnamon | basil | black-pepper",
+          "same_vibe_candidates": [
+            "nutmeg",
+            "mace",
+            "cassia"
+          ],
+          "kitchen_swap_candidates": [
+            "cinnamon",
+            "basil",
+            "black-pepper"
+          ]
+        }
+      ],
+      "Friday": [
+        {
+          "herb_slug": "alfalfa",
+          "herb": "Alfalfa",
+          "intentions": [
+            "Prosperity",
+            "Grounding"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "chamomile",
+          "kitchen_swap_pipe_separated": "chamomile",
+          "same_vibe_candidates": [
+            "chamomile"
+          ],
+          "kitchen_swap_candidates": [
+            "chamomile"
+          ]
+        },
+        {
+          "herb_slug": "alkanet",
+          "herb": "Alkanet",
+          "intentions": [
+            "Prosperity",
+            "Protection"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "cinnamon | rosemary",
+          "kitchen_swap_pipe_separated": "cinnamon | rosemary",
+          "same_vibe_candidates": [
+            "cinnamon",
+            "rosemary"
+          ],
+          "kitchen_swap_candidates": [
+            "cinnamon",
+            "rosemary"
+          ]
+        },
+        {
+          "herb_slug": "avocado",
+          "herb": "Avocado",
+          "intentions": [
+            "Prosperity",
+            "Creativity"
+          ],
+          "toxic_to": "Horses",
+          "pet_caution": "TRUE",
+          "reason_to_swap": "ASPCA lists potential toxicity to Horses.",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "basil | cinnamon",
+          "kitchen_swap_pipe_separated": "",
+          "same_vibe_candidates": [
+            "basil",
+            "cinnamon"
+          ],
+          "kitchen_swap_candidates": []
+        }
+      ],
+      "Saturday": [
+        {
+          "herb_slug": "cleavers",
+          "herb": "Cleavers",
+          "intentions": [
+            "Protection",
+            "Grounding"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "cinnamon | clove",
+          "kitchen_swap_pipe_separated": "cinnamon",
+          "same_vibe_candidates": [
+            "cinnamon",
+            "clove"
+          ],
+          "kitchen_swap_candidates": [
+            "cinnamon"
+          ]
+        },
+        {
+          "herb_slug": "comfrey",
+          "herb": "Comfrey",
+          "intentions": [
+            "Protection",
+            "Prosperity"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "cinnamon",
+          "kitchen_swap_pipe_separated": "cinnamon",
+          "same_vibe_candidates": [
+            "cinnamon"
+          ],
+          "kitchen_swap_candidates": [
+            "cinnamon"
+          ]
+        },
+        {
+          "herb_slug": "hemp",
+          "herb": "Hemp",
+          "intentions": [
+            "Protection",
+            "Grounding"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "nutmeg | damiana | star-anise | bay-laurel",
+          "kitchen_swap_pipe_separated": "",
+          "same_vibe_candidates": [
+            "nutmeg",
+            "damiana",
+            "star-anise",
+            "bay-laurel"
+          ],
+          "kitchen_swap_candidates": []
+        }
+      ]
+    },
+    "bright": {
+      "Sunday": [
+        {
+          "herb_slug": "chicory",
+          "herb": "Chicory",
+          "intentions": [
+            "New Beginnings",
+            "Luck",
+            "Confidence"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "",
+          "kitchen_swap_pipe_separated": "",
+          "same_vibe_candidates": [],
+          "kitchen_swap_candidates": []
+        },
+        {
+          "herb_slug": "dahlia",
+          "herb": "Dahlia",
+          "intentions": [
+            "Confidence",
+            "Creativity",
+            "New Beginnings"
+          ],
+          "toxic_to": "Dogs, Cats, Horses",
+          "pet_caution": "TRUE",
+          "reason_to_swap": "ASPCA lists potential toxicity to Dogs, Cats, Horses.",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "",
+          "kitchen_swap_pipe_separated": "",
+          "same_vibe_candidates": [],
+          "kitchen_swap_candidates": []
+        },
+        {
+          "herb_slug": "ginseng",
+          "herb": "Ginseng",
+          "intentions": [
+            "Prosperity",
+            "Confidence",
+            "Luck"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "basil | chamomile | cinnamon",
+          "kitchen_swap_pipe_separated": "basil | chamomile | cinnamon",
+          "same_vibe_candidates": [
+            "basil",
+            "chamomile",
+            "cinnamon"
+          ],
+          "kitchen_swap_candidates": [
+            "basil",
+            "chamomile",
+            "cinnamon"
+          ]
+        }
+      ],
+      "Monday": [
+        {
+          "herb_slug": "poppy",
+          "herb": "Poppy",
+          "intentions": [
+            "Prosperity",
+            "Luck"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "basil | bay-laurel | chamomile",
+          "kitchen_swap_pipe_separated": "basil | bay-laurel | chamomile",
+          "same_vibe_candidates": [
+            "basil",
+            "bay-laurel",
+            "chamomile"
+          ],
+          "kitchen_swap_candidates": [
+            "basil",
+            "bay-laurel",
+            "chamomile"
+          ]
+        },
+        {
+          "herb_slug": "aloe",
+          "herb": "Aloe",
+          "intentions": [
+            "Luck"
+          ],
+          "toxic_to": "Dogs, Cats, Horses",
+          "pet_caution": "TRUE",
+          "reason_to_swap": "ASPCA lists potential toxicity to Dogs, Cats, Horses.",
+          "conservation_status": "",
+          "water_safe": "TRUE",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "",
+          "kitchen_swap_pipe_separated": "",
+          "same_vibe_candidates": [],
+          "kitchen_swap_candidates": []
+        },
+        {
+          "herb_slug": "babys-breath",
+          "herb": "Baby's Breath",
+          "intentions": [
+            "New Beginnings"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "basil | lavender",
+          "kitchen_swap_pipe_separated": "basil | lavender",
+          "same_vibe_candidates": [
+            "basil",
+            "lavender"
+          ],
+          "kitchen_swap_candidates": [
+            "basil",
+            "lavender"
+          ]
+        }
+      ],
+      "Tuesday": [
+        {
+          "herb_slug": "galangal",
+          "herb": "Galangal",
+          "intentions": [
+            "Luck",
+            "Confidence",
+            "Prosperity"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "nutmeg-with-ginger | fresh-ginger-root",
+          "kitchen_swap_pipe_separated": "chamomile | cinnamon",
+          "same_vibe_candidates": [
+            "nutmeg-with-ginger",
+            "fresh-ginger-root"
+          ],
+          "kitchen_swap_candidates": [
+            "chamomile",
+            "cinnamon"
+          ]
+        },
+        {
+          "herb_slug": "amaryllis",
+          "herb": "Amaryllis",
+          "intentions": [
+            "Confidence",
+            "New Beginnings"
+          ],
+          "toxic_to": "Dogs, Cats, Horses",
+          "pet_caution": "TRUE",
+          "reason_to_swap": "ASPCA lists potential toxicity to Dogs, Cats, Horses.",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "yarrow",
+          "kitchen_swap_pipe_separated": "",
+          "same_vibe_candidates": [
+            "yarrow"
+          ],
+          "kitchen_swap_candidates": []
+        },
+        {
+          "herb_slug": "carrot",
+          "herb": "Carrot",
+          "intentions": [
+            "Prosperity",
+            "New Beginnings"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "",
+          "kitchen_swap_pipe_separated": "",
+          "same_vibe_candidates": [],
+          "kitchen_swap_candidates": []
+        }
+      ],
+      "Wednesday": [
+        {
+          "herb_slug": "fenugreek",
+          "herb": "Fenugreek",
+          "intentions": [
+            "Prosperity",
+            "Luck",
+            "New Beginnings"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "TRUE",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "chamomile",
+          "kitchen_swap_pipe_separated": "chamomile",
+          "same_vibe_candidates": [
+            "chamomile"
+          ],
+          "kitchen_swap_candidates": [
+            "chamomile"
+          ]
+        },
+        {
+          "herb_slug": "fern",
+          "herb": "Fern",
+          "intentions": [
+            "Luck",
+            "Prosperity"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "chamomile | cinnamon",
+          "kitchen_swap_pipe_separated": "chamomile | cinnamon",
+          "same_vibe_candidates": [
+            "chamomile",
+            "cinnamon"
+          ],
+          "kitchen_swap_candidates": [
+            "chamomile",
+            "cinnamon"
+          ]
+        },
+        {
+          "herb_slug": "peppermint",
+          "herb": "Peppermint",
+          "intentions": [
+            "Prosperity",
+            "New Beginnings"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "TRUE",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "spearmint",
+          "kitchen_swap_pipe_separated": "",
+          "same_vibe_candidates": [
+            "spearmint"
+          ],
+          "kitchen_swap_candidates": []
+        }
+      ],
+      "Thursday": [
+        {
+          "herb_slug": "bells-of-ireland",
+          "herb": "Bells of Ireland",
+          "intentions": [
+            "Luck",
+            "Prosperity",
+            "New Beginnings"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "chamomile",
+          "kitchen_swap_pipe_separated": "chamomile",
+          "same_vibe_candidates": [
+            "chamomile"
+          ],
+          "kitchen_swap_candidates": [
+            "chamomile"
+          ]
+        },
+        {
+          "herb_slug": "allspice",
+          "herb": "Allspice",
+          "intentions": [
+            "Prosperity",
+            "Luck"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "cassia | cinnamon | cloves | mace | nutmeg",
+          "kitchen_swap_pipe_separated": "chamomile",
+          "same_vibe_candidates": [
+            "cassia",
+            "cinnamon",
+            "cloves",
+            "mace",
+            "nutmeg"
+          ],
+          "kitchen_swap_candidates": [
+            "chamomile"
+          ]
+        },
+        {
+          "herb_slug": "bamboo",
+          "herb": "Bamboo",
+          "intentions": [
+            "Luck",
+            "Prosperity"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "chamomile | cinnamon",
+          "kitchen_swap_pipe_separated": "chamomile | cinnamon",
+          "same_vibe_candidates": [
+            "chamomile",
+            "cinnamon"
+          ],
+          "kitchen_swap_candidates": [
+            "chamomile",
+            "cinnamon"
+          ]
+        }
+      ],
+      "Friday": [
+        {
+          "herb_slug": "tonka-bean",
+          "herb": "Tonka Bean",
+          "intentions": [
+            "Luck",
+            "Prosperity",
+            "Confidence"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "dear-tongue | woodruff | vanilla-bean",
+          "kitchen_swap_pipe_separated": "basil | chamomile | cinnamon",
+          "same_vibe_candidates": [
+            "dear-tongue",
+            "woodruff",
+            "vanilla-bean"
+          ],
+          "kitchen_swap_candidates": [
+            "basil",
+            "chamomile",
+            "cinnamon"
+          ]
+        },
+        {
+          "herb_slug": "alfalfa",
+          "herb": "Alfalfa",
+          "intentions": [
+            "Prosperity",
+            "Luck"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "chamomile",
+          "kitchen_swap_pipe_separated": "chamomile",
+          "same_vibe_candidates": [
+            "chamomile"
+          ],
+          "kitchen_swap_candidates": [
+            "chamomile"
+          ]
+        },
+        {
+          "herb_slug": "avocado",
+          "herb": "Avocado",
+          "intentions": [
+            "Prosperity",
+            "Creativity"
+          ],
+          "toxic_to": "Horses",
+          "pet_caution": "TRUE",
+          "reason_to_swap": "ASPCA lists potential toxicity to Horses.",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "basil | cinnamon",
+          "kitchen_swap_pipe_separated": "",
+          "same_vibe_candidates": [
+            "basil",
+            "cinnamon"
+          ],
+          "kitchen_swap_candidates": []
+        }
+      ],
+      "Saturday": [
+        {
+          "herb_slug": "bistort",
+          "herb": "Bistort",
+          "intentions": [
+            "New Beginnings"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "",
+          "kitchen_swap_pipe_separated": "",
+          "same_vibe_candidates": [],
+          "kitchen_swap_candidates": []
+        },
+        {
+          "herb_slug": "comfrey",
+          "herb": "Comfrey",
+          "intentions": [
+            "Prosperity"
+          ],
+          "toxic_to": "",
+          "pet_caution": "",
+          "reason_to_swap": "",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "cinnamon",
+          "kitchen_swap_pipe_separated": "cinnamon",
+          "same_vibe_candidates": [
+            "cinnamon"
+          ],
+          "kitchen_swap_candidates": [
+            "cinnamon"
+          ]
+        },
+        {
+          "herb_slug": "hellebore",
+          "herb": "Hellebore",
+          "intentions": [
+            "New Beginnings"
+          ],
+          "toxic_to": "Dogs, Cats, Horses",
+          "pet_caution": "TRUE",
+          "reason_to_swap": "ASPCA lists potential toxicity to Dogs, Cats, Horses.",
+          "conservation_status": "",
+          "water_safe": "",
+          "smoke_free": "",
+          "same_vibe_pipe_separated": "tobacco | nettles",
+          "kitchen_swap_pipe_separated": "",
+          "same_vibe_candidates": [
+            "tobacco",
+            "nettles"
+          ],
+          "kitchen_swap_candidates": []
         }
       ]
     }

@@ -2,6 +2,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { getMoodMatchedCrystals } from "../js/crystals.js";
+import { getMoodMatchedHerbs } from "../js/herbs.js";
 
 const projectRoot = resolve(fileURLToPath(new URL("..", import.meta.url)));
 
@@ -97,6 +98,14 @@ const crystalRecommendations = Object.fromEntries(moods.map((mood) => [
   ]))
 ]));
 
+const herbRecommendations = Object.fromEntries(moods.map((mood) => [
+  mood.mood_key,
+  Object.fromEntries(correspondences.map((correspondence) => [
+    correspondence.day,
+    getMoodMatchedHerbs(herbRows, arrivalRows, mood.mood_key, correspondence.day)
+  ]))
+]));
+
 const output = {
   generated_from: [
     "data/moods.csv",
@@ -109,7 +118,8 @@ const output = {
   moods,
   correspondences,
   herbs,
-  crystal_recommendations: crystalRecommendations
+  crystal_recommendations: crystalRecommendations,
+  herb_recommendations: herbRecommendations
 };
 const outputPath = resolve(projectRoot, "data/app-data.json");
 await writeFile(outputPath, `${JSON.stringify(output, null, 2)}\n`, "utf8");
