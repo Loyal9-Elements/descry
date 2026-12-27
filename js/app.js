@@ -221,7 +221,9 @@ function renderPersonalReading() {
     reading.expression === null ? "Add a full name for Expression and Soul Urge numbers." : "",
     sunNote,
     ...birthDetails,
-    profile.birthDate ? "Sun-sign boundaries can vary near transition dates; birth time and place are not used in this estimate." : "",
+    profile.birthDate
+      ? "Sun-sign boundaries can vary near transition dates. The Sun sign estimate uses your birth date; birth time and place are used separately for Approx. Rising."
+      : "",
     risingNote
   ].filter(Boolean).join(" ");
   card.hidden = false;

@@ -373,8 +373,19 @@ h2 {
   line-height: 1.45;
 }
 
+.personal-details {
+  margin-top: 12px;
+}
+
+.personal-details summary {
+  color: var(--green-dark);
+  font-size: .78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
 .personal-note {
-  margin: 12px 0 0;
+  margin: 8px 0 0;
 }
 
 .catch-up-card h2 {
