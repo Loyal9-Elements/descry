@@ -163,7 +163,7 @@
 
       <footer class="footer">
         <img src="img/ui/offline.svg" alt="">
-        <span>Your check-ins stay on this device. Weather by <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a>. Place data from <a href="https://www.geonames.org/" target="_blank" rel="noreferrer">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>). Crystal and intention reference: <a href="https://wiccaacademy.com/witchs-cabinet/crystals/cheat-sheet/" target="_blank" rel="noreferrer">Wicca Academy</a>.</span>
+        <span>Your check-ins stay on this device. Weather by <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a>. Place data from <a href="https://www.geonames.org/" target="_blank" rel="noreferrer">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>). Hospital locations from the <a href="https://source.coop/seerai/hifld" target="_blank" rel="noreferrer">HIFLD Open archive</a>. Crystal and intention reference: <a href="https://wiccaacademy.com/witchs-cabinet/crystals/cheat-sheet/" target="_blank" rel="noreferrer">Wicca Academy</a>.</span>
       </footer>
     </main>
 
@@ -181,8 +181,15 @@
         <input id="profile-birth-date" name="birthDate" type="date">
         <label for="profile-birth-time">Birth time (optional)</label>
         <input id="profile-birth-time" name="birthTime" type="time">
-        <label for="profile-birth-place">Birthplace (optional; select a U.S. city from the suggestions)</label>
-        <input id="profile-birth-place" name="birthPlace" maxlength="100" autocomplete="off">
+        <fieldset class="birthplace-mode">
+          <legend>Find birthplace by</legend>
+          <div role="group" aria-label="Birthplace search type">
+            <button id="birth-place-city-mode" type="button" aria-pressed="true">City or town</button>
+            <button id="birth-place-hospital-mode" type="button" aria-pressed="false">Hospital</button>
+          </div>
+        </fieldset>
+        <label id="birth-place-label" for="profile-birth-place">Birthplace (optional; select a U.S. city or town)</label>
+        <input id="profile-birth-place" name="birthPlace" maxlength="200" autocomplete="off">
         <div class="location-results" id="birth-place-results" role="group" aria-label="Local birthplace matches" hidden></div>
         <label id="birth-time-occurrence-label" for="birth-time-occurrence" hidden>That local time happened twice when clocks changed. Choose the occurrence if known.</label>
         <select id="birth-time-occurrence" name="birthTimeOccurrence" hidden>
@@ -191,8 +198,8 @@
           <option value="later">Second occurrence</option>
         </select>
         <p class="microcopy" id="birth-time-status" aria-live="polite"></p>
-        <p class="microcopy" id="birthplace-status" aria-live="polite">Type your birthplace; matching is done from an offline U.S. city list. No location lookup is sent over the network.</p>
-        <p class="microcopy">Profile, preferred name, and birth details stay in this browser on this device. Rising is approximate, uses the selected city’s coordinates and IANA time zone, and may be less reliable for dates before 1970.</p>
+        <p class="microcopy" id="birthplace-status" aria-live="polite">Search the offline city list or archived hospital list. No location lookup is sent over the network.</p>
+        <p class="microcopy">Profile, preferred name, and birth details stay in this browser on this device. Rising is approximate and uses the selected birthplace coordinates and IANA time zone. Hospital time zones are resolved from offline coordinate boundaries; results may be less reliable for dates before 1970.</p>
         <div class="dialog-actions">
           <button class="secondary-button" id="new-profile" type="button">Add another person</button>
           <button class="primary-button" type="submit">Save profile</button>

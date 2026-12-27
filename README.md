@@ -46,9 +46,10 @@ Clearing this site's browser data removes locally saved profiles and readings.
 
 ## Run it locally
 
-You need Node.js 18 or newer to build data and run tests. Python 3 is only needed if you want to rebuild the city index or serve the app with Python's simple web server. The app itself has no package-install step.
+You need Node.js 18 or newer to build data and run tests. Python 3 is needed to rebuild the city or hospital index, or to serve the app with Python's simple web server. Rebuilding the hospital index also requires the pinned packages in `requirements.txt`; the app itself has no package-install step.
 
 ```powershell
+python -m pip install -r requirements.txt
 npm run data:build
 npm test
 python -m http.server 8765 --bind 127.0.0.1
@@ -59,10 +60,17 @@ Then open <http://127.0.0.1:8765/>. Serve the app from localhost or HTTPS; openi
 ### Data commands
 
 ```powershell
+python -m pip install -r requirements.txt
 npm run data:build
 ```
 
-Rebuilds `data/app-data.json` from the reviewed CSV inputs. **Do not edit the generated JSON by hand.**
+Rebuilds `data/app-data.json` from the reviewed CSV inputs and
+`data/hospitals-us.json` from the archived HIFLD CSV. This uses the pinned
+offline timezone lookup and boundary data:
+
+Hospital IANA time zones are resolved directly from facility coordinates.
+The build stops with an error if a record has invalid coordinates or no zone.
+**Do not edit generated JSON by hand.**
 
 ```powershell
 npm run cities:build
@@ -117,7 +125,8 @@ js/vendor/                 Vendored Astronomy Engine and license
 data/*.csv                 Human-reviewable source datasets
 data/app-data.json         Generated runtime data
 data/cities-us.json        Generated offline U.S. city index
-scripts/                   Data and city-index build scripts
+data/hospitals-us.json     Generated offline HIFLD hospital index
+scripts/                   Data and location-index build scripts
 tests/                     Node.js built-in tests
 img/                       App artwork, icons, and preview image
 sw.js                      Versioned service-worker app cache
@@ -143,6 +152,7 @@ Engine, and icon sets are not relicensed under Descry's MIT grant.
 
 - **Project concept and direction — Uthin.** The project vision, original roadmap, product priorities, review, and final UX decisions came from the project maintainer.
 - **Data curation — Uthin.** The project maintainer assembled the crystal reference and intention datasets, including `data/crystals-cheat-sheet.csv` and `data/intention-to-arrive.csv`, from their source research. Descry uses names and matching intention tags rather than reproducing the source's meaning prose. See [Third-Party Notices](./THIRD_PARTY_NOTICES.md) before reusing these files.
+- **Hospital location data — HIFLD Open.** `data/hospitals-from-2025.csv` is an August 22, 2025 archived snapshot hosted by SeerAI, Inc. via Source Cooperative. See [Third-Party Notices](./THIRD_PARTY_NOTICES.md) for attribution and status.
 - **AI-assisted implementation and technical collaboration — Copilot SDK in VS Code.** The AI assistant helped turn the roadmap into the working PWA: application architecture and JavaScript modules; responsive UI and interaction refinements; local profile, sky, numerology, weather, and return-visit behavior; data-building and city-index tooling; authored check-in dialogue; tests; and project documentation. The maintainer directed the work, supplied and reviewed source data, and made the final product decisions.
 - **Data, libraries, and assets.** GeoNames, SimpleMaps, Astronomy Engine, Open-Meteo, Tabler Icons, Weather Icons, and the crystal reference each have their own terms and attribution requirements. See [Third-Party Notices](./THIRD_PARTY_NOTICES.md) and the notices distributed beside the relevant files.
 

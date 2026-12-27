@@ -27,6 +27,34 @@ free database requires a link to
 [SimpleMaps U.S. ZIP Codes](https://simplemaps.com/data/us-zips). Review the
 accompanying license before using or redistributing this dataset.
 
+### HIFLD Open Hospitals (Archived)
+
+`data/hospitals-from-2025.csv` is an archived copy of **HIFLD Open Hospitals**.
+The original provider was the U.S. Department of Homeland Security's Homeland
+Infrastructure Foundation-Level Data (HIFLD) program. The archive is hosted by
+[SeerAI, Inc. via Source Cooperative](https://source.coop/seerai/hifld).
+
+The snapshot is dated August 22, 2025; the original DHS portal was
+decommissioned on August 25, 2025. The data is a U.S. government work and is
+public domain. Individual state records cited in the CSV's `SOURCE` column may
+carry their own state-level disclaimers. The generated `data/hospitals-us.json`
+keeps U.S. records and assigns IANA time zones using each hospital's
+coordinates; see the timezonefinder notice below.
+
+### Timezonefinder
+
+The hospital index's time-zone assignments are generated offline with
+[`timezonefinder`](https://github.com/jannikmi/timezonefinder), distributed
+under its [MIT License](https://github.com/jannikmi/timezonefinder/blob/master/LICENSE),
+and its separately versioned
+[`timezonefinder-data`](https://pypi.org/project/timezonefinder-data/) boundary
+dataset. That boundary dataset is built from
+[Timezone Boundary Builder](https://github.com/evansiroky/timezone-boundary-builder)
+data based on OpenStreetMap and licensed under the
+[Open Database License (ODbL) v1.0](https://github.com/evansiroky/timezone-boundary-builder/blob/master/DATA_LICENSE).
+The exact package and boundary-data versions used for the generated index are
+recorded in `data/hospitals-us.json` and pinned in `requirements.txt`.
+
 ### Crystal reference data
 
 `data/crystals-cheat-sheet.csv` and `data/intention-to-arrive.csv` were

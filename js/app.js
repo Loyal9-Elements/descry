@@ -24,7 +24,12 @@ import {
 } from "./readings.js";
 import { getBirthReading, getElementForSign } from "./numerology.js";
 import { getRisingReading, resolveLocalBirthTime } from "./birthchart.js";
-import { makeBirthPlaceLabel, searchBirthCities } from "./birthplace.js";
+import {
+  makeBirthHospitalLabel,
+  makeBirthPlaceLabel,
+  searchBirthCities,
+  searchBirthHospitals
+} from "./birthplace.js";
 import {
   buildForecastUrl,
   buildGeocodingUrl,
@@ -50,8 +55,11 @@ const profilePreferredNameInput = document.querySelector("#profile-preferred-nam
 const profileBirthDateInput = document.querySelector("#profile-birth-date");
 const profileBirthTimeInput = document.querySelector("#profile-birth-time");
 const profileBirthPlaceInput = document.querySelector("#profile-birth-place");
+const profileBirthPlaceLabel = document.querySelector("#birth-place-label");
 const profileBirthPlaceResults = document.querySelector("#birth-place-results");
 const profileBirthPlaceStatus = document.querySelector("#birthplace-status");
+const birthPlaceCityModeButton = document.querySelector("#birth-place-city-mode");
+const birthPlaceHospitalModeButton = document.querySelector("#birth-place-hospital-mode");
 const profileBirthTimeOccurrenceInput = document.querySelector("#birth-time-occurrence");
 const profileBirthTimeOccurrenceLabel = document.querySelector("#birth-time-occurrence-label");
 const profileBirthTimeStatus = document.querySelector("#birth-time-status");
@@ -77,6 +85,9 @@ let currentSky = null;
 let currentCorrespondence = null;
 let birthCities = null;
 let birthCitiesPromise = null;
+let birthHospitals = null;
+let birthHospitalsPromise = null;
+let birthPlaceMode = "city";
 let selectedBirthPlace = null;
 let toastTimer;
 let planetaryHourTimer;
@@ -194,7 +205,9 @@ function renderPersonalReading() {
   const birthDetails = [
     profile.birthTime ? `Birth time: ${profile.birthTime}` : "",
     profile.birthLocation
-      ? `Birthplace matched: ${makeBirthPlaceLabel(profile.birthLocation)}`
+      ? `Birthplace matched: ${profile.birthLocation.kind === "hospital"
+          ? makeBirthHospitalLabel(profile.birthLocation)
+          : makeBirthPlaceLabel(profile.birthLocation)}`
       : profile.birthPlace
         ? `Birthplace entered but not matched: ${profile.birthPlace}`
         : ""
@@ -216,7 +229,7 @@ function renderPersonalReading() {
 
 function getRisingStatusCopy(rising, profile) {
   if (rising.status === "ready") {
-    return "Rising uses the selected city's coordinates and IANA time zone; historical results are approximate.";
+    return "Rising uses the selected birthplace coordinates and IANA time zone; historical results are approximate.";
   }
   if (rising.status === "incomplete") {
     const missing = new Set(rising.missing);
@@ -225,16 +238,16 @@ function getRisingStatusCopy(rising, profile) {
     }
     if (missing.has("birthTime") && missing.has("birthLocation")) {
       return profile.birthPlace
-        ? `Add your birth time and choose the matching U.S. city and state for “${profile.birthPlace}” from the local suggestions to calculate Approx. Rising.`
-        : "Add your birth time and enter and choose a matching U.S. city and state from the local suggestions to calculate Approx. Rising.";
+        ? `Add your birth time and choose the matching U.S. city or hospital for “${profile.birthPlace}” from the local suggestions to calculate Approx. Rising.`
+        : "Add your birth time and choose a matching U.S. city or hospital from the local suggestions to calculate Approx. Rising.";
     }
     if (missing.has("birthTime")) {
       return "Add your birth time to calculate Approx. Rising.";
     }
     if (missing.has("birthLocation")) {
       return profile.birthPlace
-        ? `“${profile.birthPlace}” is saved as text only. Choose the matching U.S. city and state from the local suggestions; that selection provides the coordinates and time zone needed for Approx. Rising.`
-        : "Enter your birthplace and choose the matching U.S. city and state from the local suggestions to calculate Approx. Rising.";
+        ? `“${profile.birthPlace}” is saved as text only. Choose the matching U.S. city or hospital from the local suggestions; that selection provides the coordinates and time zone needed for Approx. Rising.`
+        : "Enter your birthplace and choose a matching U.S. city or hospital from the local suggestions to calculate Approx. Rising.";
     }
   }
   if (rising.status === "ambiguous") {
@@ -244,19 +257,19 @@ function getRisingStatusCopy(rising, profile) {
     return "This local birth time did not occur because clocks changed. Check the recorded date and time.";
   }
   if (rising.status === "invalid-time-zone") {
-    return "The selected city's time zone is unavailable, so Rising could not be calculated.";
+    return "The selected birthplace's time zone is unavailable, so Rising could not be calculated.";
   }
   if (rising.status === "invalid-location") {
-    return "The selected birthplace is missing usable coordinates or an IANA time zone. Re-select the matching city and state.";
+    return "The selected birthplace is missing usable coordinates or an IANA time zone. Re-select the matching city or hospital.";
   }
   if (rising.status === "unavailable") {
     return "Rising could not be resolved for this place and time.";
   }
   if (profile.birthDate && (!profile.birthTime || !profile.birthLocation)) {
-    return "Add a birth time and choose a matching U.S. city to calculate Approx. Rising.";
+    return "Add a birth time and choose a matching U.S. city or hospital to calculate Approx. Rising.";
   }
   if (profile.birthPlace && !profile.birthLocation) {
-    return "Choose a matching U.S. city from the local results to calculate Approx. Rising.";
+    return "Choose a matching U.S. city or hospital from the local results to calculate Approx. Rising.";
   }
   return "";
 }
@@ -1073,7 +1086,48 @@ async function loadBirthCities() {
   }
 }
 
-function renderBirthCityResults(query) {
+async function loadBirthHospitals() {
+  if (birthHospitals) return birthHospitals;
+  if (!birthHospitalsPromise) {
+    birthHospitalsPromise = (async () => {
+      const response = await fetch("data/hospitals-us.json");
+      if (!response.ok) throw new Error(`Couldn't load the offline hospital list (${response.status}).`);
+      const data = await response.json();
+      if (!Array.isArray(data.hospitals) || data.hospitals.some((hospital) =>
+        !hospital.id ||
+        !hospital.name ||
+        !hospital.city ||
+        !hospital.state ||
+        !Number.isFinite(hospital.latitude) ||
+        !Number.isFinite(hospital.longitude) ||
+        !hospital.timeZone
+      )) {
+        throw new Error("The offline hospital list has an unexpected format.");
+      }
+      birthHospitals = data.hospitals;
+      return birthHospitals;
+    })();
+  }
+  try {
+    return await birthHospitalsPromise;
+  } catch (error) {
+    birthHospitalsPromise = null;
+    throw error;
+  }
+}
+
+function setBirthPlaceMode(mode) {
+  birthPlaceMode = mode;
+  const isCityMode = mode === "city";
+  birthPlaceCityModeButton.setAttribute("aria-pressed", String(isCityMode));
+  birthPlaceHospitalModeButton.setAttribute("aria-pressed", String(!isCityMode));
+  profileBirthPlaceLabel.textContent = isCityMode
+    ? "Birthplace (optional; select a U.S. city or town)"
+    : "Birthplace (optional; select a U.S. hospital)";
+  profileBirthPlaceInput.placeholder = isCityMode ? "Search city or town" : "Search hospital, city, or state";
+}
+
+function renderBirthPlaceResults(query) {
   profileBirthPlaceResults.replaceChildren();
   if (selectedBirthPlace && query === selectedBirthPlace.label) {
     profileBirthPlaceResults.hidden = true;
@@ -1082,36 +1136,64 @@ function renderBirthCityResults(query) {
   }
   if (query.trim().length < 2) {
     profileBirthPlaceResults.hidden = true;
-    profileBirthPlaceStatus.textContent = "Type at least two characters to search the offline U.S. city list.";
+    profileBirthPlaceStatus.textContent = `Type at least two characters to search the offline U.S. ${birthPlaceMode === "city" ? "city list" : "hospital list"}.`;
     return;
   }
-  if (!birthCities) {
+  const loadedPlaces = birthPlaceMode === "city" ? birthCities : birthHospitals;
+  if (!loadedPlaces) {
     profileBirthPlaceResults.hidden = true;
-    profileBirthPlaceStatus.textContent = "The offline city list is still loading.";
+    profileBirthPlaceStatus.textContent = birthPlaceMode === "city"
+      ? "The offline city list is still loading."
+      : "The offline hospital list is still loading.";
     return;
   }
 
-  const matches = searchBirthCities(birthCities, query);
+  const matches = birthPlaceMode === "city"
+    ? searchBirthCities(loadedPlaces, query)
+    : searchBirthHospitals(loadedPlaces, query);
   profileBirthPlaceResults.hidden = matches.length === 0;
-  for (const city of matches) {
+  for (const place of matches) {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "location-result";
     const name = document.createElement("strong");
-    name.textContent = makeBirthPlaceLabel(city);
+    name.textContent = birthPlaceMode === "city"
+      ? makeBirthPlaceLabel(place)
+      : makeBirthHospitalLabel(place);
     const detail = document.createElement("span");
-    detail.textContent = `Population ${city.population.toLocaleString()} · GeoNames place`;
+    detail.textContent = birthPlaceMode === "city"
+      ? `Population ${place.population.toLocaleString()} · GeoNames place`
+      : [
+          place.address,
+          place.type,
+          place.status,
+          `IANA time zone ${place.timeZone}`
+        ].filter(Boolean).join(" · ");
     button.append(name, detail);
     button.addEventListener("click", () => {
-      selectedBirthPlace = {
-        id: city.id,
-        name: city.name,
-        state: city.state,
-        latitude: city.latitude,
-        longitude: city.longitude,
-        timeZone: city.timeZone,
-        label: makeBirthPlaceLabel(city)
-      };
+      selectedBirthPlace = birthPlaceMode === "city"
+        ? {
+            kind: "city",
+            id: place.id,
+            name: place.name,
+            state: place.state,
+            latitude: place.latitude,
+            longitude: place.longitude,
+            timeZone: place.timeZone,
+            label: makeBirthPlaceLabel(place)
+          }
+        : {
+            kind: "hospital",
+            id: place.id,
+            name: place.name,
+            city: place.city,
+            state: place.state,
+            address: place.address,
+            latitude: place.latitude,
+            longitude: place.longitude,
+            timeZone: place.timeZone,
+            label: makeBirthHospitalLabel(place)
+          };
       profileBirthPlaceInput.value = selectedBirthPlace.label;
       profileBirthPlaceResults.replaceChildren();
       profileBirthPlaceResults.hidden = true;
@@ -1122,8 +1204,10 @@ function renderBirthCityResults(query) {
     profileBirthPlaceResults.append(button);
   }
   profileBirthPlaceStatus.textContent = matches.length
-    ? `${matches.length} local match${matches.length === 1 ? "" : "es"}; choose the city and state that match the birthplace.`
-    : "No local U.S. city matches. Check the spelling or use the city and state abbreviation.";
+    ? `${matches.length} local match${matches.length === 1 ? "" : "es"}; choose the ${birthPlaceMode === "city" ? "city or town" : "hospital"} that matches the birthplace.`
+    : birthPlaceMode === "city"
+      ? "No local U.S. city matches. Check the spelling or use the city and state abbreviation."
+      : "No local U.S. hospital matches. Try the hospital name, city, or state abbreviation.";
 }
 
 function formatUtcOffset(date, timeZone) {
@@ -1223,10 +1307,14 @@ function openProfileDialog() {
   profilePreferredNameInput.value = profile?.preferredName || "";
   profileBirthDateInput.value = profile?.birthDate || "";
   profileBirthTimeInput.value = profile?.birthTime || "";
+  setBirthPlaceMode(profile?.birthLocation?.kind === "hospital" ? "hospital" : "city");
   selectedBirthPlace = profile?.birthLocation
     ? {
         ...profile.birthLocation,
-        label: makeBirthPlaceLabel(profile.birthLocation)
+        kind: profile.birthLocation.kind || "city",
+        label: profile.birthLocation.kind === "hospital"
+          ? makeBirthHospitalLabel(profile.birthLocation)
+          : makeBirthPlaceLabel(profile.birthLocation)
       }
     : null;
   profileBirthPlaceInput.value = profile?.birthPlace || selectedBirthPlace?.label || "";
@@ -1235,12 +1323,13 @@ function openProfileDialog() {
   profileBirthTimeOccurrenceInput.value = profile?.birthTimeOccurrence || "";
   profileBirthPlaceStatus.textContent = selectedBirthPlace
     ? `Selected ${selectedBirthPlace.label}.`
-    : "Type your birthplace; matching is done from an offline U.S. city list. No location lookup is sent over the network.";
+    : "Search the offline city list or archived hospital list. No location lookup is sent over the network.";
   updateBirthTimeChoice();
   profileDialog.showModal();
   profileNameInput.focus();
-  loadBirthCities()
-    .then(() => renderBirthCityResults(profileBirthPlaceInput.value))
+  const loadBirthPlaceIndex = birthPlaceMode === "city" ? loadBirthCities : loadBirthHospitals;
+  loadBirthPlaceIndex()
+    .then(() => renderBirthPlaceResults(profileBirthPlaceInput.value))
     .catch((error) => {
       profileBirthPlaceStatus.textContent = error.message;
     });
@@ -1327,9 +1416,11 @@ async function start() {
       const place = profile.birthLocation;
       return place != null && (
         typeof place !== "object" ||
+        (place.kind != null && !["city", "hospital"].includes(place.kind)) ||
         !place.id ||
         !place.name ||
         !place.state ||
+        (place.kind === "hospital" && !place.city) ||
         !Number.isFinite(place.latitude) ||
         place.latitude < -90 ||
         place.latitude > 90 ||
@@ -1418,6 +1509,22 @@ document.querySelectorAll(".detail-trigger").forEach((button) => {
 document.querySelectorAll("[data-close-dialog]").forEach((button) => {
   button.addEventListener("click", () => button.closest("dialog").close());
 });
+function chooseBirthPlaceMode(mode) {
+  if (selectedBirthPlace && (selectedBirthPlace.kind || "city") !== mode) {
+    selectedBirthPlace = null;
+    profileBirthTimeOccurrenceInput.value = "";
+  }
+  setBirthPlaceMode(mode);
+  updateBirthTimeChoice();
+  const loadBirthPlaceIndex = mode === "city" ? loadBirthCities : loadBirthHospitals;
+  loadBirthPlaceIndex()
+    .then(() => renderBirthPlaceResults(profileBirthPlaceInput.value))
+    .catch((error) => {
+      profileBirthPlaceStatus.textContent = error.message;
+    });
+}
+birthPlaceCityModeButton.addEventListener("click", () => chooseBirthPlaceMode("city"));
+birthPlaceHospitalModeButton.addEventListener("click", () => chooseBirthPlaceMode("hospital"));
 document.querySelector("#new-profile").addEventListener("click", () => {
   profileForm.dataset.mode = "new";
   document.querySelector("#profile-delete-confirm").hidden = true;
@@ -1432,10 +1539,11 @@ document.querySelector("#new-profile").addEventListener("click", () => {
   profileBirthTimeOccurrenceLabel.hidden = true;
   profileBirthTimeOccurrenceInput.hidden = true;
   profileBirthTimeStatus.textContent = "";
-  profileBirthPlaceStatus.textContent = "Type your birthplace; matching is done from an offline U.S. city list. No location lookup is sent over the network.";
   selectedBirthPlace = null;
+  setBirthPlaceMode("city");
+  profileBirthPlaceStatus.textContent = "Search the offline city list or archived hospital list. No location lookup is sent over the network.";
   loadBirthCities()
-    .then(() => renderBirthCityResults(profileBirthPlaceInput.value))
+    .then(() => renderBirthPlaceResults(profileBirthPlaceInput.value))
     .catch((error) => {
       profileBirthPlaceStatus.textContent = error.message;
     });
@@ -1450,9 +1558,12 @@ profileForm.addEventListener("submit", (event) => {
   const birthTime = profileBirthTimeInput.value;
   const birthPlace = profileBirthPlaceInput.value.trim();
   const birthLocation = selectedBirthPlace ? {
+    kind: selectedBirthPlace.kind || "city",
     id: selectedBirthPlace.id,
     name: selectedBirthPlace.name,
     state: selectedBirthPlace.state,
+    ...(selectedBirthPlace.city ? { city: selectedBirthPlace.city } : {}),
+    ...(selectedBirthPlace.address ? { address: selectedBirthPlace.address } : {}),
     latitude: selectedBirthPlace.latitude,
     longitude: selectedBirthPlace.longitude,
     timeZone: selectedBirthPlace.timeZone
@@ -1500,11 +1611,13 @@ profileBirthPlaceInput.addEventListener("input", () => {
     profileBirthTimeOccurrenceInput.value = "";
   }
   updateBirthTimeChoice();
-  if (birthCities) {
-    renderBirthCityResults(profileBirthPlaceInput.value);
+  const loadedPlaces = birthPlaceMode === "city" ? birthCities : birthHospitals;
+  if (loadedPlaces) {
+    renderBirthPlaceResults(profileBirthPlaceInput.value);
   } else {
-    loadBirthCities()
-      .then(() => renderBirthCityResults(profileBirthPlaceInput.value))
+    const loadBirthPlaceIndex = birthPlaceMode === "city" ? loadBirthCities : loadBirthHospitals;
+    loadBirthPlaceIndex()
+      .then(() => renderBirthPlaceResults(profileBirthPlaceInput.value))
       .catch((error) => {
         profileBirthPlaceStatus.textContent = error.message;
       });

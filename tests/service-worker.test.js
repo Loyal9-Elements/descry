@@ -56,6 +56,7 @@ test("service-worker install precaches existing shell, modules, and dynamic icon
     "./js/birthchart.js",
     "./js/vendor/astronomy.js",
     "./data/cities-us.json",
+    "./data/hospitals-us.json",
     "./img/moon/moon-waxing-crescent-05.svg",
     "./img/moon/moon-waning-gibbous-06.svg",
     "./img/weather/weather-clear-night.svg",
@@ -93,6 +94,7 @@ test("service-worker activation leaves unrelated origin caches alone", async () 
     "descry-preview-v15",
     "descry-preview-v16",
     "descry-preview-v17",
+    "descry-preview-v18",
     "descry-other-cache"
   ]);
   let activation;
@@ -115,6 +117,7 @@ test("service-worker activation leaves unrelated origin caches alone", async () 
     "descry-preview-v14",
     "descry-preview-v15",
     "descry-preview-v16",
-    "descry-preview-v17"
+    "descry-preview-v17",
+    "descry-preview-v18"
   ]);
 });

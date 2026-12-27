@@ -1,0 +1,2 @@
+timezonefinder==9.2.0
+timezonefinder-data==4.2026.6

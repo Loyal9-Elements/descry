@@ -6,7 +6,7 @@
     "node": ">=18"
   },
   "scripts": {
-    "data:build": "node scripts/build-data.mjs",
+    "data:build": "node scripts/build-data.mjs && python scripts/build-hospital-index.py",
     "cities:build": "python scripts/build-city-index.py",
     "test": "node --test"
   }
