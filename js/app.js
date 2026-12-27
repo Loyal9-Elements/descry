@@ -821,7 +821,7 @@ function renderDailyCorrespondence(date = new Date()) {
     getTimeZone()
   );
   document.querySelector("#daily-away-option").textContent =
-    `A no-prop option: ${correspondence.away_option}`;
+    `A simple alternative: ${correspondence.away_option}`;
 
   const details = document.querySelector("#correspondence-copy");
   details.replaceChildren();
@@ -831,11 +831,11 @@ function renderDailyCorrespondence(date = new Date()) {
     ["Theme", correspondence.theme],
     ["Symbolic herb association", correspondence.ideal_herb],
     ["Everyday alternatives", correspondence.backup_label],
-    ["Safety note", correspondence.safety_note],
     ["Current planetary hour", planetaryHour ? getPlanetaryHourLabel(planetaryHour) : null],
     ["Clock span", planetaryHour
       ? `${formatClockTime(planetaryHour.start, currentSky.timeZone)}–${formatClockTime(planetaryHour.end, currentSky.timeZone)}`
-      : null]
+      : null],
+    ["Safety note", correspondence.safety_note]
   ];
   for (const [label, value] of lines) {
     if (!value) continue;

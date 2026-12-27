@@ -757,6 +757,21 @@ h2 {
   text-align: center;
 }
 
+.footer a {
+  color: var(--green-dark);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.footer a:hover {
+  color: var(--green);
+}
+
+.footer a:focus-visible {
+  outline: 2px solid #b9c9bd;
+  outline-offset: 2px;
+}
+
 .footer img {
   width: 15px;
   height: 15px;
