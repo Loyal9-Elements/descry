@@ -464,7 +464,7 @@ function createCrystalArrival(mood, day, suggestions) {
 
   const note = document.createElement("p");
   note.className = "crystal-arrival-note";
-  note.textContent = "If one feels right, choose a matched intention and take a slow breath. This is a symbolic prompt, not a promise or requirement; no crystal is needed.";
+  note.textContent = "Optional: use a matching intention as a prompt; no crystal is needed.";
   section.append(heading, list, note);
   return section;
 }
@@ -489,19 +489,6 @@ function createHerbArrival(mood, day, suggestions) {
     const safety = createHerbSafetyIndicators(suggestion);
     if (safety.childElementCount) item.append(safety);
 
-    if (suggestion.reason_to_swap) {
-      const caution = document.createElement("span");
-      caution.className = "herb-caution-copy";
-      caution.textContent = `Source caution: ${suggestion.reason_to_swap}`;
-      item.append(caution);
-    }
-    if (suggestion.conservation_status) {
-      const conservation = document.createElement("span");
-      conservation.className = "herb-caution-copy";
-      conservation.textContent = `Conservation note: ${suggestion.conservation_status}`;
-      item.append(conservation);
-    }
-
     const swaps = [
       ...suggestion.same_vibe_candidates,
       ...suggestion.kitchen_swap_candidates
@@ -509,7 +496,7 @@ function createHerbArrival(mood, day, suggestions) {
     if (swaps.length) {
       const swapCopy = document.createElement("span");
       swapCopy.className = "herb-swap-copy";
-      swapCopy.textContent = `Possible symbolic swap ideas (not safety-checked): ${[...new Set(swaps)].join(", ")}`;
+      swapCopy.textContent = `Swap ideas: ${[...new Set(swaps)].join(", ")}`;
       item.append(swapCopy);
     }
     list.append(item);
@@ -517,7 +504,7 @@ function createHerbArrival(mood, day, suggestions) {
 
   const note = document.createElement("p");
   note.className = "herb-arrival-note";
-  note.textContent = "Symbolic prompts, not medical advice. Safety data is limited; blank means unknown. Pet listings may be incomplete, and swap ideas are not safety-checked. Don’t ingest or burn herbs based on this list.";
+  note.textContent = "Symbolic ideas only—not for ingestion or burning. Icons show recorded cautions; no icon means unknown. Swap ideas are unverified.";
   section.append(heading, list, note);
   return section;
 }
@@ -570,6 +557,18 @@ function createHerbSafetyIndicators(herb) {
         ? "Smoke-free use indicated in the source data."
         : "Not marked smoke-free; avoid burning.",
       smokeFree === "FALSE"
+    ));
+  }
+
+  const sourceNotes = [
+    herb.reason_to_swap,
+    herb.conservation_status ? `Conservation status: ${herb.conservation_status}.` : ""
+  ].filter(Boolean);
+  if (sourceNotes.length) {
+    indicators.append(createHerbSafetyIndicator(
+      "img/safety/source-book.svg",
+      `Source notes: ${sourceNotes.join(" ")}`,
+      false
     ));
   }
 

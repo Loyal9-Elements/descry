@@ -65,6 +65,7 @@ test("service-worker install precaches existing shell, modules, and dynamic icon
     "./img/animals/tabler-horse.svg",
     "./img/safety/smoke-free.svg",
     "./img/safety/smoke-caution.svg",
+    "./img/safety/source-book.svg",
     "./img/safety/water-safe.svg",
     "./img/safety/water-caution.svg",
     "./img/preview.png"
@@ -91,6 +92,7 @@ test("service-worker activation leaves unrelated origin caches alone", async () 
     "descry-preview-v14",
     "descry-preview-v15",
     "descry-preview-v16",
+    "descry-preview-v17",
     "descry-other-cache"
   ]);
   let activation;
@@ -112,6 +114,7 @@ test("service-worker activation leaves unrelated origin caches alone", async () 
     "descry-preview-v13",
     "descry-preview-v14",
     "descry-preview-v15",
-    "descry-preview-v16"
+    "descry-preview-v16",
+    "descry-preview-v17"
   ]);
 });

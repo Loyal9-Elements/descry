@@ -6,7 +6,7 @@
     "data/intention-to-arrive.csv",
     "data/crystals-cheat-sheet.csv"
   ],
-  "generated_at": "2026-12-27T06:56:40.169Z",
+  "generated_at": "2026-12-27T07:10:26.704Z",
   "moods": [
     {
       "mood_order": "1",
@@ -21,7 +21,7 @@
       "reason_full_moon": "",
       "reason_high_energy_ruler": "",
       "reason_pre_sunrise": "",
-      "reason_waning_or_new": "The Moon is in its {moon_phase} phase. Some traditions use this as a time to turn inward; take that symbolism only if it fits.",
+      "reason_waning_or_new": "The Moon is in its {moon_phase} phase, traditionally a time to turn inward.",
       "reason_waxing_or_full": "",
       "reason_weather_clear": "",
       "reason_weather_gray": "The forecast for {weather_place} is gray and damp. If that is affecting your energy, that's understandable; if not, no need to make it mean anything.",
@@ -65,7 +65,7 @@
       "reason_full_moon": "",
       "reason_high_energy_ruler": "",
       "reason_pre_sunrise": "It's before sunrise in this reading; a slow start is allowed.",
-      "reason_waning_or_new": "The Moon is in its {moon_phase} phase. Some traditions pair this with rest and reset; take that frame only if it feels useful.",
+      "reason_waning_or_new": "The Moon is in its {moon_phase} phase, traditionally a time to rest and reset.",
       "reason_waxing_or_full": "",
       "reason_weather_clear": "",
       "reason_weather_gray": "The forecast for {weather_place} is overcast. If a little daylight sounds good and you're nearby, try a window; otherwise, no pressure.",
