@@ -47,6 +47,8 @@ test("service-worker install precaches existing shell, modules, and dynamic icon
     assert.ok(existsSync(resolve(projectRoot, relativePath)), `Missing precache file: ${file}`);
   }
   for (const required of [
+    "./css/styles.css",
+    "./js/app.js",
     "./js/sky.js",
     "./js/readings.js",
     "./js/weather.js",
@@ -98,6 +100,7 @@ test("service-worker activation leaves unrelated origin caches alone", async () 
     "descry-preview-v17",
     "descry-preview-v18",
     "descry-preview-v19",
+    "descry-preview-v20",
     "descry-other-cache"
   ]);
   let activation;
@@ -122,6 +125,7 @@ test("service-worker activation leaves unrelated origin caches alone", async () 
     "descry-preview-v16",
     "descry-preview-v17",
     "descry-preview-v18",
-    "descry-preview-v19"
+    "descry-preview-v19",
+    "descry-preview-v20"
   ]);
 });
