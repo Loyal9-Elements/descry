@@ -35,6 +35,8 @@ Descry is a reflection tool, not a diagnostic, predictive, or medical app.
 
 Profiles, birth details, mood selections, preferences, and return-visit snapshots are saved in this browser's `localStorage`. They are not encrypted, synced, or backed up. Anyone with access to this browser profile may be able to read them.
 
+Descry uses Google Analytics to understand site usage. Google receives analytics data about visits and interactions. We do not sell personal information. See [Privacy & Analytics](./privacy.html) for the data flows and [Third-Party Notices](./THIRD_PARTY_NOTICES.md) for sources and licenses.
+
 Descry does not request your location automatically. If you ask for local weather:
 
 - You can choose browser location or search for a weather city.
@@ -132,6 +134,7 @@ img/                       App artwork, icons, and preview image
 sw.js                      Versioned service-worker app cache
 LICENSE                    MIT grant for original software code only
 THIRD_PARTY_NOTICES.md      Third-party data, code, and asset terms
+privacy.html               Privacy and analytics disclosure
 ```
 
 The app-data build currently reads `moods.csv`, `correspondences.csv`, `all-data.csv`, `intention-to-arrive.csv`, and `crystals-cheat-sheet.csv`. It generates mood/day crystal and herb suggestions from matching intention tags; source meanings are not copied into the reflection.
