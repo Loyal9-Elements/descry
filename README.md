@@ -162,3 +162,46 @@ Engine, and icon sets are not relicensed under Descry's MIT grant.
 ## Current boundaries
 
 Descry does not have accounts, cloud sync, a complete natal chart, worldwide birthplace search, or individualized medical guidance. Herb-safety data still needs human review. The project is an evolving preview; review the data, attribution, privacy language, and target-device behavior before treating it as a finished public product.
+
+## Future data-completion work
+
+One long-term goal is to revisit and complete the herb, substitution, plant-safety,
+crystal, and correspondence datasets. This should be a source-led, human-reviewed
+project rather than a claim that the data is complete or universally safe.
+
+- **Herbs and substitutions:** Review every row against specific, cited sources;
+  distinguish culinary use, topical use, ingestion, essential oils, allergies,
+  medication interactions, pregnancy/breastfeeding, children, and animal safety.
+  Keep blank fields as unknown, never as safe.
+- **Plant safety:** Review human poisoning and pet toxicity separately. A plant
+  may be non-toxic to one species, harmful to another, or dangerous only in a
+  particular part or preparation.
+- **Crystals:** Keep mineral identity and cultural symbolism separate. Mineral
+  identity should be checked against mineralogical references; correspondences
+  should retain their cultural or historical provenance and should not be
+  presented as scientific effects.
+- **Substitutions:** Recheck candidate swaps for safety, accessibility,
+  availability, allergens, pet exposure, and whether the proposed substitution
+  actually preserves the intended symbolic role.
+
+Useful resources to revisit:
+
+- [NIH NCCIH: Herbs at a Glance](https://www.nccih.nih.gov/health/herbsataglance)
+- [NLM MedlinePlus: Herbs and Supplements](https://medlineplus.gov/druginfo/herb_All.html)
+- [NIH Office of Dietary Supplements](https://ods.od.nih.gov/)
+- [National Poison Control: poisonous and non-poisonous plants](https://www.poison.org/articles/plant)
+- [ASPCA: toxic and non-toxic plants](https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants)
+- [USDA PLANTS Database](https://plants.usda.gov/)
+- [PubMed](https://pubmed.ncbi.nlm.nih.gov/)
+- [Smithsonian National Museum of Natural History: gem and mineral collection](https://naturalhistory.si.edu/explore/collections/gem-mineral)
+- [USGS Mineral Resources Program](https://www.usgs.gov/programs/mineral-resources-program)
+- [RRUFF Project mineral database](https://rruff.info/)
+- [Mindat mineral database](https://www.mindat.org/)
+- [The Metropolitan Museum of Art collection](https://www.metmuseum.org/art/collection)
+- [British Museum collection](https://www.britishmuseum.org/collection)
+- [Google Scholar](https://scholar.google.com/)
+
+For correspondence data, use published historical, archaeological, ethnographic,
+and museum sources with a clear date and cultural provenance. A modern
+occult-tradition source may be useful for documenting a contemporary belief,
+but it should not be presented as proof that the belief is ancient or universal.
